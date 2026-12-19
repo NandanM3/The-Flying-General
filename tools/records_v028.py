@@ -291,6 +291,15 @@ def evaluate(data, plan):
     d_candidates = [r for r in scripted_dilemmas if choice_sets.get(r['key']) == set(CHOICE_KEYS)
                     and r['key'] not in payloads]
     d_ref, d_sig, d_count = precedent(d_candidates, dilemma_options, 'dilemma')
+    if d_ref is None:  # diagnostic for the fix: which shapes do payload-free scripted dilemmas have?
+        shapes = {}
+        for r in scripted_dilemmas:
+            if r['key'] not in payloads:
+                shape = ','.join(sorted(choice_sets.get(r['key'], set()))) or 'no_choices'
+                shapes[shape] = shapes.get(shape, 0) + 1
+        gate.facts.append('payload-free scripted dilemma choice sets: ' + ('; '.join(
+            f'{k}={v}' for k, v in sorted(shapes.items(), key=lambda kv: (-kv[1], kv[0]))[:6]) or 'none')
+            + f' ({len(d_candidates)} with exactly FIRST,SECOND; options with values excluded)')
     gate.check(d_ref is not None, 'dilemma:no_payload_free_FIRST_SECOND_precedent_with_targeting_only_options',
                f'dilemma precedent {d_ref and d_ref["key"]} options={list(d_sig or ())} ({d_count} candidates)')
     i_candidates = [r for r in scripted_incidents if r['key'] not in incident_payloads]

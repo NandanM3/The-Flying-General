@@ -18,7 +18,7 @@ python tools/test_portable.py
 
 The suite explicitly skips historical artifact and proprietary-data checks when those files are absent. Lua 5.1 is provided by pinned Lupa. Runtime modules remain under `src/systems`, campaign identifiers under `src/campaigns`, and engine calls under `src/adapters`. Previous source versions are retained for diagnosis; they are not promises of exact historical binary reproduction.
 
-See [LOCAL_BUILD.md](docs/LOCAL_BUILD.md) for gaming-PC packaging and [REMOTE_DEBUGGING.md](docs/REMOTE_DEBUGGING.md) for engine evidence requests. Build command: `python tools/build_local.py` after local configuration. It creates a uniquely named candidate and never deploys.
+Continuing development (on the gaming PC): start with [next_step.md](next_step.md). See [LOCAL_BUILD.md](docs/LOCAL_BUILD.md) for gaming-PC packaging and [REMOTE_DEBUGGING.md](docs/REMOTE_DEBUGGING.md) for engine evidence requests. Build command: `python tools/build_local.py` after local configuration. It creates a uniquely named candidate and never deploys.
 
 ## Git workflow
 

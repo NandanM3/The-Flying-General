@@ -177,6 +177,20 @@ class AbilityOverride(unittest.TestCase):
                              expected_before=100))
         self.assertRefused('scope_not_accepted', self.run_override(vortex, tables(shared=True)))
 
+    def test_preview_reports_plan_and_scope_without_packing(self):
+        draft = spec(damage(), morale(), enabled=False, accept_scope=[])
+        self.assertEqual(self.run_override(draft)['status'], 'disabled')
+        result = A.build_ability_override(self.data(tables()), draft, preview=True)
+        self.assertEqual(result['status'], 'preview', result)
+        self.assertEqual(result['files'], {})
+        self.assertEqual(result['detail'], 'preview:damage:splash_attack_damage:5000->10000;morale:test_stat_morale:-10.0')
+        self.assertEqual(result['report']['scope'], SCOPE)
+        self.assertFalse(result['report']['scope_accepted'])
+        self.assertTrue(A.build_ability_override(self.data(tables()), spec(damage()), preview=True)
+                        ['report']['scope_accepted'])
+        self.assertRefused('before_value_mismatch', A.build_ability_override(
+            self.data(tables()), spec(damage(expected_before=1), enabled=False), preview=True))
+
     def test_cooldown_duration_radius_fields_refused(self):
         for table, field, match in (('special_ability_phases_tables', 'duration', {'id': 'test_rage_phase'}),
                                     ('special_ability_phases_tables', 'ability_recharge_change',

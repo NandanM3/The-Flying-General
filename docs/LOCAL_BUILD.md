@@ -22,6 +22,8 @@ Local Git must be authenticated to your GitHub account before cloning/pulling/pu
 
 ## V0.2.8 (branch feature/sword-for-hire-v028)
 
+Environment: copy `tools/dev_env.example.ps1` to `tools/dev_env.local.ps1` (ignored by Git), fill in the paths and dot-source it each session (`. .\tools\dev_env.local.ps1`). It sets `FGLL_LOCAL_DATA`, `FGLL_GAME_DATA` and the Python with lupa. Ordered work: next_step.md.
+
 The build reads installed packs **read-only** to decide whether the player-facing records can be packed (`tools/records_v028.py`) and, when enabled, to derive the Rage of Lü Bu row (`tools/ability_override.py`). Base packs come from the `pack` paths in `audit/base-indexes/*.pack.json` under `FGLL_LOCAL_DATA`, or from every `*.pack` in `FGLL_GAME_DATA` if that is set (mod and movie packs there are skipped by their header type); 190E from `FGLL_190E_PACK` or `working/190_expanded_all_in_one_epic.pack`. Nothing is written to them, and no proprietary row or text is committed: the derived Rage row exists only inside your local build.
 
 Read-only evidence (review before sharing; short lines only). Run 1 is in `docs/diagnostics/2026-12-19-v028-evidence`. Run 2 sets `FGLL_GAME_DATA` to the game's `data` folder (the one holding `local_en.pack`) so the base English loc is scanned:
@@ -45,7 +47,7 @@ python tools/records_v028.py
 
 Records gate failures are expected on the first run if any assumption is wrong; the build then packs the script only and the campaign stays playable (support pays, offers are logged as `would_offer`). Send the `records.failures` list.
 
-Rage of Lü Bu (+5000 damage and a morale hit): after the `ability` and `stats --contains morale` output, `references/ability_buff_v028.json` is filled (ability key, damage table/row/field and expected before-value, the enemy-only phase, an installed morale precedent phase/stat and the morale value, the exact `accept_scope` list, evidence) by Claude from your output. You accept the scope and morale value; then `enabled` is set to true. The next build reports `ability_override: packed:damage:<field>:<before>-><after>;morale:<stat>:<value>` or the refusal reason.
+Rage of Lü Bu (+5000 damage and a morale hit): after the `ability` and `stats --contains morale` output, `references/ability_buff_v028.json` is filled (ability key, damage table/row/field and expected before-value, the enemy-only phase, an installed morale precedent phase/stat and the morale value, the exact `accept_scope` list, evidence) by Claude from your output. `python tools/ability_override.py --preview` runs every check except `enabled` and the scope acceptance and prints the planned change and the scope; it packs nothing. You accept the scope and morale value; then `accept_scope` is set to that list and `enabled` to true. The next build reports `ability_override: packed:damage:<field>:<before>-><after>;morale:<stat>:<value>` or the refusal reason.
 
 ### Manual checklist (new 190 Gao Gan campaign, play to the start of turn 8)
 

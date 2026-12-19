@@ -26,7 +26,12 @@ It refuses (and the build continues without any of it) when:
     ability, every effect that grants it and every other ability sharing the
     changed phase or vortex: the user accepts it explicitly.
 No DLC or entitlement field is read or written.
+
+'python tools/ability_override.py --preview' runs every check except
+'enabled' and accept_scope and prints the planned change and the scope for
+the user to accept; it packs nothing.
 """
+import argparse
 import json
 import pathlib
 import uuid
@@ -188,12 +193,25 @@ def plan_morale(data, spec, report):
     return fragment, row
 
 
-def build_ability_override(data=None, spec=None, environ=None):
-    """dict(status=disabled|refused|packed, detail, files, report). Never raises."""
+def summary(report):
+    parts = []
+    if 'damage' in report:
+        d = report['damage']
+        parts.append(f"damage:{d['field']}:{d['before']}->{d['after']}")
+    if 'morale' in report:
+        parts.append(f"morale:{report['morale']['stat']}:{report['morale']['value']}")
+    return ';'.join(parts)
+
+
+def build_ability_override(data=None, spec=None, environ=None, preview=False):
+    """dict(status=disabled|refused|preview|packed, detail, files, report). Never raises.
+
+    preview: ignore 'enabled' and accept_scope, pack nothing, report the plan and scope.
+    """
     report = {}
     try:
         spec = load_spec() if spec is None else spec
-        if not spec.get('enabled'):
+        if not spec.get('enabled') and not preview:
             return dict(status='disabled', detail='disabled:awaiting_ability_evidence', files={}, report={})
         validate_spec(spec)
         if data is None:
@@ -220,11 +238,14 @@ def build_ability_override(data=None, spec=None, environ=None):
             phases.append(spec['morale']['phase'])
         scope = scope_of(data, ability, phases, vortexes)
         report['scope'] = scope
+        if preview:
+            report['scope_accepted'] = sorted(spec.get('accept_scope', [])) == scope
+            return dict(status='preview', detail='preview:' + summary(report), files={}, report=report)
         if sorted(spec.get('accept_scope', [])) != scope:
             raise Refused('scope_not_accepted:' + ';'.join(scope)[:200])
         from build_mvp import encode_db
         from inspect_db import decode
-        files, parts = {}, []
+        files = {}
         for table, rows in sorted(rows_by_table.items()):
             fragment = fragments[table]
             schema = {table: {fragment['version']: fragment['fields']}}
@@ -233,13 +254,8 @@ def build_ability_override(data=None, spec=None, environ=None):
             if decode(blob, schema[table], exact=True)['rows'] != rows:
                 raise Refused('encode_round_trip_failed:' + table)
             files[f'db/{table}/{FRAGMENT}'] = blob
-        if 'damage' in report:
-            d = report['damage']
-            parts.append(f"damage:{d['field']}:{d['before']}->{d['after']}")
-        if 'morale' in report:
-            parts.append(f"morale:{report['morale']['stat']}:{report['morale']['value']}")
         report.update(paths=sorted(files), evidence=spec['evidence'])
-        return dict(status='packed', detail='packed:' + ';'.join(parts), files=files, report=report)
+        return dict(status='packed', detail='packed:' + summary(report), files=files, report=report)
     except Refused as exc:
         return dict(status='refused', detail=str(exc), files={}, report=report)
     except Exception as exc:  # unreadable pack or unexpected data: refuse, reported
@@ -248,7 +264,11 @@ def build_ability_override(data=None, spec=None, environ=None):
 
 
 def main():
-    result = build_ability_override()
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument('--preview', action='store_true',
+                        help='check the spec against installed data and print the plan and scope; packs nothing')
+    args = parser.parse_args()
+    result = build_ability_override(preview=args.preview)
     print(json.dumps(dict(status=result['status'], detail=result['detail'], **result['report']), indent=2))
     return 0
 

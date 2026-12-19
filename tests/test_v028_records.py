@@ -242,6 +242,9 @@ class RecordsV028(unittest.TestCase):
         tables['cdir_events_dilemma_choice_details_tables'] = [
             row('cdir_events_dilemma_choice_details_tables', choice_key='OPTION_A', dilemma_key='test_ref_dilemma')]
         self.assertGateFails('dilemma:no_payload_free_FIRST_SECOND_precedent', tables=tables)
+        facts = self.build(tables=tables)['report']['facts']
+        self.assertIn('payload-free scripted dilemma choice sets: OPTION_A=1 (0 with exactly FIRST,SECOND; '
+                      'options with values excluded)', facts)
 
     def test_unconfirmed_loc_pattern_fails(self):
         loc = [e for e in fixture_loc() if not e[0].startswith('incidents_')]

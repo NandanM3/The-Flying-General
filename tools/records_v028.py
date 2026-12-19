@@ -331,13 +331,21 @@ def build_records(data=None, environ=None):
     except Exception as exc:
         return dict(packed=False, detail='game_data_unavailable', files={},
                     report=dict(report, failures=['game_data_unavailable:' + str(exc)[:160]], facts=[]))
-    ok, gate, ctx = evaluate(data, plan)
+    try:
+        ok, gate, ctx = evaluate(data, plan)
+    except Exception as exc:  # unreadable pack or unexpected data: fail closed, reported
+        return dict(packed=False, detail='gate_error', files={},
+                    report=dict(report, failures=['gate_error:' + type(exc).__name__ + ':' + str(exc)[:160]], facts=[]))
     report.update(failures=gate.failures, facts=gate.facts)
     if not ok:
         return dict(packed=False, detail='gate_failed:' + gate.failures[0][:120], files={}, report=report)
-    files, rows, reused = encode_records(plan, ctx, encode_db)
-    loc_bytes = encode_loc([(k, v, False) for k, v in plan['loc']], ctx['loc_version'])
-    decode_loc(loc_bytes)  # strict self-check
+    try:
+        files, rows, reused = encode_records(plan, ctx, encode_db)
+        loc_bytes = encode_loc([(k, v, False) for k, v in plan['loc']], ctx['loc_version'])
+        decode_loc(loc_bytes)  # strict self-check
+    except Exception as exc:
+        return dict(packed=False, detail='encode_error', files={},
+                    report=dict(report, failures=['encode_error:' + type(exc).__name__ + ':' + str(exc)[:160]]))
     files[loc_path(ctx)] = loc_bytes
     report.update(reused=reused, versions={t: ctx['tables'][t]['version'] for t in TABLES},
                   loc_path=loc_path(ctx), loc_version=ctx['loc_version'], paths=sorted(files))

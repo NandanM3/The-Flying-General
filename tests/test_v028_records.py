@@ -243,5 +243,17 @@ class RecordsV028(unittest.TestCase):
         self.assertGateFails('cdir_events_incident_payloads_tables:not_installed', tables=tables)
 
 
+class RecordsV028Errors(unittest.TestCase):
+    def test_unreadable_pack_fails_closed(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        path = pathlib.Path(tmp.name) / 'test_broken.pack'
+        path.write_bytes(b'NOTAPACK' + bytes(40))
+        result = R.build_records(GameData([Pack(path.name, path, False)], SCHEMA))
+        self.assertFalse(result['packed'])
+        self.assertEqual(result['detail'], 'gate_error')
+        self.assertTrue(result['report']['failures'][0].startswith('gate_error:'))
+
+
 if __name__ == '__main__':
     unittest.main()

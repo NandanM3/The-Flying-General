@@ -2,9 +2,9 @@
 
 ## Latest verified status
 
-Latest manual test: V0.2.6 (installed SHA-256 `3c728abeef04af7013ba348d8c483b4ad2f0ab3cfe760435425004cd2ef19d65`, built from bd04e5b). Lü Bu's move to Gao Gan and leadership worked again; the opening then aborted because `MODIFY_CHARACTER:default_force_orientation_angle` is nil at runtime, before native `create_force` ran. Vassalage, war, companions and settlements were never touched. Sanitized log: docs/diagnostics/2026-12-19-v026-runtime.txt. No successful opening yet.
+Latest manual test: V0.2.7 (installed SHA-256 `6443c8a312c7bc1a03011557a3c8f5cd995468ad4a6c8c5542ca49c16a295bb6`, independently checked). User report (docs/NEXT_INCREMENT.md; manual observations, no FGLL log lines were found on collection): independence from Yuan Shao worked and caused war with Yuan Shao; still at war with Dong Zhuo; Lü Bu faction leader with a one-turn cooldown; the retained army holds Gao Gan, Gao Shun and Guo Yuan, not Lü Bu; one settlement kept; treasury 8000 (grant worked), -1000/turn then -1300/turn; a manual Lü Bu swap is offered for 3000 (completion not verified); Diaochan absent; salary-heavy court. V0.2.7 is a partial-success baseline, not a verified release.
 
-User priority change (docs/diagnostics/2026-12-19-v026-result-and-next-task.md): Lü Bu need not be the first general; leaving Yuan Shao's vassalage, a viable army and the mercenary objective come first. CLAUDE.md's "Immediate priority" paragraph predates this change and still lists the old opening; the user may want to update it.
+User decision (2026-12-19): keep the settlement, deploy Lü Bu manually; finances, the employment loop, Diaochan, a Rage of Lü Bu buff and the story drafts come next. CLAUDE.md's priority paragraph was updated accordingly.
 
 V0.2 was the first campaign that launched. V0.2.3 launched with Lü Bu and Diaochan in court, but opening goals were unmet. Launch success is not opening acceptance.
 
@@ -23,6 +23,7 @@ The duplicate-companion regression was a fixture error: Python dictionaries reac
 | V0.2.4 candidate | 40d0dfb6a1d6044cdd0ef1e59a242621b24e293a5c7e7d01ba09ba4464d36fec | Pack/compile checks, 123937 bytes; latest user test failed; installed hash was not independently matched |
 | V0.2.5 candidate | f33d15bf25a53d592761fa647522b802e9a7db5909c746075db40fd7e6daf971 | Installed hash matched c8c80a6 build; legacy army wrapper a silent no-op |
 | V0.2.6 candidate | 3c728abeef04af7013ba348d8c483b4ad2f0ab3cfe760435425004cd2ef19d65 | Installed hash matched bd04e5b build, 109731 bytes; aborted on nil `default_force_orientation_angle` |
+| V0.2.7 candidate | 6443c8a312c7bc1a03011557a3c8f5cd995468ad4a6c8c5542ca49c16a295bb6 | Independence, war, leader, grant worked (user report); Lü Bu not in army; Diaochan absent |
 
 Older versioned source/build scripts remain for regression diagnosis. Shared adapters have evolved, so rebuilding an older script may differ from its historical binary. No historical tag claims verification.
 
@@ -32,7 +33,20 @@ Confirmed in the engine: step 1 works (Lü Bu CQI 157 moved from **Dong Zhuo's**
 
 Investigation (public 3K interface reference + WH2/Troy campaign-manager docs; see VERIFIED_API.md): the wrapper is not in the 3K reference; documented versions take a `"character_cqi:N"` lookup string and an optional callback, not a bare CQI plus `'new_general', nil, 100`. The 3K-native path is `MODIFY_CHARACTER:create_force(region, units, x, y, id, health, orientation)` with `default_force_orientation_angle()`, observable through `ScriptedForceCreated`/`MilitaryForceCreated`. A 3K general leads at most six units; the old list had 14. There is no scripted character-cooldown API; `set_is_deployable` is the only deployment switch and `get_is_deployable()`/`is_deployed()` can observe it. Timing was not the defect, so the polling window was not raised.
 
-## V0.2.7 candidate (branch fix/independence-first-retained-army, runtime untested)
+## V0.2.8 candidate (branch feature/sword-for-hire-v028, runtime untested)
+
+Builds `script/campaign/mod/zzzz_fgll_190_v028.lua` (log tag `[FGLL 190 V028]`) plus, when the evidence gates pass, the player-facing records. Implemented (mock-tested only):
+- **Opening** = V0.2.7 minus the landless gift and minus the automatic Lü Bu join: independence, war with Dong Zhuo, read-only anchor army, Lü Bu leader (`STAGE lu_bu_deploy ok=true result=manual_by_player`), Gao Shun moved and offered a retinue slot, Diaochan, one-time funds. `END opening ...` summarises.
+- **Diaochan**: all factions searched by template; one living instance is moved, created only if none exists (`create_character_from_template('general', '3k_general_water', template, false)`, doc-level), never resurrected, duplicates block. After 190E's MTU Dong-chain incident moves her to Dong Zhuo she is moved back, only if she had joined us.
+- **Economy**: an `ECONOMY` line every turn up to 30, then every 5 (treasury start/now, game net since last turn, stipend and support paid, `projected_net_income`, `losing_money`, force upkeep, forces, regions, characters, deployed/undeployed) and `COURT` lines on turns 1–2. Read-only; unavailable methods report `unavailable`. No salary or court change.
+- **Employment loop** (docs/MERCENARY_PLAN.md "V0.2.8"): offers by dilemma, one contract, stipend 1500/turn ledger-first (no double pay on reload), review/termination, rival offers/switching, automatic end on war/death, temporary support 700/turn ≤5 turns, status bundle, `PAY`/`CONTRACT`/`PROMPT`/`STATUS` lines.
+- **Records** (`tools/records_v028.py`): 5 dilemmas, 12 incidents, 5 status bundles, 64 loc lines. Packed only if read-only gates against the installed data pass (table versions, loc format/version/folder, loc key patterns confirmed on installed scripted records, FIRST/SECOND choices, precedent for payload-less events, employer factions, no key clash, reference bundle). The build report lists failures; the script logs `RECORDS packed=` and, without records, `would_offer` lines only.
+- **Rage of Lü Bu** (`tools/ability_override.py`): guarded single-row ×1.25 override of one damage field, **disabled** until `references/ability_buff_v028.json` names the record found by `python tools/inspect_local_db.py ability`. Refuses non-damage fields, shared records (unless the user accepts the listed scope), before-value mismatches and any change beyond that field. No buff exists until it is enabled, packed and tested.
+- **Evidence tools**: `tools/inspect_local_db.py` (versions, formats, events, factions, ability), `tools/game_data.py` (read-only pack/loc access), extended `tools/find_call_shapes.py`; RPFM subset `references/schema_subset_3k.ron`.
+
+Pending (not implemented): military access, protection, recruitment, replenishment, patron-side payment, court cleanup (needs the expense breakdown), isolated clone for a shared Rage record, Momentum. Portable suite: 225 run, OK, 17 local-dependent skips.
+
+## V0.2.7 candidate (branch fix/independence-first-retained-army, merged; partial success per user report above)
 
 Route chosen after comparing alternatives (docs/OPENING_ROUTES.md): no army is created. Stages, each logging its own `STAGE <name> ok=… result=…` line:
 1. `independence` first, with no character or army involved: optional read-only precheck `can_apply_automatic_diplomatic_deal`, then the statically evidenced `diplomacy_manager:apply_automatic_deal_between_factions(host, Yuan Shao, data_defined_situation_vassal_declares_independence, true)`, then read-back (`get_vassal_master` nil, `is_vassal` not true) and whether it caused war with Yuan Shao.
@@ -73,15 +87,16 @@ V0.2.4 sources and builder are unchanged. The mock gained an opt-in clock and an
 
 ## Next task
 
-1. Gaming PC, read-only, no game launch (verifies the new call shapes against the installed scripts):
-   `git fetch origin`, `git switch fix/independence-first-retained-army`, `git pull --ff-only`, set `FGLL_LOCAL_DATA`, then `python tools/find_call_shapes.py | Out-File -Encoding utf8 $env:TEMP\fgll_call_shapes.txt`. Return (reviewed, short call lines only) the sections `def apply_automatic_deal_between_factions`, `can_apply_automatic_diplomatic_deal`, `is_vassal`, `get_modify_military_force`, `add_existing_character_as_retinue`, `military_force_retinues`, `settlement_gifted_as_if_by_payload` and `def spawn_character_create_army`.
-   Stop and send the output instead of testing if: the manager's parameters are not (primary, target, deal, silent); a base call passes `add_existing_character_as_retinue` anything other than (modify character, boolean); or `get_modify_military_force` is never called with a query force.
-2. Otherwise build V0.2.7 (`python tools/build_local.py`), install manually, start a dedicated new 190 Gao Gan campaign, play to the start of turn 3, and return: installed SHA-256; every `[FGLL 190 V027]` line plus adjacent Lua errors (sanitized); in the UI: vassal of Yuan Shao?, at war with Yuan Shao?, at war with Dong Zhuo?, faction leader, which army Lü Bu is in (and that army's general) and whether he appears on the map, Gao Shun, settlements owned, regionless bundle, treasury turns 1–3 with the income/upkeep tooltip.
-3. What the result resolves: `STAGE independence` answers whether the deal ends vassalage on turn 1 by itself and whether it causes war with Yuan Shao; `STAGE lu_bu_join_army` answers whether `add_existing_character_as_retinue` deploys a court character into an existing army and how the engine exposes a retinue general; `STAGE funds` + `TREASURY` answer whether `increase_treasury` works and holds; `STAGE landless` answers whether the gift works once every guard is satisfied (or names the guard that held); `PATRON` lines give M1/M3 evidence for the mercenary plan.
+V0.2.8 on the gaming PC, in this order (exact commands in docs/LOCAL_BUILD.md, "V0.2.8"):
+1. Read-only evidence, no game launch: `python tools/find_call_shapes.py` (sections `trigger_dilemma`, `trigger_incident`, `DilemmaChoiceMadeEvent`, `context_choice`, `dilemma_choice_made`, `projected_net_income`, `force_upkeep`, `create_character_from_template`, `faction_apply_effect_bundle`, `def trigger_dilemma`, `def trigger_incident`); `python tools/inspect_local_db.py versions`, `formats`, `events`, `factions --keys <four employer keys, comma-separated>` and `ability`. Return short lines only.
+2. `python tools/build_local.py`: return the artifact hash, `records_packed`, `records_detail`, the failure list and `ability_override`.
+3. Manual test in a new 190 Gao Gan campaign to the start of turn 8 (checklist in docs/LOCAL_BUILD.md); collect `lua_mod_log.txt` before relaunching the game.
+
+What it resolves: whether script-triggered dilemmas/incidents and status bundles work (records gates + `PROMPT launched=`), the 0/1 base of `DilemmaChoiceMadeEvent:choice()` (`CHOICE` line vs the button pressed), whether `increase_treasury` stipends hold (`PAY ... detail=paid:before=;after=`), the court/army expense split (`ECONOMY`/`COURT` + tooltip), whether Diaochan arrives once, and the real Rage of Lü Bu record for the buff.
 
 Migration adds only portability wrappers, explicit local-test prerequisites, documentation and CI. See docs/MIGRATION_AUDIT.md for validation results. No game installation, saves or original ModLab files changed.
 
 
 ## Latest user direction: playable employment compromise
 
-See docs/NEXT_INCREMENT.md for V0.2.7 manual observations, accepted retained settlement/manual deployment, economic and mercenary priorities, requested ability buff and original story drafts. This supersedes the strict landless-first gate. These new features are specifications, not implemented functionality.
+See docs/NEXT_INCREMENT.md for V0.2.7 manual observations, accepted retained settlement/manual deployment, economic and mercenary priorities, requested ability buff and original story drafts. This supersedes the strict landless-first gate. V0.2.8 implements the parts listed above; all of it is mock-tested only until the gaming-PC test.

@@ -1,8 +1,40 @@
 # Mercenary / patronage plan ("Sword for Hire"), staged
 
-Status 2026-12-19: planned, not implemented in any packaged build. Nothing here claims working patronage. The pure planners already in the repository (`src/systems/patronage.lua`, `mercenary_contracts.lua`, `recruitment.lua`) are mock-tested logic only; the V0.2.2 adapter (`src/adapters/three_kingdoms_mercenary_v022.lua`) has never run in the engine.
+Status 2026-12-19: M1 (player choice), M2 (host-side stipend) and M5 (termination/switching) are implemented in the V0.2.8 candidate (branch `feature/sword-for-hire-v028`), mock-tested only; nothing here is engine-verified. M3 (protection/access), M4 (recruitment/replenishment) and patron-side payment remain pending. The older pure planners (`src/systems/patronage.lua`, `mercenary_contracts.lua`, `recruitment.lua`) and the V0.2.2 adapter are not used by V0.2.8 (the adapter enabled DLC mercenary treaty components; not reused).
 
-Prerequisite (V0.2.7 opening): Gao Gan host independent of Yuan Shao, at war with Dong Zhuo, Lü Bu leader and in a living army. Landless is preferred but not required to start M1–M3.
+Prerequisite (V0.2.7 user test, docs/NEXT_INCREMENT.md): Gao Gan host independent of Yuan Shao (and at war with it), at war with Dong Zhuo, Lü Bu leader. The settlement is kept and Lü Bu is deployed manually (accepted compromise).
+
+## V0.2.8 implementation (sword for hire)
+
+Pure rules: `src/systems/employment.lua` (state, eligibility, contract reconcile, payment intents, prompts, choices, codec). Engine calls: `src/adapters/three_kingdoms_employment_v028.lua`. Turn loop: `src/bootstrap_v028_turns.lua`. Text: `src/campaigns/flying_general/story_v028.lua`; records: `tools/records_v028.py`.
+
+- **Board**: opens once the host has no vassal master (`BOARD opened`, story "A Spear Without a Master"). No automatic employer, no tribute, no vassalage.
+- **Eligibility** (each turn, from faction queries): alive, not human, not at war with the host, not Dong Zhuo, not the current employer, not in rehire cooldown, not recently declined. Reasons are logged per employer (`PROMPT none reason=`). Yuan Shao is eligible only once the war from independence has ended.
+- **Offers**: at most one dilemma per turn, rotating through eligible employers; FIRST accepts, SECOND declines (no offer from that employer for `decline_cooldown` turns). An unanswered prompt expires after `pending_expiry_turns`.
+- **One active contract**; accepting a rival offer ends the current one (`switched`) and starts the new one. Rival offers come every `rival_interval` turns while employed.
+- **Stipend**: at most once per contract per turn, from the turn after acceptance. The ledger (contract id + turn) is saved *before* the treasury call, so a reload never pays twice; a failed payment is logged and not retried that turn. Each payment logs treasury before/after.
+- **Review** ("The Weight of an Oath") every `review_interval` turns: "Our service is finished" ends the contract (stipend stops, `rehire_cooldown` before that employer offers again, no other penalty); "We honour the agreement" keeps it.
+- **Automatic end**: employer destroyed, human, or at war with the host → contract ends, `CONTRACT ended` + notice incident; no payment that turn. Unknown facts never pay (`employer_unknown:no_payment`).
+- **Temporary support** (separate from employer pay, logged as `PAY kind=support`): only while unemployed, from turn 2, at most 5 turns and 3500 gold in total, ends for good at the first contract.
+- **Status**: one effect bundle (no effects, text only) for "no patron" or "serving <employer>"; only our own bundles are added/removed.
+- **Story**: Spear (board opens), Red Hare (first contract, Diaochan or Gao Shun variant, with the actual terms from config), Silver Before Blood (after the first verified payment of each contract; never pays), Letter Beneath the Lamp (after Diaochan joins), Oath (the review dilemma). Each once, tracked in saved state.
+- Without packed records (gates failed) the loop still pays support and logs `PROMPT ... launched=false detail=would_offer:records_not_packed`; no dilemma is triggered with a missing key.
+
+## V0.2.8 balance (provisional, from the V0.2.7 report)
+
+Observed: treasury 8000 after the one-time grant, -1000/turn at first, later -1300/turn, settlement kept (its income is already inside that figure). Expense attribution (court salaries vs army upkeep) is unknown: the `ECONOMY` and `COURT` lines plus the in-game tooltip must supply it.
+
+| Item | Value | Net vs -1300 |
+|---|---|---|
+| Stipend, every employer | 1500/turn | +200/turn |
+| Temporary support (unemployed) | 700/turn, ≤5 turns, ≤3500 total | -600/turn |
+| Worst case before any contract (turns 2–6) | 5 × -600 | -3000 from 8000 |
+
+No salary is changed globally and nobody is dismissed: court cleanup waits for the expense breakdown. Values live in `config_v028.lua`; adjust after the first manual test.
+
+## Pending (not implemented, never promised in text)
+
+Military access, protection, recruitment, replenishment and patron-side payment (`pending_benefits` in config). The offer text says so explicitly.
 
 Evidence levels: runtime / static / doc, as in docs/OPENING_ROUTES.md.
 

@@ -40,6 +40,12 @@ API evidence includes lib_ironicscriptdata.lua (query model, template identities
 - `src/expanded.rs`/`src/export.rs` demonstrate merging generated faction data into both campaign startpos files from the selected 190E pack, rather than shipping a competing standalone startpos. This is a design reference only; exact Epic pack/version compatibility has not been validated.
 - `docs/startpos-crash-log.md` documents startpos-generation crashes with new faction rows and strict template assumptions. No startpos code or faction data was incorporated.
 
+## Total War scripting documentation (reference only)
+
+- Three Kingdoms events & interfaces: https://chadvandy.github.io/tw_modding_resources/3k/scripting_doc.html (generated game documentation hosted by a community member; page footer "Last updated 07/02/21").
+- Campaign-manager docs for sibling titles, used only to understand the legacy `create_force_with_existing_general` wrapper contract: https://chadvandy.github.io/tw_modding_resources/WH2/campaign/campaign_manager.html and https://chadvandy.github.io/tw_modding_resources/Troy/campaign/campaign_manager.html.
+- Read 2026-12-19. Only method names/signatures are recorded in VERIFIED_API.md; no code copied. Documentation is not runtime evidence.
+
 ## Regionless recruitment reference
 
 - Author: Huoshengyu.

@@ -28,6 +28,8 @@ local state = {campaign='3k_main_campaign_map', turn=1,
 local function event(name)
     events[#events+1] = name
 end
+local fire_event -- assigned below; used by force creation to raise events
+local char_query -- assigned below; used by force_query:general_character
 
 local function find_char_cqi(cqi)
     for _, ch in ipairs(characters) do
@@ -71,6 +73,13 @@ local function force_query(force)
     q.active_stance = function()
         return 'MILITARY_FORCE_ACTIVE_STANCE_TYPE_NONE'
     end
+    q.faction = function() return fq[force.faction] or nullq end
+    q.general_character = function()
+        for _, ch in ipairs(characters) do
+            if ch.has_force and ch.force == force.id then return char_query(ch) end
+        end
+        return nullq
+    end
     return q
 end
 
@@ -82,7 +91,7 @@ local function region_query(reg)
     return q
 end
 
-local function char_query(ch)
+char_query = function(ch)
     local q = {}
     q.cqi = function() return ch.cqi end
     q.is_null_interface = function() return false end
@@ -107,6 +116,10 @@ local function char_query(ch)
     q.is_faction_leader = function()
         local data = factions[ch.faction]
         return data ~= nil and data.leader_cqi == ch.cqi
+    end
+    q.get_is_deployable = function() return ch.deployable and true or false end
+    q.is_deployed = function()
+        return (ch.has_force or ch.retinue_force ~= nil) and true or false
     end
     return q
 end
@@ -277,6 +290,48 @@ cm.modify_faction = function(_, key)
     m.decrease_treasury = function(_, amount) data.treasury = data.treasury - amount end
     return m
 end
+-- Shared force spawn for both creation paths. Hypothesis switches (off by
+-- default; none is engine evidence):
+--   force_creation_async_delay  force appears after N seconds of clock time
+--   max_units_per_general       silently reject larger lists (3K retinue cap)
+--   require_deployable          silently reject undeployable characters
+local function spawn_force_for(ch, faction_key, unit_list, region_key, id)
+    local count = 0
+    if type(unit_list) == 'string' and unit_list ~= '' then
+        local _, commas = unit_list:gsub(',', ',')
+        count = commas + 1
+    end
+    if type(opts.max_units_per_general) == 'number' and count > opts.max_units_per_general then
+        event('force_rejected_unit_cap:' .. tostring(count))
+        return nil
+    end
+    if opts.require_deployable and not ch.deployable then
+        event('force_rejected_undeployable')
+        return nil
+    end
+    local function materialise()
+        local fid = next_force_id
+        next_force_id = next_force_id + 1
+        add_force(faction_key, fid, count, nil)
+        ch.faction = faction_key
+        ch.has_force = true
+        ch.force = fid
+        ch.retinue_force = nil
+        event('force_spawned:' .. tostring(region_key))
+        if id ~= nil then
+            fire_event('ScriptedForceCreated', {id=function() return id end})
+        end
+        fire_event('MilitaryForceCreated', {
+            military_force_created=function() return force_query(forces[fid]) end})
+    end
+    if type(opts.force_creation_async_delay) == 'number' then
+        cm.callback(cm, materialise, opts.force_creation_async_delay)
+        return nil
+    end
+    materialise()
+    return nil
+end
+
 cm.modify_character = function(_, target)
     local cqi
     if type(target) == 'number' then cqi = target
@@ -306,6 +361,26 @@ cm.modify_character = function(_, target)
         event('move:' .. tostring(ch.template))
         if opts.allow_move == false or not factions[faction_key] then return end
         ch.faction = faction_key
+        -- Observed in V0.2.5 runtime: the moved commander leaves his old force.
+        if ch.has_force then
+            ch.has_force = false
+            ch.force = nil
+        end
+        ch.deployable = false
+    end
+    m.default_force_orientation_angle = function(_) return 1.5 end
+    -- 3K reference: MODIFY_CHARACTER:create_force(region_key, unit_list, x, y,
+    -- id, starting_health_percentage_override, starting_orientation_angle).
+    m.create_force = function(_, region_key, unit_list, x, y, id, health, orientation)
+        force_calls[#force_calls+1] = {method='character', cqi=ch.cqi,
+            faction=ch.faction, unit_list=unit_list, region_key=region_key, x=x, y=y,
+            id=id, health=health, orientation=orientation}
+        event('create_force:' .. tostring(region_key))
+        if opts.allow_create_force == false then return end
+        assert(type(region_key) == 'string' and type(unit_list) == 'string',
+            'create_force expects region_key then unit_list strings')
+        if not regions[region_key] or regions[region_key].owner ~= ch.faction then return end
+        spawn_force_for(ch, ch.faction, unit_list, region_key, id)
     end
     return m
 end
@@ -369,31 +444,13 @@ cm.create_force_with_existing_general = function(_, cqi, faction_key, unit_list,
         category=category, subtype=subtype, size=size}
     event('create_force:' .. tostring(region_key))
     if opts.allow_create_force == false then return nil end
+    -- V0.2.5 runtime evidence: the legacy wrapper returned without error and
+    -- created nothing when given a bare cqi. Opt-in model of that observation.
+    if opts.legacy_wrapper_noop then return nil end
     local ch = find_char_cqi(cqi)
     if not ch or not factions[faction_key] then return nil end
     if not regions[region_key] or regions[region_key].owner ~= faction_key then return nil end
-    local count = 0
-    if type(unit_list) == 'string' and unit_list ~= '' then
-        local _, commas = unit_list:gsub(',', ',')
-        count = commas + 1
-    end
-    local function materialise()
-        local id = next_force_id
-        next_force_id = next_force_id + 1
-        add_force(faction_key, id, count, nil)
-        ch.faction = faction_key
-        ch.has_force = true
-        ch.force = id
-        ch.retinue_force = nil
-        event('force_spawned:' .. tostring(region_key))
-    end
-    -- Hypothesis model only: the real engine timing is unknown. When set,
-    -- the force appears after this many seconds of mock clock time.
-    if type(opts.force_creation_async_delay) == 'number' then
-        cm.callback(cm, materialise, opts.force_creation_async_delay)
-        return nil
-    end
-    materialise()
+    spawn_force_for(ch, faction_key, unit_list, region_key, nil)
     return nil
 end
 cm.saved_value_exists = function(_, key, group)
@@ -468,7 +525,7 @@ local env = {
 }
 setmetatable(env, {__index=_G})
 
-local function fire_event(event_name, context)
+fire_event = function(event_name, context)
     local names = {}
     for name in pairs(listeners) do names[#names+1] = name end
     table.sort(names)

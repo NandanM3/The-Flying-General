@@ -244,8 +244,11 @@ cm.get_local_faction = function() return state.local_faction end
 cm.add_first_tick_callback = function(_, fn)
     first_tick_callbacks[#first_tick_callbacks+1] = fn
 end
+-- clock.now only advances when opts.use_clock is set (V0.2.5 tests). Without
+-- it, callbacks run in ascending delay order exactly as before.
+local clock = {now=0}
 cm.callback = function(_, fn, delay)
-    callbacks[#callbacks+1] = {fn=fn, delay=delay or 0}
+    callbacks[#callbacks+1] = {fn=fn, delay=delay or 0, due=clock.now + (delay or 0)}
     return true
 end
 cm.modify_faction = function(_, key)
@@ -374,13 +377,23 @@ cm.create_force_with_existing_general = function(_, cqi, faction_key, unit_list,
         local _, commas = unit_list:gsub(',', ',')
         count = commas + 1
     end
-    local id = next_force_id
-    next_force_id = next_force_id + 1
-    add_force(faction_key, id, count, nil)
-    ch.faction = faction_key
-    ch.has_force = true
-    ch.force = id
-    ch.retinue_force = nil
+    local function materialise()
+        local id = next_force_id
+        next_force_id = next_force_id + 1
+        add_force(faction_key, id, count, nil)
+        ch.faction = faction_key
+        ch.has_force = true
+        ch.force = id
+        ch.retinue_force = nil
+        event('force_spawned:' .. tostring(region_key))
+    end
+    -- Hypothesis model only: the real engine timing is unknown. When set,
+    -- the force appears after this many seconds of mock clock time.
+    if type(opts.force_creation_async_delay) == 'number' then
+        cm.callback(cm, materialise, opts.force_creation_async_delay)
+        return nil
+    end
+    materialise()
     return nil
 end
 cm.saved_value_exists = function(_, key, group)
@@ -531,11 +544,13 @@ end
 mock.pending_callbacks = function() return #callbacks end
 mock.run_next_callback = function()
     if #callbacks == 0 then error('No pending callback') end
+    local key = opts.use_clock and 'due' or 'delay'
     local best = 1
     for i = 2, #callbacks do
-        if callbacks[i].delay < callbacks[best].delay then best = i end
+        if callbacks[i][key] < callbacks[best][key] then best = i end
     end
     local cb = table.remove(callbacks, best)
+    if opts.use_clock and cb.due > clock.now then clock.now = cb.due end
     cb.fn()
     return cb.delay
 end
@@ -547,6 +562,7 @@ mock.run_all_callbacks = function()
         mock.run_next_callback()
     end
 end
+mock.now = function() return clock.now end
 local function turn_context(faction_key, turn)
     local t = turn or state.turn
     return {

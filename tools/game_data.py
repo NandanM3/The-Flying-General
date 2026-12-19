@@ -182,10 +182,10 @@ class GameData:
         return [(r, f) for r, f in self.rows(table) if all(r.get(k) == v for k, v in match.items())]
 
     def loc(self):
-        """{key: (text, pack_label)} first occurrence wins; plus per-file errors."""
+        """entries {key: (text, pack_label)} first occurrence wins; errors, files, versions {v: count}."""
         if self._loc is not None:
             return self._loc
-        entries, errors, files = {}, [], []
+        entries, errors, files, versions = {}, [], [], {}
         for pack in self.packs:
             for entry in sorted(pack.entries, key=lambda e: e['path'].lower()):
                 if not entry['path'].lower().endswith('.loc'):
@@ -196,9 +196,10 @@ class GameData:
                 except Exception as exc:
                     errors.append((pack.label, entry['path'], str(exc)))
                     continue
+                versions[decoded['version']] = versions.get(decoded['version'], 0) + 1
                 for key, text, _ in decoded['entries']:
                     entries.setdefault(key, (text, pack.label))
-        self._loc = dict(entries=entries, errors=errors, files=files)
+        self._loc = dict(entries=entries, errors=errors, files=files, versions=versions)
         return self._loc
 
 

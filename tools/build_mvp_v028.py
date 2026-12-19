@@ -51,3 +51,20 @@ def build_script_v028(records_packed=False, records_detail='not_built'):
     for bootstrap in BOOTSTRAPS:
         chunks.append((ROOT / 'src' / bootstrap).read_text(encoding='utf-8'))
     return '\n'.join(chunks).encode('utf-8')
+
+
+def build_files_v028(records=None):
+    """All pack files for V0.2.8: the script plus the gated records, if packed.
+
+    records: the result of records_v028.build_records(); None builds the script only.
+    The script is told whether its records exist so it never triggers a missing key.
+    """
+    packed = bool(records and records.get('packed'))
+    detail = records.get('detail', 'not_built') if records else 'not_built'
+    files = {SCRIPT_PATH: build_script_v028(packed, detail)}
+    if packed:
+        for path, data in records['files'].items():
+            if path.lower() == SCRIPT_PATH.lower() or path in files:
+                raise ValueError('Record path clashes with the script: ' + path)
+            files[path] = data
+    return files

@@ -22,25 +22,30 @@ Local Git must be authenticated to your GitHub account before cloning/pulling/pu
 
 ## V0.2.8 (branch feature/sword-for-hire-v028)
 
-The build reads installed packs **read-only** to decide whether the player-facing records can be packed (`tools/records_v028.py`) and, when enabled, to derive the Rage of Lü Bu row (`tools/ability_override.py`). Base packs come from the `pack` paths in `audit/base-indexes/*.pack.json` under `FGLL_LOCAL_DATA`, or from every `*.pack` in `FGLL_GAME_DATA` if that is set; 190E from `FGLL_190E_PACK` or `working/190_expanded_all_in_one_epic.pack`. Nothing is written to them, and no proprietary row or text is committed: the derived Rage row exists only inside your local build.
+The build reads installed packs **read-only** to decide whether the player-facing records can be packed (`tools/records_v028.py`) and, when enabled, to derive the Rage of Lü Bu row (`tools/ability_override.py`). Base packs come from the `pack` paths in `audit/base-indexes/*.pack.json` under `FGLL_LOCAL_DATA`, or from every `*.pack` in `FGLL_GAME_DATA` if that is set (mod and movie packs there are skipped by their header type); 190E from `FGLL_190E_PACK` or `working/190_expanded_all_in_one_epic.pack`. Nothing is written to them, and no proprietary row or text is committed: the derived Rage row exists only inside your local build.
 
-Read-only evidence (review before sharing; short lines only):
+Read-only evidence (review before sharing; short lines only). Run 1 is in `docs/diagnostics/2026-12-19-v028-evidence`. Run 2 sets `FGLL_GAME_DATA` to the game's `data` folder (the one holding `local_en.pack`) so the base English loc is scanned:
 
 ```powershell
-python tools/find_call_shapes.py | Out-File -Encoding utf8 $env:TEMP\fgll_call_shapes_v028.txt
+$env:FGLL_GAME_DATA = '<game install>\data'
 python tools/inspect_local_db.py versions
 python tools/inspect_local_db.py formats
-python tools/inspect_local_db.py events
-python tools/inspect_local_db.py factions --keys 3k_main_faction_cao_cao,3k_main_faction_liu_bei,3k_main_faction_sun_jian,3k_main_faction_yuan_shao
 python tools/inspect_local_db.py ability
+python tools/inspect_local_db.py ability --key-contains lu_bu --key-contains rage --limit 12
+python tools/inspect_local_db.py ability --key <candidate key>
+python tools/inspect_local_db.py stats --contains morale
+python tools/inspect_local_db.py eventkeys --contains gao_gan
+python tools/find_call_shapes.py --only gao_gan_faction_key,gao_gan_named --max 60
 python tools/records_v028.py
 ```
+
+`ability` searches the names "Rage of", "Rage of Bu", "Lü Bu" and "Lu Bu" and the key fragment `lu_bu` by default; `--text` and `--key-contains` replace those lists. Run 1's other commands (`events`, `factions --keys ...`, the full `find_call_shapes.py`) need not be repeated.
 
 `records_v028.py` prints the gate result without building; `python tools/records_v028.py --text` prints the generated English text. If `formats` reports no loc files, the English loc pack is not among the indexed base packs: set `FGLL_GAME_DATA` to the game's `data` folder and rerun.
 
 Records gate failures are expected on the first run if any assumption is wrong; the build then packs the script only and the campaign stays playable (support pays, offers are logged as `would_offer`). Send the `records.failures` list.
 
-Rage of Lü Bu: after `inspect_local_db.py ability`, the record is filled into `references/ability_buff_v028.json` (keys, field, expected before-value, evidence) and `enabled` set to true, by Claude from your output or by you. The next build reports `ability_override: packed:<table>.<field>:<before>-><after>` or the refusal reason.
+Rage of Lü Bu (+5000 damage and a morale hit): after the `ability` and `stats --contains morale` output, `references/ability_buff_v028.json` is filled (ability key, damage table/row/field and expected before-value, the enemy-only phase, an installed morale precedent phase/stat and the morale value, the exact `accept_scope` list, evidence) by Claude from your output. You accept the scope and morale value; then `enabled` is set to true. The next build reports `ability_override: packed:damage:<field>:<before>-><after>;morale:<stat>:<value>` or the refusal reason.
 
 ### Manual checklist (new 190 Gao Gan campaign, play to the start of turn 8)
 
@@ -56,4 +61,4 @@ Collect `lua_mod_log.txt` right after quitting, before relaunching the game (V0.
 8. Save, reload, end turn: treasury rises by one stipend only; no repeated story.
 9. Rival offer (every 4 turns) and the review "The Weight of an Oath" (every 5): press "Our service is finished" once in a test; the stipend must stop the next turn.
 10. Expenses: the income/upkeep tooltip on turns 1 and 2 (court salaries vs army upkeep) next to the `ECONOMY`/`COURT` lines.
-11. Rage of Lü Bu (only if the build report says `packed:`): ability tooltip value before/after in a custom or campaign battle, and cooldown/duration unchanged.
+11. Rage of Lü Bu (only if the build report says `packed:`): in a custom or campaign battle, the ability tooltip damage before/after (+5000), enemy morale dropping when it hits (unit card morale or rout), allies unaffected, and cooldown/duration unchanged. Note whether other heroes' abilities changed (they must not).

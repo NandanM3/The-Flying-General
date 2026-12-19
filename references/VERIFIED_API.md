@@ -47,6 +47,14 @@ Installed SHA-256 `6443c8a3…6bb6`.
 - `MODIFY_FACTION:increase_treasury(5000)` worked (3000 → 8000).
 - `MODIFY_MILITARY_FORCE:add_existing_character_as_retinue(cm:modify_character(lu_bu_cqi), true)` did not place Lü Bu (leader, one-turn cooldown) in the retained army. Gao Shun is in that army (whether he joined through the call or was already there is not logged).
 
+## Gaming-PC static evidence, V0.2.8 run 1 (2026-12-19, docs/diagnostics/2026-12-19-v028-evidence; read-only, no game launch)
+
+- Installed versions: dilemmas v1 (has `icon_override`), cdir_events_dilemma_choice_details v2, dilemma option junctions v0 (has `target`), dilemma payloads v0 (has `target_key`), incidents v1 (has `should_apply_payloads`), incident option junctions v0, incident payloads v0, effect_bundles v3, factions v41 (all four employers present), unit_abilities v18, unit_special_abilities v49, ability-to-phase junctions v1, special_ability_phases v32, phase stat effects v3, phase attribute effects v1, battle_vortexs v15, projectiles v46, land_units_to_unit_abilites_junctions v0, effect_bonus_value_unit_ability_junctions v0.
+- Loc: 190E files are `FF FE LOC 00`, version 1, 0 decode errors. The base `local_en.pack` was not among the scanned packs.
+- Call shapes in base scripts (static): `cm:modify_faction(key):trigger_dilemma(key, true)` and `:trigger_incident(key, true)` return a boolean; `cm:trigger_dilemma(faction, key, true)` also exists. `context:choice()` is 0-based (first choice = 0). `event_gen:dilemma_choice_made(query_faction, key)` returns a number. `projected_net_income()` is used by base and 190E (190E comments it as the UI's predicted net income). No `:upkeep(` call found. `decrease_treasury`, `apply_effect_bundle(key, -1)` and `character_posts()` appear in installed scripts.
+- Installed precedents: 538 dilemmas (293 not generated; 17 of those without payloads, 13 without option rows); incidents 775 not generated, 144 without payloads. A scripted payload-free dilemma's option rows are targeting conditions only (e.g. self/target-faction conditions, unique default). Reference bundle `3k_dlc04_effect_bundle_free_force` is faction-targeted, positive, shown in generic UI.
+- `3k_main_ability_rage_of_lu_ji` (190E/MTU, "Rage of Lü Ji"): `splash_attack_damage=5000`, extra melee 45, recharge 60, active 10; its phase has `damage_amount=0`, no stat effects, enemies only; granted to generic heroes of all five elements by an MTU skill. **Not** Lü Bu's Rage; listed only as a schema example.
+
 ## 3K public interface reference (documentation, not runtime evidence)
 
 Source: https://chadvandy.github.io/tw_modding_resources/3k/scripting_doc.html ("Three Kingdoms Events & Interfaces"). Signatures as documented; the page has gaps and inconsistent quoting.

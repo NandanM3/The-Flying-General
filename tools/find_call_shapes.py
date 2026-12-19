@@ -32,6 +32,20 @@ CALL_PATTERNS = [
     ('add_existing_character_as_retinue', re.compile(r'add_existing_character_as_retinue\s*\(')),
     ('ScriptedForceCreated', re.compile(r'ScriptedForceCreated')),
     ('char_lookup_str', re.compile(r'char_lookup_str\s*\(')),
+    # V0.2.7 staged opening: independence, retained army, landless gift.
+    ('apply_automatic_deal_between_factions',
+     re.compile(r'apply_automatic_deal_between_factions\s*\(')),
+    ('vassal_declares_independence', re.compile(r'vassal_declares_independence')),
+    ('can_apply_automatic_diplomatic_deal',
+     re.compile(r'can_apply_automatic_diplomatic_deal\s*\(')),
+    ('apply_automatic_diplomatic_deal', re.compile(r'[:.]\s*apply_automatic_diplomatic_deal\s*\(')),
+    ('is_vassal', re.compile(r'[:.]\s*is_vassal\s*\(')),
+    ('force_declare_war', re.compile(r'force_declare_war\s*\(')),
+    ('get_modify_military_force', re.compile(r'get_modify_military_force\s*\(')),
+    ('military_force_retinues', re.compile(r'military_force_retinues\s*\(')),
+    ('settlement_gifted_as_if_by_payload',
+     re.compile(r'settlement_gifted_as_if_by_payload\s*\(')),
+    ('increase_treasury', re.compile(r'increase_treasury\s*\(')),
 ]
 
 # Function definitions where we need the parameter list and the engine calls
@@ -42,17 +56,24 @@ DEFINITIONS = [
     ('def create_force_with_existing_general',
      re.compile(r'function\s+[\w.:]*create_force_with_existing_general\s*\(')),
     ('def char_lookup_str', re.compile(r'function\s+[\w.:]*char_lookup_str\s*\(')),
+    ('def apply_automatic_deal_between_factions',
+     re.compile(r'function\s+[\w.:]*apply_automatic_deal_between_factions\s*\(')),
+    ('def force_declare_war', re.compile(r'function\s+[\w.:]*force_declare_war\s*\(')),
+    ('def get_vassal_master', re.compile(r'function\s+[\w.:]*get_vassal_master\s*\(')),
 ]
 INNER = re.compile(r'create_force|modify_|query_|callback|is_string|is_number|is_function'
                    r'|script_error|return|game_interface|char_lookup|deploy|spawn_location'
-                   r'|orientation|unit')
+                   r'|orientation|unit|apply_automatic|can_apply|vassal|at_war')
 INNER_LIMIT = 40
 
 UNIT_KEY = re.compile(r'3k_\w*unit_\w+')
 
 
 def configured_units():
-    """Unit keys used by the current candidate config (for presence checks)."""
+    """Unit keys of the last army-creating config (V0.2.6), for presence checks.
+
+    V0.2.7 creates no army; the counts stay useful for the deferred question.
+    """
     config = ROOT / 'src/campaigns/flying_general/config_v026.lua'
     if not config.exists():
         return []

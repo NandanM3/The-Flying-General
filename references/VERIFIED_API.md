@@ -32,6 +32,14 @@ First engine evidence in this project; one new 190 Gao Gan campaign, candidate S
 - At the 190 start Lü Bu (CQI varies) is in **Dong Zhuo's** faction commanding a force. After `move_to_faction_and_make_recruited` he has no force (court, UI cooldown).
 - `cm:create_force_with_existing_general(<bare cqi>, faction, units, region, x, y, 'new_general', nil, 100)` raised nothing and created nothing within 4 s. Not a valid 3K army-creation path for this project.
 
+## Runtime observations (V0.2.6, 2026-12-19, docs/diagnostics/2026-12-19-v026-*)
+
+Installed SHA-256 `3c728abe…9d65`, built from bd04e5b; one new 190 Gao Gan campaign.
+- `cm:modify_character(cqi).create_force` is a function, but `cm:modify_character(cqi).default_force_orientation_angle` is **nil** although the 3K reference documents it. Calling it raised `attempt to call method 'default_force_orientation_angle' (a nil value)`; `create_force` itself was never reached. Documented ≠ present: look methods up before calling.
+- `global.spawn_character_create_army` is a function (190E helper reachable from our script; signature/definition not yet read).
+- Before the move Lü Bu (Dong Zhuo) reports `has_force=true deployable=true is_deployed=false`; after `move_to_faction_and_make_recruited` + `assign_faction_leader` he is Gao Gan's leader with `has_force=false deployable=true is_deployed=false`.
+- Gao Gan start state: treasury 3000, regions 1, forces 2, vassal master Yuan Shao, already at war with Dong Zhuo, Yuan Shao not at war with Gao Gan.
+
 ## 3K public interface reference (documentation, not runtime evidence)
 
 Source: https://chadvandy.github.io/tw_modding_resources/3k/scripting_doc.html ("Three Kingdoms Events & Interfaces"). Signatures as documented; the page has gaps and inconsistent quoting.
@@ -44,6 +52,14 @@ Source: https://chadvandy.github.io/tw_modding_resources/3k/scripting_doc.html (
 - Events: `ScriptedForceCreated` (`context:id()`), `MilitaryForceCreated` (`context:military_force_created()`).
 - Game rule (public sources): a 3K army is up to three retinues; one general leads at most six units.
 - Exact argument types for `create_force` (e.g. health as 100 vs 1.0) still need local call-site evidence: `tools/find_call_shapes.py`.
+- Added 2026-12-19 for V0.2.7 (same page; all unverified at runtime and looked up before use):
+  - QUERY_FACTION: `can_apply_automatic_diplomatic_deal(automatic_deal_key, other_query_faction, parameters) -> bool` (read-only validity check); `is_vassal() -> bool`; `has_specified_diplomatic_deal_with(component_key, other_query_faction) -> bool`; `diplomatic_deal_list()`; `military_force_list()`, `region_list()`.
+  - MODIFY_FACTION: `apply_automatic_diplomatic_deal(automatic_deal_key, other_query_faction, parameters)` ("cannot be rejected; it is up to you to ensure it is valid"); parameters are comma-separated `faction_key:x`, `deal_cqi:x`, `character_cqi:x`, etc.; `default_force_orientation_angle()` (also documented on MODIFY_CHARACTER, where it is nil at runtime).
+  - MODIFY_MODEL: `get_modify_military_force(query_military_force)`, `get_modify_character(query_character)`, `get_modify_faction(query_faction)`, `get_modify_region(query_region)`; `enable_diplomacy/disable_diplomacy(proposer_filter, recipient_filter, component_keys, reason_key)`.
+  - MODIFY_MILITARY_FORCE (full list): `add_existing_character_as_retinue(modify_character, create_units_at_max_health)`, `change_stance`, `apply_effect_bundle`, `remove_effect_bundle`, `set_retreated`, mustering, `force_immediate_construct_siege_item`. There is **no add-unit method**.
+  - QUERY_MILITARY_FORCE: `character_list()` ("characters embedded in the military force"), `military_force_retinues()`, `has_general()`, `general_character()`, `unit_list()`, `is_armed_citizenry()`, `contains_mercenaries()`, `upkeep()`.
+  - QUERY_CHARACTER: `has_military_force()` ("does this character command a military force?"), `military_force()`, `is_character_in_faction_recruited_characters()`, `commanded_military_force_retinue()`.
+  - Not documented on that page: `campaign_manager`/`diplomacy_manager` Lua helpers (those come from base scripts, static evidence above), any character cooldown method, any independence event. Events present: `MilitaryForceRetinueCreated`, `ClanBecomesVassal`, `DiplomacyDealNegotiated`, `CharacterBecomesFactionLeader`.
 
 ## 190 Expanded integration facts
 

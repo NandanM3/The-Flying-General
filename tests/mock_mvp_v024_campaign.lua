@@ -288,9 +288,14 @@ end
 
 local model = {}
 model.campaign_name = function() return state.campaign end
--- 3K reference (doc only): event_generator_interface():dilemma_choice_made(faction, key) -> string.
+-- 3K reference documents a string; base scripts compare the result with a
+-- number (dilemma_choice_made(q_faction, key) == 1). The mock returns what a
+-- test sets (number or string), default -1.
 model.event_generator_interface = function()
-    return {dilemma_choice_made=function(_, faction, key) return choice_made[key] or 'NONE' end}
+    return {dilemma_choice_made=function(_, faction, key)
+        if choice_made[key] == nil then return -1 end
+        return choice_made[key]
+    end}
 end
 model.character_for_template = function(_, template)
     local ch = find_char_template(template)
@@ -745,9 +750,8 @@ mock.fire_incident = function(incident)
     fire_event('IncidentOccuredEvent',
         {incident=function() return incident end})
 end
--- DilemmaChoiceMadeEvent: choice() is a 0-based index in the WH convention
--- (an assumption the production code cross-checks); crosscheck, if given, is
--- what dilemma_choice_made reports for that key.
+-- DilemmaChoiceMadeEvent: choice() is 0-based (base scripts test == 0 for the
+-- first choice); crosscheck, if given, is what dilemma_choice_made reports.
 mock.fire_dilemma_choice = function(key, index, faction_key, crosscheck)
     choice_made[key] = crosscheck
     fire_event('DilemmaChoiceMadeEvent', {

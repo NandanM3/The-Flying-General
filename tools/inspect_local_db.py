@@ -9,7 +9,9 @@ Usage (PowerShell, after setting FGLL_LOCAL_DATA or FGLL_GAME_DATA):
     python tools/inspect_local_db.py formats
     python tools/inspect_local_db.py events [--dilemma KEY] [--incident KEY] [--bundle KEY]
     python tools/inspect_local_db.py factions --keys k1,k2
-    python tools/inspect_local_db.py ability [--text "Rage of"] [--key ABILITY_KEY]
+    python tools/inspect_local_db.py ability [--text "Rage of" --text "Lü Bu" ...] [--key-contains lu_bu] [--key KEY]
+    python tools/inspect_local_db.py stats --contains morale
+    python tools/inspect_local_db.py eventkeys --contains gao_gan
 """
 import argparse
 import collections
@@ -187,6 +189,16 @@ def cmd_factions(data, args):
 
 # ---------------------------------------------------------------- ability
 
+def find_ability_keys_by_key(data, fragment):
+    keys = sorted({r['key'] for r, _ in data.rows('unit_abilities_tables') if fragment in r['key']})
+    entries = data.loc()['entries']
+    print(f'### unit_abilities keys containing {fragment!r}: {len(keys)}')
+    for key in keys[:LIST_LIMIT * 2]:
+        name = entries.get('unit_abilities_onscreen_name_' + key)
+        print(f'  {key} = ' + (short(name[0], 60) if name else '(no loc name in scanned packs)'))
+    return keys
+
+
 def find_ability_keys(data, text):
     entries = data.loc()['entries']
     needle = text.lower()
@@ -241,12 +253,60 @@ def describe_ability(data, key):
 
 
 def cmd_ability(data, args):
-    keys = [args.key] if args.key else find_ability_keys(data, args.text)
+    if args.key:
+        keys = [args.key]
+    else:
+        keys = []
+        for text in args.text or ['Rage of', 'Rage of Bu', 'Lü Bu', 'Lu Bu']:
+            keys += [k for k in find_ability_keys(data, text) if k not in keys]
+        for fragment in args.key_contains or ['lu_bu']:
+            found = find_ability_keys_by_key(data, fragment)
+            # Describe key matches only when their loc name mentions Rage (or no loc is scanned).
+            entries = data.loc()['entries']
+            for key in found:
+                name = entries.get('unit_abilities_onscreen_name_' + key)
+                if key not in keys and (name is None or 'rage' in name[0].lower()):
+                    keys.append(key)
     if not keys:
-        print('# no unit_abilities_onscreen_name_* key matched; rerun with --key or another --text')
+        print('# no ability matched; rerun with --key, --text or --key-contains')
         return
-    for key in keys[:6]:
+    print(f'# describing {min(len(keys), args.limit)} of {len(keys)} matched abilities: {keys[:args.limit]}')
+    for key in keys[:args.limit]:
         describe_ability(data, key)
+
+
+# ---------------------------------------------------------------- stats
+
+def cmd_stats(data, args):
+    """Installed ability phase stats whose name contains the text (e.g. morale)."""
+    rows = [(r, f) for r, f in data.rows('special_ability_phase_stat_effects_tables') if args.contains in r['stat']]
+    users = {}
+    for r, _ in data.rows('special_ability_to_special_ability_phase_junctions_tables'):
+        users.setdefault(r['phase'], set()).add(r['special_ability'])
+    phases = {r['id']: r for r, _ in data.rows('special_ability_phases_tables')}
+    groups = {}
+    for r, f in rows:
+        groups.setdefault((r['stat'], r['how']), []).append((r, f))
+    print(f'# phase stat effects whose stat contains {args.contains!r}: {len(rows)} rows, {len(groups)} stat/how pairs')
+    for (stat, how), found in sorted(groups.items(), key=lambda item: -len(item[1])):
+        values = sorted(r['value'] for r, _ in found)
+        print(f'## stat={stat} how={how} rows={len(found)} value_min={values[0]} value_max={values[-1]}')
+        for r, f in found[:5]:
+            phase = phases.get(r['phase'], {})
+            print(f"  [{source(f)}] phase={r['phase']} value={r['value']} "
+                  f"affects_enemies={phase.get('affects_enemies')} affects_allies={phase.get('affects_allies')} "
+                  f"abilities={sorted(users.get(r['phase'], []))[:3]}")
+
+
+# ---------------------------------------------------------------- event keys
+
+def cmd_eventkeys(data, args):
+    """Dilemma/incident/mission-free event keys containing the text (keys and flags only)."""
+    for table in ('dilemmas_tables', 'incidents_tables'):
+        found = sorted({(r['key'], r.get('generate')) for r, _ in data.rows(table) if args.contains in r['key']})
+        print(f'## {table}: {len(found)} key(s) containing {args.contains!r}')
+        for key, generate in found[:LIST_LIMIT * 3]:
+            print(f'  {key} generate={generate}')
 
 
 def main(argv=None):
@@ -261,12 +321,19 @@ def main(argv=None):
     factions = sub.add_parser('factions')
     factions.add_argument('--keys', required=True)
     ability = sub.add_parser('ability')
-    ability.add_argument('--text', default='Rage of')
+    ability.add_argument('--text', action='append', help='loc text to search; repeatable')
+    ability.add_argument('--key-contains', action='append', help='unit_abilities key fragment; repeatable')
     ability.add_argument('--key')
+    ability.add_argument('--limit', type=int, default=8)
+    stats = sub.add_parser('stats')
+    stats.add_argument('--contains', default='morale')
+    eventkeys = sub.add_parser('eventkeys')
+    eventkeys.add_argument('--contains', required=True)
     args = parser.parse_args(argv)
     data = open_game_data()
     {'versions': cmd_versions, 'formats': cmd_formats, 'events': cmd_events,
-     'factions': cmd_factions, 'ability': cmd_ability}[args.command](data, args)
+     'factions': cmd_factions, 'ability': cmd_ability, 'stats': cmd_stats,
+     'eventkeys': cmd_eventkeys}[args.command](data, args)
 
 
 if __name__ == '__main__':

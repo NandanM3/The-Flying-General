@@ -299,17 +299,25 @@ do
     -- ------------------------------------------------------------ choices
     local function run_choice(key, index, faction)
         local ok, err = pcall(function()
+            -- context:choice() is 0-based (base scripts compare it with 0 for the
+            -- first choice); it is authoritative. dilemma_choice_made (a number in
+            -- base usage) is logged as a diagnostic and used only when the index is
+            -- unmapped: it may still hold an earlier answer to the same key.
             local mapped = emp.choice_index[index]
             local cross = adapter.choice_crosscheck(config, faction, key)
+            local cross_choice = nil
+            if type(cross) == 'number' then
+                cross_choice = emp.choice_index[cross]
+            elseif cross == 'FIRST' or cross == 'SECOND' then
+                cross_choice = cross
+            end
             log('CHOICE key=' .. tostring(key) .. ' index=' .. tostring(index) .. ' mapped=' .. tostring(mapped)
                 .. ' crosscheck=' .. tostring(cross))
             local choice = mapped
-            if cross == 'FIRST' or cross == 'SECOND' then
-                if mapped ~= nil and mapped ~= cross then
-                    log('BLOCKER choice_mapping_mismatch key=' .. tostring(key) .. ' no_action')
-                    return
-                end
-                choice = cross
+            if mapped == nil then
+                choice = cross_choice
+            elseif cross_choice ~= nil and cross_choice ~= mapped then
+                log('NOTE choice_crosscheck_differs key=' .. tostring(key) .. ' using=index')
             end
             if choice == nil then log('BLOCKER choice_unmapped key=' .. tostring(key) .. ' no_action'); return end
             local state, state_err = load_state()

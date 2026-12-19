@@ -1,11 +1,12 @@
-"""V0.2.8 Rage of Lu Bu override guard (tools/ability_override.py).
+"""V0.2.8 Rage of Lu Bu override guard (tools/ability_override.py): +5000 damage and morale damage.
 
-Synthetic packs only: ability keys, phases and numbers are invented for the
-test. Passing proves the guard refuses unsafe or unverified changes and
-touches exactly one field; it does not identify the real ability, which is
-pending evidence from 'python tools/inspect_local_db.py ability'.
+Synthetic packs only: ability keys, phases, stats and numbers are invented
+for the test. Table versions match the gaming-PC report
+(docs/diagnostics/2026-12-19-v028-evidence/db_versions.txt). Passing proves
+the guard refuses unsafe or unverified changes and touches exactly what the
+spec names; it does not identify the real ability, which is pending
+evidence from 'python tools/inspect_local_db.py ability'.
 """
-import json
 import pathlib
 import sys
 import tempfile
@@ -22,8 +23,11 @@ import ability_override as A
 SCHEMA = schemas(ROOT / 'references/schema_subset_3k.ron')
 VERSIONS = {'unit_abilities_tables': 18, 'unit_special_abilities_tables': 49,
             'special_ability_to_special_ability_phase_junctions_tables': 1,
-            'special_ability_phases_tables': 33, 'special_ability_phase_stat_effects_tables': 3,
-            'battle_vortexs_tables': 15}
+            'special_ability_phases_tables': 32, 'special_ability_phase_stat_effects_tables': 3,
+            'battle_vortexs_tables': 15, 'land_units_to_unit_abilites_junctions_tables': 0,
+            'effect_bonus_value_unit_ability_junctions_tables': 0}
+STATS = 'special_ability_phase_stat_effects_tables'
+SCOPE = ['effect:test_skill_rage', 'land_unit:test_lu_bu_unit']
 
 
 def row(table, **values):
@@ -35,36 +39,60 @@ def row(table, **values):
     return out
 
 
-def tables(shared=False, stat='test_melee_damage_stat'):
+def tables(shared=False, rage_allies=False):
     t = {
-        'unit_abilities_tables': [row('unit_abilities_tables', key='test_rage'),
-                                  row('unit_abilities_tables', key='test_other')],
-        'unit_special_abilities_tables': [row('unit_special_abilities_tables', key='test_rage', vortex='test_vortex'),
-                                          row('unit_special_abilities_tables', key='test_other')],
+        'unit_abilities_tables': [row('unit_abilities_tables', key=k) for k in ('test_rage', 'test_other', 'test_fear')],
+        'unit_special_abilities_tables': [
+            row('unit_special_abilities_tables', key='test_rage', vortex='test_vortex', splash_attack_damage=5000,
+                recharge_time=60.0, active_time=10.0),
+            row('unit_special_abilities_tables', key='test_other'),
+            row('unit_special_abilities_tables', key='test_fear')],
         'special_ability_to_special_ability_phase_junctions_tables': [
             row('special_ability_to_special_ability_phase_junctions_tables', special_ability='test_rage',
-                phase='test_phase', order=1)],
-        'special_ability_phases_tables': [row('special_ability_phases_tables', id='test_phase', duration=12.0,
-                                              damage_amount=40, ability_recharge_change=0.0)],
-        'special_ability_phase_stat_effects_tables': [
-            row('special_ability_phase_stat_effects_tables', phase='test_phase', stat=stat, value=20.0, how='add'),
-            row('special_ability_phase_stat_effects_tables', phase='test_phase', stat='test_speed', value=5.0,
-                how='add')],
+                phase='test_rage_phase', order=1),
+            row('special_ability_to_special_ability_phase_junctions_tables', special_ability='test_fear',
+                phase='test_fear_phase', order=1)],
+        'special_ability_phases_tables': [
+            row('special_ability_phases_tables', id='test_rage_phase', duration=10.0, damage_amount=40,
+                affects_enemies=True, affects_allies=rage_allies),
+            row('special_ability_phases_tables', id='test_fear_phase', affects_enemies=True)],
+        STATS: [
+            row(STATS, phase='test_rage_phase', stat='test_melee_damage_stat', value=20.0, how='add'),
+            row(STATS, phase='test_fear_phase', stat='test_stat_morale', value=-8.0, how='add'),
+            row(STATS, phase='test_fear_phase', stat='test_speed', value=-5.0, how='add')],
         'battle_vortexs_tables': [row('battle_vortexs_tables', vortex_key='test_vortex', damage=100, damage_ap=30,
                                       duration=6.0, goal_radius=15.0)],
+        'land_units_to_unit_abilites_junctions_tables': [
+            row('land_units_to_unit_abilites_junctions_tables', ability='test_rage', land_unit='test_lu_bu_unit')],
+        'effect_bonus_value_unit_ability_junctions_tables': [
+            row('effect_bonus_value_unit_ability_junctions_tables', effect='test_skill_rage', bonus_value_id='enable',
+                unit_ability='test_rage')],
     }
     if shared:
         t['special_ability_to_special_ability_phase_junctions_tables'].append(
             row('special_ability_to_special_ability_phase_junctions_tables', special_ability='test_other',
-                phase='test_phase', order=1))
+                phase='test_rage_phase', order=1))
         t['unit_special_abilities_tables'][1]['vortex'] = 'test_vortex'
     return t
 
 
-def spec(**override):
-    base = dict(enabled=True, ability_key='test_rage', table='special_ability_phases_tables',
-                match={'id': 'test_phase'}, field='damage_amount', expected_before=40, multiplier=1.25,
-                accept_shared=[], evidence='synthetic test')
+def damage(**override):
+    base = dict(enabled=True, table='unit_special_abilities_tables', match={'key': 'test_rage'},
+                field='splash_attack_damage', expected_before=5000, op='add', value=5000)
+    base.update(override)
+    return base
+
+
+def morale(**override):
+    base = dict(enabled=True, phase='test_rage_phase',
+                precedent={'phase': 'test_fear_phase', 'stat': 'test_stat_morale'}, value=-10)
+    base.update(override)
+    return base
+
+
+def spec(damage_spec=None, morale_spec=None, **override):
+    base = dict(enabled=True, ability_key='test_rage', damage=damage_spec or dict(enabled=False),
+                morale=morale_spec or dict(enabled=False), accept_scope=list(SCOPE), evidence='synthetic test')
     base.update(override)
     return base
 
@@ -79,87 +107,114 @@ class AbilityOverride(unittest.TestCase):
         path.write_bytes(pack_bytes(files))
         return GameData([Pack(path.name, path, False)], SCHEMA)
 
-    def run_override(self, t=None, **spec_override):
-        return A.build_ability_override(self.data(t or tables()), spec(**spec_override))
+    def run_override(self, s, t=None):
+        return A.build_ability_override(self.data(t or tables()), s)
 
     def assertRefused(self, prefix, result):
         self.assertEqual(result['status'], 'refused', result)
         self.assertEqual(result['files'], {})
         self.assertTrue(result['detail'].startswith(prefix), result['detail'])
 
-    def test_committed_spec_is_disabled_and_holds_no_row(self):
+    def decoded(self, result, table):
+        return decode(result['files'][f'db/{table}/@fgll_v028_rage'], SCHEMA[table], exact=True)['rows']
+
+    def test_committed_spec_is_disabled_and_requests_plus_5000_and_morale(self):
         committed = A.load_spec()
         self.assertFalse(committed['enabled'])
-        self.assertEqual(committed['multiplier'], 1.25)
+        self.assertEqual((committed['damage']['op'], committed['damage']['value']), ('add', 5000))
+        self.assertTrue(committed['morale']['enabled'])
         self.assertEqual(A.build_ability_override(spec=committed)['status'], 'disabled')
 
-    def test_phase_damage_scaled_and_nothing_else(self):
-        result = self.run_override()
+    def test_plus_5000_damage_changes_only_that_field(self):
+        result = self.run_override(spec(damage()))
         self.assertEqual(result['status'], 'packed', result)
-        self.assertEqual(result['detail'], 'packed:special_ability_phases_tables.damage_amount:40->50')
-        (path, blob), = result['files'].items()
-        self.assertEqual(path, 'db/special_ability_phases_tables/@fgll_v028_rage')
-        rows = decode(blob, SCHEMA['special_ability_phases_tables'], exact=True)['rows']
-        original = tables()['special_ability_phases_tables'][0]
-        self.assertEqual(len(rows), 1)
-        self.assertEqual(rows[0]['damage_amount'], 50)
-        self.assertEqual({k: v for k, v in rows[0].items() if k != 'damage_amount'},
-                         {k: v for k, v in original.items() if k != 'damage_amount'})
-        self.assertEqual(result['report']['before'], 40)
-        self.assertEqual(result['report']['after'], 50)
+        self.assertEqual(result['detail'], 'packed:damage:splash_attack_damage:5000->10000')
+        (changed,) = self.decoded(result, 'unit_special_abilities_tables')
+        original = tables()['unit_special_abilities_tables'][0]
+        self.assertEqual(changed['splash_attack_damage'], 10000)
+        self.assertEqual({k: v for k, v in changed.items() if k != 'splash_attack_damage'},
+                         {k: v for k, v in original.items() if k != 'splash_attack_damage'})
+        self.assertEqual(result['report']['scope'], SCOPE)
 
-    def test_vortex_and_damage_stat(self):
-        vortex = self.run_override(table='battle_vortexs_tables', match={'vortex_key': 'test_vortex'},
-                                   field='damage', expected_before=100)
-        self.assertEqual(vortex['detail'], 'packed:battle_vortexs_tables.damage:100->125')
-        stat = self.run_override(table='special_ability_phase_stat_effects_tables',
-                                 match={'phase': 'test_phase', 'stat': 'test_melee_damage_stat'},
-                                 field='value', expected_before=20.0)
-        self.assertEqual(stat['detail'], 'packed:special_ability_phase_stat_effects_tables.value:20.0->25.0')
+    def test_phase_and_vortex_damage_and_multiply(self):
+        phase = self.run_override(spec(damage(table='special_ability_phases_tables', match={'id': 'test_rage_phase'},
+                                              field='damage_amount', expected_before=40)))
+        self.assertEqual(phase['detail'], 'packed:damage:damage_amount:40->5040')
+        vortex = self.run_override(spec(damage(table='battle_vortexs_tables', match={'vortex_key': 'test_vortex'},
+                                               field='damage', expected_before=100, op='multiply', value=1.25)))
+        self.assertEqual(vortex['detail'], 'packed:damage:damage:100->125')
+
+    def test_morale_row_copies_installed_morale_stat(self):
+        result = self.run_override(spec(damage(), morale()))
+        self.assertEqual(result['status'], 'packed', result)
+        self.assertEqual(result['detail'],
+                         'packed:damage:splash_attack_damage:5000->10000;morale:test_stat_morale:-10.0')
+        self.assertEqual(self.decoded(result, STATS), [
+            dict(phase='test_rage_phase', stat='test_stat_morale', value=-10.0, how='add')])
+        self.assertEqual(len(result['files']), 2)
+
+    def test_morale_guards(self):
+        self.assertRefused('morale_sign_differs_from_precedent', self.run_override(spec(morale_spec=morale(value=10))))
+        self.assertRefused('precedent_not_morale_stat', self.run_override(spec(morale_spec=morale(
+            precedent={'phase': 'test_fear_phase', 'stat': 'test_speed'}, value=-10))))
+        self.assertRefused('morale_phase_not_enemy_only', self.run_override(
+            spec(morale_spec=morale()), tables(rage_allies=True)))
+        self.assertRefused('morale_phase_not_linked_to_ability', self.run_override(spec(morale_spec=morale(
+            phase='test_fear_phase'))))
+        t = tables()
+        t[STATS].append(row(STATS, phase='test_rage_phase', stat='test_stat_morale', value=-1.0, how='add'))
+        self.assertRefused('morale_stat_already_on_phase', self.run_override(spec(morale_spec=morale()), t))
+        self.assertRefused('row_not_found', self.run_override(spec(morale_spec=morale(
+            precedent={'phase': 'test_fear_phase', 'stat': 'test_missing_stat'}))))
+
+    def test_scope_must_be_accepted_exactly(self):
+        self.assertRefused('scope_not_accepted', self.run_override(spec(damage(), accept_scope=[])))
+        shared = spec(morale_spec=morale())
+        self.assertRefused('scope_not_accepted', self.run_override(shared, tables(shared=True)))
+        accepted = spec(morale_spec=morale(), accept_scope=SCOPE + ['ability:test_other'])
+        self.assertEqual(self.run_override(accepted, tables(shared=True))['status'], 'packed')
+        vortex = spec(damage(table='battle_vortexs_tables', match={'vortex_key': 'test_vortex'}, field='damage',
+                             expected_before=100))
+        self.assertRefused('scope_not_accepted', self.run_override(vortex, tables(shared=True)))
 
     def test_cooldown_duration_radius_fields_refused(self):
-        for table, field in (('special_ability_phases_tables', 'duration'),
-                             ('special_ability_phases_tables', 'ability_recharge_change'),
-                             ('battle_vortexs_tables', 'goal_radius'),
-                             ('unit_special_abilities_tables', 'splash_attack_damage')):
-            self.assertRefused('not_a_damage_field', self.run_override(table=table, field=field))
+        for table, field, match in (('special_ability_phases_tables', 'duration', {'id': 'test_rage_phase'}),
+                                    ('special_ability_phases_tables', 'ability_recharge_change',
+                                     {'id': 'test_rage_phase'}),
+                                    ('battle_vortexs_tables', 'goal_radius', {'vortex_key': 'test_vortex'}),
+                                    ('unit_special_abilities_tables', 'recharge_time', {'key': 'test_rage'})):
+            self.assertRefused('not_a_damage_field', self.run_override(spec(damage(table=table, field=field,
+                                                                                   match=match))))
 
     def test_non_damage_stat_refused(self):
-        result = self.run_override(table='special_ability_phase_stat_effects_tables',
-                                   match={'phase': 'test_phase', 'stat': 'test_speed'}, field='value',
-                                   expected_before=5.0)
+        t = tables()
+        t[STATS].append(row(STATS, phase='test_rage_phase', stat='test_speed', value=5.0, how='add'))
+        result = self.run_override(spec(damage(table=STATS, match={'phase': 'test_rage_phase', 'stat': 'test_speed'},
+                                               field='value', expected_before=5.0)), t)
         self.assertRefused('stat_not_damage', result)
 
-    def test_shared_phase_refused_unless_scope_accepted(self):
-        self.assertRefused('shared_record:test_other', self.run_override(tables(shared=True)))
-        accepted = self.run_override(tables(shared=True), accept_shared=['test_other'])
-        self.assertEqual(accepted['status'], 'packed')
-        self.assertEqual(accepted['report']['shared_with'], ['test_other'])
-
-    def test_shared_vortex_refused(self):
-        result = self.run_override(tables(shared=True), table='battle_vortexs_tables',
-                                   match={'vortex_key': 'test_vortex'}, field='damage', expected_before=100)
-        self.assertRefused('shared_record:test_other', result)
-
     def test_before_value_mismatch_refused(self):
-        self.assertRefused('before_value_mismatch:installed=40:expected=41', self.run_override(expected_before=41))
+        self.assertRefused('before_value_mismatch:installed=5000:expected=4000',
+                           self.run_override(spec(damage(expected_before=4000))))
 
     def test_unlinked_or_missing_rows_refused(self):
-        self.assertRefused('row_not_linked_to_ability', self.run_override(ability_key='test_other'))
-        self.assertRefused('row_not_found', self.run_override(match={'id': 'test_missing'}))
-        self.assertRefused('ability_not_installed', self.run_override(ability_key='test_absent'))
+        self.assertRefused('damage_row_not_linked_to_ability', self.run_override(spec(damage(), ability_key='test_other')))
+        self.assertRefused('row_not_found', self.run_override(spec(damage(match={'key': 'test_missing'}))))
+        self.assertRefused('ability_not_installed', self.run_override(spec(damage(), ability_key='test_absent')))
 
     def test_incomplete_or_unsafe_spec_refused(self):
-        self.assertRefused('spec_missing:expected_before', self.run_override(expected_before=None))
-        self.assertRefused('spec_missing:evidence', self.run_override(evidence=None))
-        self.assertRefused('spec_multiplier_out_of_range', self.run_override(multiplier=3))
-        self.assertRefused('spec_multiplier_out_of_range', self.run_override(multiplier=0.8))
-        self.assertRefused('spec_match_must_be_key_fields', self.run_override(
-            table='special_ability_phase_stat_effects_tables', match={'phase': 'test_phase'}, field='value'))
+        self.assertRefused('spec_nothing_enabled', self.run_override(spec()))
+        self.assertRefused('spec_missing:damage.expected_before', self.run_override(spec(damage(expected_before=None))))
+        self.assertRefused('spec_missing:evidence', self.run_override(spec(damage(), evidence=None)))
+        self.assertRefused('spec_damage_value_out_of_range', self.run_override(spec(damage(value=-5000))))
+        self.assertRefused('spec_damage_value_out_of_range', self.run_override(spec(damage(op='multiply', value=3))))
+        self.assertRefused('spec_unknown_operation', self.run_override(spec(damage(op='set'))))
+        self.assertRefused('spec_match_must_be_key_fields', self.run_override(spec(damage(
+            table=STATS, match={'phase': 'test_rage_phase'}, field='value'))))
+        self.assertRefused('spec_missing:morale.precedent', self.run_override(spec(morale_spec=morale(precedent={}))))
 
     def test_no_game_data_refused_not_raised(self):
-        result = A.build_ability_override(spec=spec(), environ={})
-        self.assertRefused('game_data_unavailable', result)
+        self.assertRefused('game_data_unavailable', A.build_ability_override(spec=spec(damage()), environ={}))
 
 
 if __name__ == '__main__':

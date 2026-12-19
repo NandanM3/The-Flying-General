@@ -24,13 +24,15 @@ import records_v028 as R
 SCHEMA = schemas(ROOT / 'references/schema_subset_3k.ron')
 EMPLOYERS = ['3k_main_faction_cao_cao', '3k_main_faction_liu_bei', '3k_main_faction_sun_jian',
              '3k_main_faction_yuan_shao']
-VERSIONS = {'dilemmas_tables': 5, 'cdir_events_dilemma_choice_details_tables': 2,
-            'cdir_events_dilemma_payloads_tables': 2, 'cdir_events_dilemma_option_junctions_tables': 2,
-            'incidents_tables': 5, 'cdir_events_incident_payloads_tables': 1,
-            'effect_bundles_tables': 3, 'factions_tables': 41}
+# Installed versions reported by the gaming PC (docs/diagnostics/2026-12-19-v028-evidence/db_versions.txt).
+VERSIONS = {'dilemmas_tables': 1, 'cdir_events_dilemma_choice_details_tables': 2,
+            'cdir_events_dilemma_payloads_tables': 0, 'cdir_events_dilemma_option_junctions_tables': 0,
+            'incidents_tables': 1, 'cdir_events_incident_payloads_tables': 0,
+            'cdir_events_incident_option_junctions_tables': 0, 'effect_bundles_tables': 3, 'factions_tables': 41}
 
 
-def row(table, version, **values):
+def row(table, version=None, **values):
+    version = VERSIONS[table] if version is None else version
     defaults = {'StringU8': '', 'StringU16': '', 'Boolean': False, 'I16': 0, 'I32': 0, 'I64': 0,
                 'F32': 0.0, 'F64': 0.0, 'OptionalStringU8': None, 'OptionalStringU16': None}
     out = {name: defaults[kind] for name, kind in SCHEMA[table][version]}
@@ -43,40 +45,49 @@ def row(table, version, **values):
 def fixture_tables():
     t = {}
     t['dilemmas_tables'] = [
-        row('dilemmas_tables', 5, generate=False, key='test_ref_dilemma', ui_image='test_image_d',
-            prioritized=True, event_category='test_category'),
-        row('dilemmas_tables', 5, generate=False, key='test_paid_dilemma'),
-        row('dilemmas_tables', 5, generate=True, key='test_random_dilemma'),
+        row('dilemmas_tables', generate=False, key='test_ref_dilemma', ui_image='test_image_d',
+            prioritized=True, event_category='test_category', sound_popup_override='TEST_SOUND'),
+        row('dilemmas_tables', generate=False, key='test_paid_dilemma', ui_image='test_image_paid'),
+        row('dilemmas_tables', generate=True, key='test_random_dilemma'),
     ]
     t['cdir_events_dilemma_choice_details_tables'] = [
-        row('cdir_events_dilemma_choice_details_tables', 2, choice_key=c, dilemma_key=d)
+        row('cdir_events_dilemma_choice_details_tables', choice_key=c, dilemma_key=d)
         for d in ('test_ref_dilemma', 'test_paid_dilemma') for c in ('FIRST', 'SECOND')]
     t['cdir_events_dilemma_payloads_tables'] = [
-        row('cdir_events_dilemma_payloads_tables', 2, choice_key='FIRST', dilemma_key='test_paid_dilemma',
-            id=1, payload_key='TEST_PAYLOAD', value='1')]
+        row('cdir_events_dilemma_payloads_tables', choice_key='FIRST', dilemma_key='test_paid_dilemma',
+            id=1, payload_key='TEST_PAYLOAD', value='1', target_key='test_target_faction')]
     t['cdir_events_dilemma_option_junctions_tables'] = [
-        row('cdir_events_dilemma_option_junctions_tables', 2, dilemma_key='test_paid_dilemma', id=1,
-            option_key='TEST_OPTION')]
+        row('cdir_events_dilemma_option_junctions_tables', dilemma_key='test_ref_dilemma', id=11,
+            option_key='TEST_CND_SELF', target='test_target_faction'),
+        row('cdir_events_dilemma_option_junctions_tables', dilemma_key='test_ref_dilemma', id=12,
+            option_key='TEST_TARGET_FACTION', target='test_target_faction'),
+        row('cdir_events_dilemma_option_junctions_tables', dilemma_key='test_paid_dilemma', id=13,
+            option_key='TEST_OPTION', target='default')]
     t['incidents_tables'] = [
-        row('incidents_tables', 5, generate=False, key='test_ref_incident', ui_image='test_image_i',
-            prioritised=False),
-        row('incidents_tables', 5, generate=False, key='test_paid_incident')]
+        row('incidents_tables', generate=False, key='test_ref_incident', ui_image='test_image_i',
+            prioritised=False, event_category='test_incident_category', should_apply_payloads=True),
+        row('incidents_tables', generate=False, key='test_paid_incident')]
     t['cdir_events_incident_payloads_tables'] = [
-        row('cdir_events_incident_payloads_tables', 1, id=1, incident_key='test_paid_incident',
-            payload_key='TEST_PAYLOAD', value='1')]
+        row('cdir_events_incident_payloads_tables', id=1, incident_key='test_paid_incident',
+            payload_key='TEST_PAYLOAD', value='1', target_key='default')]
+    t['cdir_events_incident_option_junctions_tables'] = [
+        row('cdir_events_incident_option_junctions_tables', id=21, incident_key='test_paid_incident',
+            option_key='TEST_OPTION', target='default')]
     t['effect_bundles_tables'] = [
-        row('effect_bundles_tables', 3, key=R.REFERENCE_BUNDLE, ui_icon='test_icon.png',
+        row('effect_bundles_tables', key=R.REFERENCE_BUNDLE, ui_icon='test_icon.png',
             bundle_target='test_target', icon_supplement_colour_type='test_colour',
-            show_in_generic_bundle_display=True)]
-    t['factions_tables'] = [row('factions_tables', 41, key=k) for k in EMPLOYERS + ['3k_main_faction_gao_gan']]
+            show_in_generic_bundle_display=True),
+        row('effect_bundles_tables', key='test_loc_bundle')]
+    t['factions_tables'] = [row('factions_tables', key=k) for k in EMPLOYERS + ['3k_main_faction_gao_gan']]
     return t
 
 
 def fixture_loc():
+    # As on the gaming PC: the reference bundle itself has no loc in the scanned packs.
     keys = ['dilemmas_localised_title_test_ref_dilemma', 'dilemmas_localised_description_test_ref_dilemma',
             'incidents_localised_title_test_ref_incident', 'incidents_localised_description_test_ref_incident',
-            'effect_bundles_localised_title_' + R.REFERENCE_BUNDLE,
-            'effect_bundles_localised_description_' + R.REFERENCE_BUNDLE]
+            'effect_bundles_localised_title_test_loc_bundle',
+            'effect_bundles_localised_description_test_loc_bundle']
     for c in ('FIRST', 'SECOND'):
         keys.append('cdir_events_dilemma_choice_details_localised_choice_title_test_ref_dilemma' + c)
         keys.append('cdir_events_dilemma_choice_details_localised_choice_label_test_ref_dilemma' + c)
@@ -93,6 +104,8 @@ class Fixture:
         files = {}
         for table, rows in tables.items():
             files[f'db/{table}/data__'] = encode_db(table, versions[table], rows, 'test-guid', True, SCHEMA)
+        files['text/mtu_text/test_a.loc'] = encode_loc([('test_a', 'a', False)], loc_version)
+        files['text/mtu_text/test_b.loc'] = encode_loc([('test_b', 'b', False)], loc_version)
         files['text/db/test_base.loc'] = encode_loc(fixture_loc() if loc is None else loc, loc_version)
         files.update(extra_files or {})
         path = pathlib.Path(self.tmp.name) / 'test_base.pack'
@@ -147,27 +160,59 @@ class RecordsV028(unittest.TestCase):
         files = result['files']
         self.assertEqual(sorted(files), sorted(['db/dilemmas_tables/fgll_v028',
                                                 'db/cdir_events_dilemma_choice_details_tables/fgll_v028',
+                                                'db/cdir_events_dilemma_option_junctions_tables/fgll_v028',
                                                 'db/incidents_tables/fgll_v028',
                                                 'db/effect_bundles_tables/fgll_v028', 'text/db/fgll_v028.loc']))
-        dilemmas = decode(files['db/dilemmas_tables/fgll_v028'], SCHEMA['dilemmas_tables'], exact=True)
-        self.assertEqual(len(dilemmas['rows']), 5)
-        self.assertTrue(all(r['generate'] is False for r in dilemmas['rows']))
-        self.assertEqual({r['ui_image'] for r in dilemmas['rows']}, {'test_image_d'})
-        self.assertEqual({r['event_category'] for r in dilemmas['rows']}, {'test_category'})
-        choices = decode(files['db/cdir_events_dilemma_choice_details_tables/fgll_v028'],
-                         SCHEMA['cdir_events_dilemma_choice_details_tables'], exact=True)
-        self.assertEqual(len(choices['rows']), 10)
-        incidents = decode(files['db/incidents_tables/fgll_v028'], SCHEMA['incidents_tables'], exact=True)
-        self.assertEqual(len(incidents['rows']), 12)
-        self.assertEqual({r['prioritised'] for r in incidents['rows']}, {False})
-        bundles = decode(files['db/effect_bundles_tables/fgll_v028'], SCHEMA['effect_bundles_tables'], exact=True)
-        self.assertEqual({(r['ui_icon'], r['bundle_target']) for r in bundles['rows']},
-                         {('test_icon.png', 'test_target')})
+
+        def rows(table):
+            return decode(files[f'db/{table}/fgll_v028'], SCHEMA[table], exact=True)['rows']
+
+        dilemmas = rows('dilemmas_tables')
+        self.assertEqual(len(dilemmas), 5)
+        self.assertTrue(all(r['generate'] is False for r in dilemmas))
+        # Presentation copied from the payload-free precedent, not from a paid dilemma.
+        self.assertEqual({(r['ui_image'], r['event_category'], r['sound_popup_override'], r['icon_override'])
+                          for r in dilemmas}, {('test_image_d', 'test_category', 'TEST_SOUND', None)})
+        self.assertEqual(len(rows('cdir_events_dilemma_choice_details_tables')), 10)
+        options = rows('cdir_events_dilemma_option_junctions_tables')
+        self.assertEqual(len(options), 10)
+        self.assertEqual({(r['option_key'], r['target'], r['value']) for r in options},
+                         {('TEST_CND_SELF', 'test_target_faction', None),
+                          ('TEST_TARGET_FACTION', 'test_target_faction', None)})
+        self.assertEqual(len({r['id'] for r in options}), 10)
+        self.assertFalse({r['id'] for r in options} & {11, 12, 13})
+        incidents = rows('incidents_tables')
+        self.assertEqual(len(incidents), 12)
+        self.assertEqual({(r['prioritised'], r['should_apply_payloads'], r['event_category']) for r in incidents},
+                         {(False, True, 'test_incident_category')})
+        bundles = rows('effect_bundles_tables')
+        self.assertEqual({(r['ui_icon'], r['bundle_target']) for r in bundles}, {('test_icon.png', 'test_target')})
         loc = decode_loc(files['text/db/fgll_v028.loc'])
         self.assertEqual(loc['version'], 1)
         self.assertEqual(len(loc['entries']), 64)
-        self.assertIn('packed:dilemmas=5', result['detail'])
+        self.assertEqual(result['detail'],
+                         'packed:dilemmas=5,choices=10,dilemma_options=10,incidents=12,incident_options=0,bundles=5')
         self.assertEqual(result['report']['reused']['dilemma']['source'], 'test_ref_dilemma')
+        self.assertEqual(result['report']['reused']['incident']['source'], 'test_ref_incident')
+
+    def test_incident_precedent_options_are_reproduced(self):
+        tables = fixture_tables()
+        tables['cdir_events_incident_option_junctions_tables'].append(row(
+            'cdir_events_incident_option_junctions_tables', id=22, incident_key='test_ref_incident',
+            option_key='TEST_TARGET_FACTION', target='test_target_faction'))
+        result = self.build(tables=tables)
+        self.assertTrue(result['packed'], result['report']['failures'])
+        options = decode(result['files']['db/cdir_events_incident_option_junctions_tables/fgll_v028'],
+                         SCHEMA['cdir_events_incident_option_junctions_tables'], exact=True)['rows']
+        self.assertEqual(len(options), 12)
+        self.assertEqual({r['option_key'] for r in options}, {'TEST_TARGET_FACTION'})
+
+    def test_precedent_with_specific_option_value_is_not_used(self):
+        tables = fixture_tables()
+        for r in tables['cdir_events_dilemma_option_junctions_tables']:
+            if r['dilemma_key'] == 'test_ref_dilemma':
+                r['value'] = 'test_specific_character'
+        self.assertGateFails('dilemma:no_payload_free_FIRST_SECOND_precedent', tables=tables)
 
     def test_no_game_data_builds_script_only(self):
         result = R.build_records(environ={})
@@ -181,7 +226,7 @@ class RecordsV028(unittest.TestCase):
     def test_packed_build_tells_the_script(self):
         result = self.build()
         files = build_files_v028(result)
-        self.assertEqual(len(files), 6)
+        self.assertEqual(len(files), 7)
         self.assertIn(b'local fgll_records = {packed = true, detail = "packed:', files[SCRIPT_PATH])
 
     def assertGateFails(self, prefix, **fixture_args):
@@ -195,19 +240,23 @@ class RecordsV028(unittest.TestCase):
     def test_missing_first_second_choices_fail(self):
         tables = fixture_tables()
         tables['cdir_events_dilemma_choice_details_tables'] = [
-            row('cdir_events_dilemma_choice_details_tables', 2, choice_key='OPTION_A', dilemma_key='test_ref_dilemma')]
-        self.assertGateFails('dilemma:no_scripted_reference', tables=tables)
+            row('cdir_events_dilemma_choice_details_tables', choice_key='OPTION_A', dilemma_key='test_ref_dilemma')]
+        self.assertGateFails('dilemma:no_payload_free_FIRST_SECOND_precedent', tables=tables)
 
     def test_unconfirmed_loc_pattern_fails(self):
         loc = [e for e in fixture_loc() if not e[0].startswith('incidents_')]
-        self.assertGateFails('incident:no_scripted_reference_with_loc_patterns', loc=loc)
+        self.assertGateFails('loc:incident_patterns_unconfirmed', loc=loc)
+
+    def test_bundle_loc_pattern_needed_on_some_bundle(self):
+        loc = [e for e in fixture_loc() if not e[0].startswith('effect_bundles_')]
+        self.assertGateFails('loc:bundle_patterns_unconfirmed', loc=loc)
 
     def test_every_dilemma_with_payload_fails(self):
         tables = fixture_tables()
         tables['cdir_events_dilemma_payloads_tables'].append(row(
-            'cdir_events_dilemma_payloads_tables', 2, choice_key='FIRST', dilemma_key='test_ref_dilemma',
-            id=2, payload_key='TEST_PAYLOAD', value='1'))
-        self.assertGateFails('dilemma:no_installed_scripted_dilemma_without_payload', tables=tables)
+            'cdir_events_dilemma_payloads_tables', choice_key='FIRST', dilemma_key='test_ref_dilemma',
+            id=2, payload_key='TEST_PAYLOAD', value='1', target_key='default'))
+        self.assertGateFails('dilemma:no_payload_free_FIRST_SECOND_precedent', tables=tables)
 
     def test_missing_employer_faction_fails(self):
         tables = fixture_tables()
@@ -222,19 +271,21 @@ class RecordsV028(unittest.TestCase):
         self.assertGateFails('loc:versions_', extra_files={'text/db/test_other.loc': other})
 
     def test_unfillable_table_version_fails(self):
-        tables = fixture_tables()
-        tables['incidents_tables'] = [row('incidents_tables', 1, generate=False, key='test_ref_incident')]
-        self.assertGateFails('incidents_tables:v1_fields_not_fillable:should_apply_payloads',
-                             tables=tables, versions={'incidents_tables': 1})
+        original = R.FILLABLE['incidents_tables']
+        R.FILLABLE['incidents_tables'] = original - {'should_apply_payloads'}
+        try:
+            self.assertGateFails('incidents_tables:v1_fields_not_fillable:should_apply_payloads')
+        finally:
+            R.FILLABLE['incidents_tables'] = original
 
     def test_key_clash_fails(self):
         tables = fixture_tables()
-        tables['incidents_tables'].append(row('incidents_tables', 5, generate=False, key='fgll_v028_story_spear'))
+        tables['incidents_tables'].append(row('incidents_tables', generate=False, key='fgll_v028_story_spear'))
         self.assertGateFails('keys:already_installed:fgll_v028_story_spear', tables=tables)
 
     def test_missing_reference_bundle_fails(self):
         tables = fixture_tables()
-        tables['effect_bundles_tables'] = [row('effect_bundles_tables', 3, key='test_other_bundle')]
+        tables['effect_bundles_tables'] = [row('effect_bundles_tables', key='test_loc_bundle')]
         self.assertGateFails('bundle:reference_missing', tables=tables)
 
     def test_missing_table_fails(self):
@@ -253,6 +304,22 @@ class RecordsV028Errors(unittest.TestCase):
         self.assertFalse(result['packed'])
         self.assertEqual(result['detail'], 'gate_error')
         self.assertTrue(result['report']['failures'][0].startswith('gate_error:'))
+
+
+class GameDataDiscovery(unittest.TestCase):
+    def test_game_data_folder_skips_mod_packs(self):
+        import struct
+        from game_data import discover_packs
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        folder = pathlib.Path(tmp.name)
+        mod = pack_bytes({'db/test/x': b''})  # pack_bytes writes type 3 (mod)
+        (folder / 'fgll_190_mvp.pack').write_bytes(mod)
+        base = bytearray(mod)
+        struct.pack_into('<I', base, 4, 1)  # release pack
+        (folder / 'test_base.pack').write_bytes(bytes(base))
+        packs = discover_packs({'FGLL_GAME_DATA': str(folder)})
+        self.assertEqual([p.label for p in packs], ['test_base.pack'])
 
 
 if __name__ == '__main__':

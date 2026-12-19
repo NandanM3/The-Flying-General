@@ -6,7 +6,12 @@ short call lines and signatures, never whole function bodies, so the output
 can be reviewed and pasted back as targeted evidence. It writes nothing.
 
 Usage:
-    python tools/find_call_shapes.py [--root PATH] [--max N]
+    python tools/find_call_shapes.py [--root PATH] [--max N] [--only SECTION[,SECTION]]
+    python tools/find_call_shapes.py --only gao_gan_faction_key,gao_gan_named --max 60
+
+Copies of this project's own builds under the root (src/, build/,
+snapshots/, tests/, release/, dist/) are skipped: only installed-game and
+190 Expanded extracts are evidence.
 
 Review the printed lines before sharing them; paths are printed relative to
 the root so no user directory names appear.
@@ -60,6 +65,10 @@ CALL_PATTERNS = [
     ('create_character_from_template', re.compile(r'create_character_from_template\s*\(')),
     ('faction_apply_effect_bundle', re.compile(r'modify_faction\(.*apply_effect_bundle\s*\(')),
     ('character_posts', re.compile(r'character_posts\s*\(')),
+    # V0.2.8 follow-up: what 190E/base scripts do for the faction we host as
+    # (scripted events, Gao Gan's own mechanic). Keys and call lines only.
+    ('gao_gan_faction_key', re.compile(r'3k_main_faction_gao_gan')),
+    ('gao_gan_named', re.compile(r'gao_gan(?!_faction)')),
 ]
 
 # Function definitions where we need the parameter list and the engine calls
@@ -82,6 +91,7 @@ INNER = re.compile(r'create_force|modify_|query_|callback|is_string|is_number|is
                    r'|orientation|unit|apply_automatic|can_apply|vassal|at_war'
                    r'|trigger_|dilemma|incident|choice')
 INNER_LIMIT = 40
+PROJECT_COPIES = {'src', 'build', 'snapshots', 'tests', 'release', 'dist'}
 
 UNIT_KEY = re.compile(r'3k_\w*unit_\w+')
 
@@ -116,6 +126,7 @@ def main():
     parser.add_argument('--root', default=os.environ.get('FGLL_LOCAL_DATA'),
                         help='local audit root containing extracted Lua (default FGLL_LOCAL_DATA)')
     parser.add_argument('--max', type=int, default=12, help='max call lines per pattern')
+    parser.add_argument('--only', help='comma-separated section names to print (default: all)')
     args = parser.parse_args()
     if not args.root:
         sys.exit('Set FGLL_LOCAL_DATA or pass --root (the local ModLab directory).')
@@ -128,9 +139,12 @@ def main():
     units = configured_units()
     unit_hits = {key: 0 for key in units}
     files = 0
+    only = {s.strip() for s in args.only.split(',')} if args.only else None
     for path in lua_files(root):
-        files += 1
         rel = path.relative_to(root).as_posix()
+        if rel.split('/', 1)[0] in PROJECT_COPIES:
+            continue
+        files += 1
         try:
             lines = path.read_text(encoding='utf-8', errors='replace').splitlines()
         except OSError:
@@ -155,9 +169,13 @@ def main():
 
     print(f'# find_call_shapes: scanned {files} Lua files (paths relative to root)')
     for name, _ in CALL_PATTERNS:
+        if only and name not in only:
+            continue
         print(f'\n## {name} ({len(calls[name])} shown, max {args.max})')
         for line in calls[name] or ['  (none found)']:
             print(line if line.startswith('  ') else '  ' + line)
+    if only and 'definitions' not in only:
+        return
     print('\n## definitions')
     if not definitions:
         print('  (none found)')

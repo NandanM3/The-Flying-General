@@ -81,8 +81,9 @@ return {
             -- Temporary support, separate from employer pay: only while unemployed,
             -- at most max_turns turns and max_total gold, ends at the first contract.
             support={amount=700, max_turns=5, max_total=3500, start_turn=2},
-            -- 0-based DilemmaChoiceMadeEvent:choice() -> choice key (documented as
-            -- card32; mapping cross-checked against dilemma_choice_made when present).
+            -- DilemmaChoiceMadeEvent:choice() -> choice key. 0-based: base scripts
+            -- test choice() == 0 for the first choice (docs/diagnostics/
+            -- 2026-12-19-v028-evidence/call_shapes.txt, context_choice).
             choice_index={[0]='FIRST', [1]='SECOND'},
             -- Not implemented (documentation or DB evidence missing); never promised in text.
             pending_benefits={'military_access', 'protection', 'recruitment', 'replenishment', 'patron_pays'},

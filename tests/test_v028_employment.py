@@ -470,20 +470,30 @@ class V028Employment(V028Base):
         self.turn(3)
         self.assertEqual(len(self.lines('PROMPT kind=offer')), 2, 'offered again next turn')
 
-    def test_choice_mapping_mismatch_does_nothing(self):
+    def test_stale_crosscheck_never_overrides_the_index(self):
+        # Base scripts: choice() is 0-based and authoritative; dilemma_choice_made may
+        # still hold an earlier answer to the same offer key (e.g. a past decline).
         self.start()
         self.turn(2)
-        self.choose('fgll_v028_offer_cao_cao', 0, crosscheck='SECOND')
-        self.assertTrue(any(l.startswith('BLOCKER choice_mapping_mismatch') for l in self.logs()))
-        self.assertFalse(any(l.startswith('CONTRACT started') for l in self.logs()))
-        self.choose('fgll_v028_offer_liu_bei', 0)
-        self.assertTrue(any(l.startswith('BLOCKER choice prompt_mismatch') for l in self.logs()))
-
-    def test_crosscheck_used_when_mapping_unknown(self):
-        self.start()
-        self.turn(2)
-        self.choose('fgll_v028_offer_cao_cao', 7, crosscheck='FIRST')
+        self.choose('fgll_v028_offer_cao_cao', 0, crosscheck=1)
+        self.assertTrue(any(l.startswith('NOTE choice_crosscheck_differs') for l in self.logs()))
         self.assertTrue(any(l.startswith('CONTRACT started employer=' + CAO) for l in self.logs()))
+        self.choose('fgll_v028_offer_liu_bei', 0)  # no such prompt pending
+        self.assertTrue(any(l.startswith('BLOCKER choice no_pending_prompt') for l in self.logs()))
+        self.assertFalse(any(l.startswith('CONTRACT started employer=' + LIU) for l in self.logs()))
+
+    def test_crosscheck_used_when_index_unmapped(self):
+        self.start()
+        self.turn(2)
+        self.choose('fgll_v028_offer_cao_cao', 7, crosscheck=0)
+        self.assertTrue(any(l.startswith('CONTRACT started employer=' + CAO) for l in self.logs()))
+
+    def test_unmapped_index_without_crosscheck_does_nothing(self):
+        self.start()
+        self.turn(2)
+        self.choose('fgll_v028_offer_cao_cao', 7)
+        self.assertTrue(any(l.startswith('BLOCKER choice_unmapped') for l in self.logs()))
+        self.assertFalse(any(l.startswith('CONTRACT started') for l in self.logs()))
 
     def test_war_with_employer_ends_contract_with_notice(self):
         self.start()

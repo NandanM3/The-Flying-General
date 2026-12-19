@@ -1,13 +1,23 @@
 {
-  "_purpose": "Rage of Lu Bu damage buff (docs/NEXT_INCREMENT.md). Read by tools/ability_override.py. Holds identifiers and one expected value only; the full row is read from the installed data on the gaming PC at build time and is never committed.",
-  "_how_to_fill": "Run 'python tools/inspect_local_db.py ability' on the gaming PC. From its output fill ability_key, table, match (the row's key fields), field and expected_before, set evidence to the date and command, then set enabled to true. Leave accept_shared empty unless the user accepts the listed sharing scope.",
+  "_purpose": "Rage of Lu Bu: +5000 damage and morale damage (user request 2026-12-19). Read by tools/ability_override.py. Holds identifiers and expected values only; the full rows are read from the installed data on the gaming PC at build time and are never committed.",
+  "_how_to_fill": "From 'python tools/inspect_local_db.py ability' and 'stats --contains morale' output: ability_key; damage.table/match/field/expected_before for the record that carries the damage; morale.phase (the ability's phase), morale.precedent (an installed phase+stat already using a morale stat) and morale.value (same sign as the precedent). Copy the build's reported scope into accept_scope only after the user accepts it. Set evidence, then enabled.",
   "enabled": false,
   "ability_key": null,
-  "table": null,
-  "match": {},
-  "field": null,
-  "expected_before": null,
-  "multiplier": 1.25,
-  "accept_shared": [],
+  "damage": {
+    "enabled": true,
+    "table": null,
+    "match": {},
+    "field": null,
+    "expected_before": null,
+    "op": "add",
+    "value": 5000
+  },
+  "morale": {
+    "enabled": true,
+    "phase": null,
+    "precedent": {"phase": null, "stat": null},
+    "value": null
+  },
+  "accept_scope": [],
   "evidence": null
 }

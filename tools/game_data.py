@@ -7,6 +7,8 @@ names, never absolute paths.
 
 Pack discovery, first match wins:
   * FGLL_GAME_DATA: a directory whose *.pack files are the base game packs;
+    packs whose PFH5 header says mod (3) or movie (4) are skipped there, so an
+    installed fgll_190_mvp.pack or 190E pack is never read as base data;
   * otherwise the 'pack' paths recorded in FGLL_LOCAL_DATA/audit/base-indexes/*.pack.json.
 The 190 Expanded pack: FGLL_190E_PACK, else FGLL_LOCAL_DATA/working/190_expanded_all_in_one_epic.pack.
 
@@ -107,6 +109,18 @@ class Pack:
         return data
 
 
+SKIPPED_PACK_TYPES = {3: 'mod', 4: 'movie'}
+
+
+def pack_type(path):
+    """PFH5 pack type from the header flags (0 boot, 1 release, 2 patch, 3 mod, 4 movie)."""
+    with pathlib.Path(path).open('rb') as stream:
+        header = stream.read(8)
+    if len(header) < 8 or header[:4] != b'PFH5':
+        return None
+    return struct.unpack_from('<I', header, 4)[0] & 0xF
+
+
 def discover_packs(environ=None):
     """[(Pack)] with mod packs first, then base packs sorted by file name."""
     environ = os.environ if environ is None else environ
@@ -114,7 +128,8 @@ def discover_packs(environ=None):
     base = []
     game_dir = environ.get('FGLL_GAME_DATA')
     if game_dir:
-        base = sorted(pathlib.Path(game_dir).glob('*.pack'))
+        base = [p for p in sorted(pathlib.Path(game_dir).glob('*.pack'))
+                if pack_type(p) not in SKIPPED_PACK_TYPES]
     elif local:
         for index in sorted((pathlib.Path(local) / 'audit/base-indexes').glob('*.pack.json')):
             recorded = json.loads(index.read_text(encoding='utf-8')).get('pack')

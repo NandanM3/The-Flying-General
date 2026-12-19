@@ -10,22 +10,25 @@ Nothing is packed unless every gate below passes against the INSTALLED game
 data (read-only, tools/game_data.py). A failed gate leaves the records out
 and the build reports why; the script then runs without UI (fgll_records.packed
 = false) and only logs what it would show.
-  1 each written table exists in the installed data at a version our pinned
-    schema knows, and installed fragments of that version decode cleanly;
-  2 installed .loc files decode with our codec; our file goes in their folder;
-  3 loc key patterns are confirmed on installed generate=false records:
+  1 each written table exists at one installed version whose fields this
+    builder can fill, and installed fragments decode cleanly;
+  2 installed .loc files decode with our codec and share one version; our
+    file goes in text/db when installed loc uses it;
+  3 loc key patterns are confirmed on installed records:
     dilemmas_localised_title_<key>, incidents_localised_title_<key>,
     effect_bundles_localised_title_<key> and
     cdir_events_dilemma_choice_details_localised_choice_title_<dilemma><choice>;
-  4 installed choice keys include FIRST and SECOND;
-  5 some installed generate=false dilemmas/incidents have no payload rows and
-    some have no option-junction rows (we write neither);
-  6 every employer faction key exists in the installed factions table;
-  7 none of our record keys already exists;
-  8 the reference faction bundle (3k_dlc04_effect_bundle_free_force) decodes:
-    its icon, target and display fields are reused for our status bundles;
-    the reference dilemma/incident ui_image is reused likewise.
+  4 precedents: an installed scripted dilemma with exactly FIRST/SECOND and no
+    payload rows, and a scripted incident with no payload rows, whose option
+    junctions (if any) carry targeting only (value None). Their option
+    junction signature and presentation fields (image, category, sounds,
+    should_apply_payloads) are reproduced; our events carry no payloads;
+  5 every employer faction key exists in the installed factions table;
+  6 none of our record or loc keys already exists;
+  7 the reference faction bundle (3k_dlc04_effect_bundle_free_force) supplies
+    the icon, target and display fields of our status bundles.
 """
+import hashlib
 import pathlib
 import uuid
 
@@ -38,7 +41,8 @@ FILE_STEM = 'fgll_v028'
 REFERENCE_BUNDLE = '3k_dlc04_effect_bundle_free_force'
 CHOICE_KEYS = ('FIRST', 'SECOND')
 TABLES = ('dilemmas_tables', 'cdir_events_dilemma_choice_details_tables',
-          'incidents_tables', 'effect_bundles_tables')
+          'cdir_events_dilemma_option_junctions_tables', 'incidents_tables',
+          'cdir_events_incident_option_junctions_tables', 'effect_bundles_tables')
 LOC_PATTERNS = {
     'dilemma_title': 'dilemmas_localised_title_{key}',
     'dilemma_description': 'dilemmas_localised_description_{key}',
@@ -138,18 +142,27 @@ def plan_records(config, story):
 # ------------------------------------------------------------------ gates
 
 # Values this builder can supply; an installed table version with any other
-# field fails the gate instead of being guessed.
+# field fails the gate instead of being guessed. Installed versions seen on the
+# gaming PC (docs/diagnostics/2026-12-19-v028-evidence): dilemmas v1
+# (icon_override), incidents v1 (should_apply_payloads), option junctions v0.
 FILLABLE = {
     'dilemmas_tables': {'generate', 'key', 'localised_description', 'localised_title', 'ui_image',
-                        'prioritized', 'event_category', 'sound_popup_override', 'sound_click_override'},
+                        'prioritized', 'event_category', 'sound_popup_override', 'sound_click_override',
+                        'icon_override'},
     'cdir_events_dilemma_choice_details_tables': {'choice_key', 'dilemma_key',
                                                   'display_dilemma_choice_if_ceo_active', 'required_ceos'},
-    'incidents_tables': {'generate', 'key', 'ui_image', 'prioritised', 'event_category'},
+    'cdir_events_dilemma_option_junctions_tables': {'dilemma_key', 'id', 'option_key', 'value', 'target'},
+    'incidents_tables': {'generate', 'key', 'ui_image', 'prioritised', 'event_category', 'should_apply_payloads'},
+    'cdir_events_incident_option_junctions_tables': {'id', 'incident_key', 'option_key', 'value', 'target'},
     'effect_bundles_tables': {'key', 'localised_description', 'localised_title', 'ui_icon', 'bundle_target',
                               'icon_supplement_colour_type', 'show_in_generic_bundle_display'},
 }
-EVIDENCE_TABLES = ('cdir_events_dilemma_payloads_tables', 'cdir_events_dilemma_option_junctions_tables',
-                   'cdir_events_incident_payloads_tables', 'factions_tables')
+EVIDENCE_TABLES = ('cdir_events_dilemma_payloads_tables', 'cdir_events_incident_payloads_tables', 'factions_tables')
+PRESENTATION = {
+    'dilemma': ('ui_image', 'prioritized', 'event_category', 'sound_popup_override', 'sound_click_override',
+                'icon_override'),
+    'incident': ('ui_image', 'prioritised', 'event_category', 'should_apply_payloads'),
+}
 
 
 class Gate:
@@ -184,6 +197,28 @@ def table_version(data, table, gate):
     return dict(version=version, flag=flags.pop() if len(flags) == 1 else True, fields=fields)
 
 
+def precedent(events, options_by_event, describe):
+    """Most common option-junction signature among payload-free scripted events.
+
+    events: scripted (generate=false) event rows with no payload rows.
+    Only events whose option rows all have value None qualify: their options
+    describe targeting only, never a specific character or region.
+    Returns (row, signature, candidates) or (None, None, 0).
+    """
+    groups = {}
+    for row in events:
+        rows = options_by_event.get(row['key'], [])
+        if any(r.get('value') is not None for r in rows):
+            continue
+        signature = tuple(sorted((r['option_key'], r.get('target', '')) for r in rows))
+        groups.setdefault(signature, []).append(row)
+    if not groups:
+        return None, None, 0
+    signature = max(sorted(groups), key=lambda s: len(groups[s]))
+    chosen = sorted(groups[signature], key=lambda r: r['key'])[0]
+    return chosen, signature, sum(len(v) for v in groups.values())
+
+
 def evaluate(data, plan):
     """Run the evidence gates against installed data. Returns (ok, gate, ctx)."""
     gate = Gate()
@@ -207,48 +242,64 @@ def evaluate(data, plan):
     for _, path in loc['files']:
         folder = path.rsplit('/', 1)[0] if '/' in path else ''
         folders[folder] = folders.get(folder, 0) + 1
-    ctx['loc_folder'] = max(sorted(folders), key=folders.get) if folders else None
-    gate.check(ctx['loc_folder'] is not None and ctx['loc_folder'].lower().startswith('text/'),
-               f'loc:unexpected_folder:{ctx["loc_folder"]}', f'loc folder {ctx["loc_folder"]}')
+    # text/db is where installed DB-record loc lives (evidence: 24 files there);
+    # otherwise the most used folder under text/.
+    text_folders = sorted(f for f in folders if f.lower().startswith('text/'))
+    ctx['loc_folder'] = 'text/db' if 'text/db' in folders else (
+        max(text_folders, key=folders.get) if text_folders else None)
+    gate.check(ctx['loc_folder'] is not None, 'loc:no_text_folder', f'loc folder {ctx["loc_folder"]}')
     entries = loc['entries']
 
-    choices = [r for r, _ in data.rows('cdir_events_dilemma_choice_details_tables')]
+    def has(pattern, **names):
+        return LOC_PATTERNS[pattern].format(**names) in entries
+
     choice_sets = {}
-    for c in choices:
+    for c, _ in data.rows('cdir_events_dilemma_choice_details_tables'):
         choice_sets.setdefault(c['dilemma_key'], set()).add(c['choice_key'])
     scripted_dilemmas = sorted((r for r, _ in data.rows('dilemmas_tables') if r.get('generate') is False),
                                key=lambda r: r['key'])
     scripted_incidents = sorted((r for r, _ in data.rows('incidents_tables') if r.get('generate') is False),
                                 key=lambda r: r['key'])
     payloads = {r['dilemma_key'] for r, _ in data.rows('cdir_events_dilemma_payloads_tables')}
-    options = {r['dilemma_key'] for r, _ in data.rows('cdir_events_dilemma_option_junctions_tables')}
     incident_payloads = {r['incident_key'] for r, _ in data.rows('cdir_events_incident_payloads_tables')}
+    dilemma_options, incident_options = {}, {}
+    for r, _ in data.rows('cdir_events_dilemma_option_junctions_tables'):
+        dilemma_options.setdefault(r['dilemma_key'], []).append(r)
+    for r, _ in data.rows('cdir_events_incident_option_junctions_tables'):
+        incident_options.setdefault(r['incident_key'], []).append(r)
 
-    def has(pattern, **names):
-        return LOC_PATTERNS[pattern].format(**names) in entries
-
-    ref_dilemma = next((r for r in scripted_dilemmas
+    # Loc key patterns, confirmed on any installed record of each kind.
+    loc_dilemma = next((r['key'] for r in scripted_dilemmas
                         if set(CHOICE_KEYS) <= choice_sets.get(r['key'], set())
                         and has('dilemma_title', key=r['key']) and has('dilemma_description', key=r['key'])
                         and all(has('choice_title', dilemma=r['key'], choice=c)
                                 and has('choice_label', dilemma=r['key'], choice=c) for c in CHOICE_KEYS)), None)
-    gate.check(ref_dilemma is not None, 'dilemma:no_scripted_reference_with_FIRST_SECOND_and_loc_patterns',
-               'dilemma + choice loc patterns confirmed on ' + (ref_dilemma or {}).get('key', ''))
-    ref_incident = next((r for r in scripted_incidents if has('incident_title', key=r['key'])
+    gate.check(loc_dilemma is not None, 'loc:dilemma_and_choice_patterns_unconfirmed',
+               f'dilemma + choice loc patterns confirmed on {loc_dilemma}')
+    loc_incident = next((r['key'] for r in scripted_incidents if has('incident_title', key=r['key'])
                          and has('incident_description', key=r['key'])), None)
-    gate.check(ref_incident is not None, 'incident:no_scripted_reference_with_loc_patterns',
-               'incident loc patterns confirmed on ' + (ref_incident or {}).get('key', ''))
+    gate.check(loc_incident is not None, 'loc:incident_patterns_unconfirmed',
+               f'incident loc patterns confirmed on {loc_incident}')
+    loc_bundle = next((r['key'] for r, _ in data.rows('effect_bundles_tables')
+                       if has('bundle_title', key=r['key']) and has('bundle_description', key=r['key'])), None)
+    gate.check(loc_bundle is not None, 'loc:bundle_patterns_unconfirmed',
+               f'bundle loc patterns confirmed on {loc_bundle}')
+
+    # Structure and presentation precedents: scripted events with our shape
+    # (two choices FIRST/SECOND for dilemmas) and no payload rows; their option
+    # junctions (targeting only) are reproduced for our events.
+    d_candidates = [r for r in scripted_dilemmas if choice_sets.get(r['key']) == set(CHOICE_KEYS)
+                    and r['key'] not in payloads]
+    d_ref, d_sig, d_count = precedent(d_candidates, dilemma_options, 'dilemma')
+    gate.check(d_ref is not None, 'dilemma:no_payload_free_FIRST_SECOND_precedent_with_targeting_only_options',
+               f'dilemma precedent {d_ref and d_ref["key"]} options={list(d_sig or ())} ({d_count} candidates)')
+    i_candidates = [r for r in scripted_incidents if r['key'] not in incident_payloads]
+    i_ref, i_sig, i_count = precedent(i_candidates, incident_options, 'incident')
+    gate.check(i_ref is not None, 'incident:no_payload_free_precedent_with_targeting_only_options',
+               f'incident precedent {i_ref and i_ref["key"]} options={list(i_sig or ())} ({i_count} candidates)')
+
     bundle_rows = data.find('effect_bundles_tables', key=REFERENCE_BUNDLE)
     gate.check(bool(bundle_rows), 'bundle:reference_missing:' + REFERENCE_BUNDLE)
-    gate.check(has('bundle_title', key=REFERENCE_BUNDLE) and has('bundle_description', key=REFERENCE_BUNDLE),
-               'bundle:loc_pattern_unconfirmed', 'bundle loc patterns confirmed on ' + REFERENCE_BUNDLE)
-    gate.check(any(r['key'] not in payloads and r['key'] not in options and choice_sets.get(r['key'])
-                   for r in scripted_dilemmas),
-               'dilemma:no_installed_scripted_dilemma_without_payload_and_option_rows',
-               'scripted dilemmas without payload/option rows exist')
-    gate.check(any(r['key'] not in incident_payloads for r in scripted_incidents),
-               'incident:no_installed_scripted_incident_without_payload_rows',
-               'scripted incidents without payload rows exist')
     factions = {r['key'] for r, _ in data.rows('factions_tables')}
     missing = [k for k in plan['employers'] if k not in factions]
     gate.check(not missing, 'factions:missing:' + ','.join(missing), 'employer factions present')
@@ -261,53 +312,70 @@ def evaluate(data, plan):
     gate.check(not clashes, 'keys:already_installed:' + ','.join(clashes[:3]))
     loc_clashes = [k for k, _ in plan['loc'] if k in entries]
     gate.check(not loc_clashes, 'loc:keys_already_installed:' + ','.join(loc_clashes[:3]))
-    ctx['reference'] = dict(dilemma=ref_dilemma, incident=ref_incident,
-                            bundle=bundle_rows[0][0] if bundle_rows else None)
+    ctx['reference'] = dict(dilemma=d_ref, incident=i_ref, bundle=bundle_rows[0][0] if bundle_rows else None)
+    ctx['signatures'] = dict(dilemma=d_sig or (), incident=i_sig or ())
+    ctx['installed_option_ids'] = dict(
+        dilemma={r['id'] for rows in dilemma_options.values() for r in rows},
+        incident={r['id'] for rows in incident_options.values() for r in rows})
     return not gate.failures, gate, ctx
 
 
 # ------------------------------------------------------------------ encode
 
+def option_id(event_key, option_key, target):
+    """Deterministic positive id for our option-junction rows."""
+    digest = hashlib.sha1(f'fgll/{FILE_STEM}/{event_key}/{option_key}/{target}'.encode('utf-8')).digest()
+    return int.from_bytes(digest[:4], 'big') & 0x7FFFFFFF
+
+
 def encode_records(plan, ctx, encode_db):
     """encode_db(table, version, rows, guid, flag, schema) -> bytes. Returns ({path: bytes}, rows, reused)."""
     ref, tables = ctx['reference'], ctx['tables']
     d_ref, i_ref, b_ref = ref['dilemma'], ref['incident'], ref['bundle']
-    # Presentation values are copied from installed reference rows, never invented.
-    reused = dict(
-        dilemma=dict(source=d_ref['key'], ui_image=d_ref['ui_image'], prioritized=d_ref['prioritized'],
-                     event_category=d_ref['event_category']),
-        incident=dict(source=i_ref['key'], ui_image=i_ref['ui_image'], prioritised=i_ref['prioritised'],
-                      event_category=i_ref['event_category']),
-        bundle=dict(source=b_ref['key'], ui_icon=b_ref['ui_icon'], bundle_target=b_ref['bundle_target'],
-                    icon_supplement_colour_type=b_ref.get('icon_supplement_colour_type'),
-                    show_in_generic_bundle_display=b_ref.get('show_in_generic_bundle_display')))
+    # Presentation values are copied from installed precedent rows, never invented.
+    d_present = {k: d_ref.get(k) for k in PRESENTATION['dilemma']}
+    i_present = {k: i_ref.get(k) for k in PRESENTATION['incident']}
+    b_present = {k: b_ref.get(k) for k in ('ui_icon', 'bundle_target', 'icon_supplement_colour_type',
+                                           'show_in_generic_bundle_display')}
+    reused = dict(dilemma=dict(source=d_ref['key'], options=list(ctx['signatures']['dilemma']), **d_present),
+                  incident=dict(source=i_ref['key'], options=list(ctx['signatures']['incident']), **i_present),
+                  bundle=dict(source=b_ref['key'], **b_present))
     rows = {t: [] for t in TABLES}
 
     def add(table, values):
         fields = tables[table]['fields']
         rows[table].append({name: values[name] for name, _ in fields})
 
+    ids = {'dilemma': set(), 'incident': set()}
+
+    def options(kind, event_key, table, key_field):
+        for option_key, target in ctx['signatures'][kind]:
+            new_id = option_id(event_key, option_key, target)
+            if new_id in ids[kind] or new_id in ctx['installed_option_ids'][kind]:
+                raise ValueError(f'option id collision for {event_key}')
+            ids[kind].add(new_id)
+            add(table, {key_field: event_key, 'id': new_id, 'option_key': option_key, 'value': None,
+                        'target': target})
+
     for d in plan['dilemmas']:
-        add('dilemmas_tables', dict(
-            generate=False, key=d['key'], localised_description=d['body'], localised_title=d['title'],
-            ui_image=d_ref['ui_image'], prioritized=d_ref['prioritized'], event_category=d_ref['event_category'],
-            sound_popup_override=None, sound_click_override=None))
+        add('dilemmas_tables', dict(d_present, generate=False, key=d['key'], localised_description=d['body'],
+                                    localised_title=d['title']))
         for choice in CHOICE_KEYS:
             add('cdir_events_dilemma_choice_details_tables', dict(
                 choice_key=choice, dilemma_key=d['key'],
                 display_dilemma_choice_if_ceo_active=False, required_ceos=None))
+        options('dilemma', d['key'], 'cdir_events_dilemma_option_junctions_tables', 'dilemma_key')
     for i in plan['incidents']:
-        add('incidents_tables', dict(generate=False, key=i['key'], ui_image=i_ref['ui_image'],
-                                     prioritised=i_ref['prioritised'], event_category=i_ref['event_category']))
+        add('incidents_tables', dict(i_present, generate=False, key=i['key']))
+        options('incident', i['key'], 'cdir_events_incident_option_junctions_tables', 'incident_key')
     for b in plan['bundles']:
-        add('effect_bundles_tables', dict(
-            key=b['key'], localised_description=b['body'], localised_title=b['title'], ui_icon=b_ref['ui_icon'],
-            bundle_target=b_ref['bundle_target'],
-            icon_supplement_colour_type=b_ref.get('icon_supplement_colour_type'),
-            show_in_generic_bundle_display=b_ref.get('show_in_generic_bundle_display')))
+        add('effect_bundles_tables', dict(b_present, key=b['key'], localised_description=b['body'],
+                                          localised_title=b['title']))
     files = {}
     schema = {t: {tables[t]['version']: tables[t]['fields']} for t in TABLES}
     for table in TABLES:
+        if not rows[table]:
+            continue  # e.g. a precedent without option rows: write no file
         info = tables[table]
         guid = str(uuid.uuid5(uuid.NAMESPACE_URL, 'fgll/' + FILE_STEM + '/' + table))
         files[f'db/{table}/{FILE_STEM}'] = encode_db(table, info['version'], rows[table], guid, info['flag'], schema)
@@ -349,8 +417,11 @@ def build_records(data=None, environ=None):
     files[loc_path(ctx)] = loc_bytes
     report.update(reused=reused, versions={t: ctx['tables'][t]['version'] for t in TABLES},
                   loc_path=loc_path(ctx), loc_version=ctx['loc_version'], paths=sorted(files))
-    return dict(packed=True, detail='packed:' + ','.join(
-        f'{t.replace("_tables", "")}={len(rows[t])}' for t in TABLES), files=files, report=report)
+    short = {'dilemmas_tables': 'dilemmas', 'cdir_events_dilemma_choice_details_tables': 'choices',
+             'cdir_events_dilemma_option_junctions_tables': 'dilemma_options', 'incidents_tables': 'incidents',
+             'cdir_events_incident_option_junctions_tables': 'incident_options', 'effect_bundles_tables': 'bundles'}
+    return dict(packed=True, detail='packed:' + ','.join(f'{short[t]}={len(rows[t])}' for t in TABLES),
+                files=files, report=report)
 
 
 def main(argv=None):

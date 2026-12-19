@@ -1,23 +1,30 @@
-"""Rage of Lu Bu damage buff: a guarded, local-derived single-row override.
+"""Rage of Lu Bu: guarded, local-derived ability overrides (damage + morale).
 
-Disabled until references/ability_buff_v028.json names the record found by
-'python tools/inspect_local_db.py ability' on the gaming PC. When enabled, the
-build reads the CURRENT effective row from the installed data (never from the
-repository), multiplies exactly one damage field by the multiplier (1.25 =
-+25%), checks that every other field (cooldown, duration, radius, ...) is
-unchanged, and packs that single row as db/<table>/@fgll_v028_rage.
+User request (2026-12-19): Rage of Lu Bu deals +5000 damage and also causes
+morale damage. Disabled until references/ability_buff_v028.json names the
+record found by 'python tools/inspect_local_db.py ability' on the gaming PC.
+When enabled, the build reads the CURRENT effective rows from the installed
+data (never from the repository) and packs at most:
+  * damage: the one identified damage field changed by the spec's operation
+    ('add' 5000, or 'multiply'), every other field (cooldown, duration,
+    radius, ...) checked unchanged;
+  * morale: one new stat-effect row on the ability's own phase whose stat and
+    'how' are copied from an installed precedent row that already uses a
+    morale stat; the value keeps the precedent's sign convention.
+Rows go into db/<table>/@fgll_v028_rage. Nothing is invented: keys, stat
+names and before-values all come from installed data and are checked.
 
-It refuses, and the build continues without it, when:
-  * the spec is incomplete, the multiplier is outside (1, 2], or the
-    table/field is not a known damage field (see DAMAGE_FIELDS);
-  * the matched row is missing, ambiguous, or not linked to the ability;
-  * the installed value differs from expected_before (data changed since the
-    evidence was taken);
-  * another ability uses the same phase/vortex (the change would leak to it),
-    unless accept_shared lists exactly those abilities (user-accepted scope);
-  * a stat-effect row's stat is not a damage stat.
-Isolated clones of a shared phase/vortex are not implemented: their
-references are not known until the real record is inspected.
+It refuses (and the build continues without any of it) when:
+  * the spec is incomplete, the operation is unknown or the amount is not
+    positive, or the table/field is not a known damage field;
+  * a row is missing, not linked to the ability, or its installed value
+    differs from expected_before (data changed since the evidence);
+  * the morale precedent is missing or not a morale stat, the value's sign
+    differs from the precedent's, the phase already has that stat, or the
+    phase does not affect enemies only (morale damage must not hit allies);
+  * the scope differs from accept_scope. Scope lists every land unit with the
+    ability, every effect that grants it and every other ability sharing the
+    changed phase or vortex: the user accepts it explicitly.
 No DLC or entitlement field is read or written.
 """
 import json
@@ -27,137 +34,217 @@ import uuid
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SPEC = ROOT / 'references/ability_buff_v028.json'
 FRAGMENT = '@fgll_v028_rage'
-# table -> damage fields that may be scaled. Projectiles are excluded: their
-# use by missile weapons is outside the inspected tables, so sharing cannot be
-# ruled out yet.
+# table -> fields that carry damage. Projectiles stay excluded: their use by
+# missile weapons is outside the inspected tables.
 DAMAGE_FIELDS = {
     'special_ability_phases_tables': {'damage_amount'},
     'special_ability_phase_stat_effects_tables': {'value'},
     'battle_vortexs_tables': {'damage', 'damage_ap'},
+    'unit_special_abilities_tables': {'splash_attack_damage'},
 }
-# Key fields per table (RPFM schema subset, is_key): match must name exactly these.
+# Key fields per table (RPFM schema subset): match must name exactly these.
 KEY_FIELDS = {
     'special_ability_phases_tables': {'id'},
     'special_ability_phase_stat_effects_tables': {'phase', 'stat'},
     'battle_vortexs_tables': {'vortex_key'},
+    'unit_special_abilities_tables': {'key'},
 }
+STAT_TABLE = 'special_ability_phase_stat_effects_tables'
+OPERATIONS = ('add', 'multiply')
+
+
+class Refused(Exception):
+    pass
 
 
 def load_spec(path=SPEC):
     return json.loads(pathlib.Path(path).read_text(encoding='utf-8'))
 
 
-def refuse(reason, **report):
-    return dict(status='refused', detail=reason, files={}, report=report)
+def number(value):
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
 
 
 def validate_spec(spec):
-    for name in ('ability_key', 'table', 'field', 'expected_before', 'evidence'):
+    for name in ('ability_key', 'evidence'):
         if spec.get(name) in (None, ''):
-            return 'spec_missing:' + name
-    if spec['field'] not in DAMAGE_FIELDS.get(spec['table'], ()):
-        return f"not_a_damage_field:{spec['table']}.{spec['field']}"
-    if not isinstance(spec.get('match'), dict) or not spec['match']:
-        return 'spec_missing:match'
-    if spec['table'] in KEY_FIELDS and set(spec['match']) != KEY_FIELDS[spec['table']]:
-        return 'spec_match_must_be_key_fields:' + ','.join(sorted(KEY_FIELDS[spec['table']]))
-    multiplier = spec.get('multiplier')
-    if isinstance(multiplier, bool) or not isinstance(multiplier, (int, float)) or not 1 < multiplier <= 2:
-        return 'spec_multiplier_out_of_range'
-    if not isinstance(spec.get('accept_shared', []), list):
-        return 'spec_accept_shared_not_list'
-    return None
+            raise Refused('spec_missing:' + name)
+    damage, morale = spec.get('damage') or {}, spec.get('morale') or {}
+    if not damage.get('enabled') and not morale.get('enabled'):
+        raise Refused('spec_nothing_enabled')
+    if damage.get('enabled'):
+        for name in ('table', 'field', 'expected_before'):
+            if damage.get(name) in (None, ''):
+                raise Refused('spec_missing:damage.' + name)
+        if damage['field'] not in DAMAGE_FIELDS.get(damage['table'], ()):
+            raise Refused(f"not_a_damage_field:{damage['table']}.{damage['field']}")
+        if not isinstance(damage.get('match'), dict) or set(damage['match']) != KEY_FIELDS[damage['table']]:
+            raise Refused('spec_match_must_be_key_fields:' + ','.join(sorted(KEY_FIELDS[damage['table']])))
+        if damage.get('op') not in OPERATIONS:
+            raise Refused('spec_unknown_operation')
+        value = damage.get('value')
+        if not number(value) or value <= 0 or (damage['op'] == 'multiply' and not 1 < value <= 2):
+            raise Refused('spec_damage_value_out_of_range')
+    if morale.get('enabled'):
+        for name in ('phase', 'value'):
+            if morale.get(name) in (None, ''):
+                raise Refused('spec_missing:morale.' + name)
+        precedent = morale.get('precedent') or {}
+        if not precedent.get('phase') or not precedent.get('stat'):
+            raise Refused('spec_missing:morale.precedent')
+        if not number(morale['value']) or morale['value'] == 0:
+            raise Refused('spec_morale_value_invalid')
+    if not isinstance(spec.get('accept_scope', []), list):
+        raise Refused('spec_accept_scope_not_list')
 
 
-def linked_and_sharing(data, spec, row):
-    """(linked, other abilities using the same record)."""
-    ability, table = spec['ability_key'], spec['table']
-    if table in ('special_ability_phases_tables', 'special_ability_phase_stat_effects_tables'):
-        phase = row['id'] if table == 'special_ability_phases_tables' else row['phase']
-        users = {r['special_ability'] for r, _ in data.find(
-            'special_ability_to_special_ability_phase_junctions_tables', phase=phase)}
+def effective(data, table, **match):
+    found = data.find(table, **match)
+    if not found:
+        raise Refused(f'row_not_found:{table}:' + ','.join(f'{k}={v}' for k, v in sorted(match.items())))
+    return found[0]
+
+
+def ability_phases(data, ability):
+    return {r['phase'] for r, _ in data.find('special_ability_to_special_ability_phase_junctions_tables',
+                                             special_ability=ability)}
+
+
+def scope_of(data, ability, phases=(), vortexes=()):
+    scope = {'land_unit:' + r['land_unit'] for r, _ in data.find('land_units_to_unit_abilites_junctions_tables',
+                                                                ability=ability)}
+    scope |= {'effect:' + r['effect'] for r, _ in data.find('effect_bonus_value_unit_ability_junctions_tables',
+                                                           unit_ability=ability)}
+    for phase in phases:
+        scope |= {'ability:' + r['special_ability'] for r, _ in data.find(
+            'special_ability_to_special_ability_phase_junctions_tables', phase=phase) if r['special_ability'] != ability}
+    for vortex in vortexes:
+        scope |= {'ability:' + r['key'] for r, _ in data.find('unit_special_abilities_tables', vortex=vortex)
+                  if r['key'] != ability}
+    return sorted(scope)
+
+
+def plan_damage(data, spec, report):
+    damage, ability = spec['damage'], spec['ability_key']
+    table, field = damage['table'], damage['field']
+    row, fragment = effective(data, table, **damage['match'])
+    phases, vortexes = [], []
+    if table == 'unit_special_abilities_tables':
+        linked = row['key'] == ability
+    elif table == 'battle_vortexs_tables':
+        own = data.find('unit_special_abilities_tables', key=ability)
+        linked = bool(own) and own[0][0].get('vortex') == row['vortex_key']
+        vortexes = [row['vortex_key']]
     else:
-        users = {r['key'] for r, _ in data.find('unit_special_abilities_tables', vortex=row['vortex_key'])}
-    return ability in users, sorted(users - {ability})
+        phase = row['id'] if table == 'special_ability_phases_tables' else row['phase']
+        linked = phase in ability_phases(data, ability)
+        phases = [phase]
+        if table == STAT_TABLE and 'damage' not in str(row.get('stat', '')):
+            raise Refused('stat_not_damage:' + str(row.get('stat')))
+    if not linked:
+        raise Refused('damage_row_not_linked_to_ability')
+    before = row[field]
+    if before != damage['expected_before']:
+        raise Refused(f'before_value_mismatch:installed={before}:expected={damage["expected_before"]}')
+    kind = dict(fragment['fields'])[field]
+    after = before + damage['value'] if damage['op'] == 'add' else before * damage['value']
+    after = int(round(after)) if kind in ('I16', 'I32', 'I64') else float(after)
+    if after == before:
+        raise Refused('no_change_after_rounding')
+    new = dict(row)
+    new[field] = after
+    if [k for k in new if new[k] != row[k]] != [field]:
+        raise Refused('unexpected_field_change')
+    report['damage'] = dict(table=table, field=field, match=damage['match'], op=damage['op'],
+                            value=damage['value'], before=before, after=after, source_pack=fragment['pack'],
+                            shadowed_rows=len(data.find(table, **damage['match'])) - 1)
+    return table, fragment, new, phases, vortexes
 
 
-def scaled(before, multiplier, kind):
-    after = before * multiplier
-    if kind in ('I16', 'I32', 'I64'):
-        return int(round(after))
-    return float(after)
+def plan_morale(data, spec, report):
+    morale, ability = spec['morale'], spec['ability_key']
+    phase = morale['phase']
+    if phase not in ability_phases(data, ability):
+        raise Refused('morale_phase_not_linked_to_ability')
+    phase_row, _ = effective(data, 'special_ability_phases_tables', id=phase)
+    if phase_row.get('affects_enemies') is not True or phase_row.get('affects_allies') is not False:
+        raise Refused('morale_phase_not_enemy_only:affects_enemies=%s:affects_allies=%s'
+                      % (phase_row.get('affects_enemies'), phase_row.get('affects_allies')))
+    precedent = morale['precedent']
+    prec, fragment = effective(data, STAT_TABLE, phase=precedent['phase'], stat=precedent['stat'])
+    if 'morale' not in prec['stat']:
+        raise Refused('precedent_not_morale_stat:' + prec['stat'])
+    if (prec['value'] < 0) != (morale['value'] < 0):
+        raise Refused(f'morale_sign_differs_from_precedent:precedent={prec["value"]}')
+    if data.find(STAT_TABLE, phase=phase, stat=prec['stat']):
+        raise Refused('morale_stat_already_on_phase')
+    extra = set(prec) - {'phase', 'value', 'stat', 'how'}
+    if extra:
+        raise Refused('stat_effect_fields_unexpected:' + ','.join(sorted(extra)))
+    row = dict(prec)
+    row.update(phase=phase, value=float(morale['value']))
+    report['morale'] = dict(phase=phase, stat=row['stat'], how=row['how'], value=row['value'],
+                            precedent=dict(phase=precedent['phase'], value=prec['value'], how=prec['how']))
+    return fragment, row
 
 
 def build_ability_override(data=None, spec=None, environ=None):
     """dict(status=disabled|refused|packed, detail, files, report). Never raises."""
+    report = {}
     try:
-        return _build(data, spec, environ)
+        spec = load_spec() if spec is None else spec
+        if not spec.get('enabled'):
+            return dict(status='disabled', detail='disabled:awaiting_ability_evidence', files={}, report={})
+        validate_spec(spec)
+        if data is None:
+            try:
+                from game_data import open_game_data
+                data = open_game_data(environ)
+            except Exception as exc:
+                raise Refused('game_data_unavailable:' + str(exc)[:120])
+        ability = spec['ability_key']
+        if not data.find('unit_abilities_tables', key=ability):
+            raise Refused('ability_not_installed:' + ability)
+        report['ability'] = ability
+        rows_by_table, fragments, phases, vortexes = {}, {}, [], []
+        if (spec.get('damage') or {}).get('enabled'):
+            table, fragment, row, d_phases, d_vortexes = plan_damage(data, spec, report)
+            rows_by_table.setdefault(table, []).append(row)
+            fragments[table] = fragment
+            phases += d_phases
+            vortexes += d_vortexes
+        if (spec.get('morale') or {}).get('enabled'):
+            fragment, row = plan_morale(data, spec, report)
+            rows_by_table.setdefault(STAT_TABLE, []).append(row)
+            fragments.setdefault(STAT_TABLE, fragment)
+            phases.append(spec['morale']['phase'])
+        scope = scope_of(data, ability, phases, vortexes)
+        report['scope'] = scope
+        if sorted(spec.get('accept_scope', [])) != scope:
+            raise Refused('scope_not_accepted:' + ';'.join(scope)[:200])
+        from build_mvp import encode_db
+        from inspect_db import decode
+        files, parts = {}, []
+        for table, rows in sorted(rows_by_table.items()):
+            fragment = fragments[table]
+            schema = {table: {fragment['version']: fragment['fields']}}
+            guid = str(uuid.uuid5(uuid.NAMESPACE_URL, 'fgll/v028/rage/' + table))
+            blob = encode_db(table, fragment['version'], rows, guid, fragment['flag'], schema)
+            if decode(blob, schema[table], exact=True)['rows'] != rows:
+                raise Refused('encode_round_trip_failed:' + table)
+            files[f'db/{table}/{FRAGMENT}'] = blob
+        if 'damage' in report:
+            d = report['damage']
+            parts.append(f"damage:{d['field']}:{d['before']}->{d['after']}")
+        if 'morale' in report:
+            parts.append(f"morale:{report['morale']['stat']}:{report['morale']['value']}")
+        report.update(paths=sorted(files), evidence=spec['evidence'])
+        return dict(status='packed', detail='packed:' + ';'.join(parts), files=files, report=report)
+    except Refused as exc:
+        return dict(status='refused', detail=str(exc), files={}, report=report)
     except Exception as exc:  # unreadable pack or unexpected data: refuse, reported
-        return refuse('error:' + type(exc).__name__ + ':' + str(exc)[:160])
-
-
-def _build(data, spec, environ):
-    spec = load_spec() if spec is None else spec
-    if not spec.get('enabled'):
-        return dict(status='disabled', detail='disabled:awaiting_ability_evidence', files={}, report={})
-    problem = validate_spec(spec)
-    if problem:
-        return refuse(problem)
-    if data is None:
-        try:
-            from game_data import open_game_data
-            data = open_game_data(environ)
-        except Exception as exc:
-            return refuse('game_data_unavailable:' + str(exc)[:120])
-    table, field = spec['table'], spec['field']
-    if not data.find('unit_abilities_tables', key=spec['ability_key']):
-        return refuse('ability_not_installed:' + spec['ability_key'])
-    fragments = data.table(table)
-    errors = [f for f in fragments if 'error' in f]
-    if errors or not fragments:
-        return refuse(f'{table}:not_decodable:' + (errors[0]['error'] if errors else 'not_installed'))
-    found = data.find(table, **spec['match'])
-    if not found:
-        return refuse('row_not_found', match=spec['match'])
-    effective, fragment = found[0]
-    report = dict(ability=spec['ability_key'], table=table, field=field, match=spec['match'],
-                  source_pack=fragment['pack'], source_is_mod=fragment['is_mod'],
-                  shadowed_rows=len(found) - 1, version=fragment['version'])
-    # found[0] is the effective row (mod packs first); later ones are shadowed copies.
-    if not fragment['is_mod'] and any(f['is_mod'] for f in fragments):
-        report.update(note='a mod pack also has this table; precedence must be checked in game')
-    if table == 'special_ability_phase_stat_effects_tables' and 'damage' not in str(effective.get('stat', '')):
-        return refuse('stat_not_damage:' + str(effective.get('stat')), **report)
-    linked, shared = linked_and_sharing(data, spec, effective)
-    report.update(shared_with=shared)
-    if not linked:
-        return refuse('row_not_linked_to_ability', **report)
-    if shared and sorted(spec.get('accept_shared', [])) != shared:
-        return refuse('shared_record:' + ','.join(shared[:4]), **report)
-    before = effective[field]
-    if before != spec['expected_before']:
-        return refuse(f'before_value_mismatch:installed={before}:expected={spec["expected_before"]}', **report)
-    kinds = dict(fragment['fields'])
-    after = scaled(before, spec['multiplier'], kinds[field])
-    if after == before:
-        return refuse('no_change_after_rounding', **report)
-    row = dict(effective)
-    row[field] = after
-    changed = [k for k in row if row[k] != effective[k]]
-    if changed != [field]:
-        return refuse('unexpected_field_change:' + ','.join(changed), **report)
-    from build_mvp import encode_db
-    from inspect_db import decode
-    schema = {table: {fragment['version']: fragment['fields']}}
-    guid = str(uuid.uuid5(uuid.NAMESPACE_URL, 'fgll/v028/rage/' + table))
-    blob = encode_db(table, fragment['version'], [row], guid, fragment['flag'], schema)
-    check = decode(blob, schema[table], exact=True)['rows']
-    if check != [row]:
-        return refuse('encode_round_trip_failed', **report)
-    path = f'db/{table}/{FRAGMENT}'
-    report.update(before=before, after=after, multiplier=spec['multiplier'], path=path,
-                  unchanged_fields=len(row) - 1, evidence=spec['evidence'])
-    return dict(status='packed', detail=f'packed:{table}.{field}:{before}->{after}', files={path: blob}, report=report)
+        return dict(status='refused', detail='error:' + type(exc).__name__ + ':' + str(exc)[:160], files={},
+                    report=report)
 
 
 def main():

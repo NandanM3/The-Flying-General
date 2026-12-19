@@ -80,3 +80,8 @@ V0.2.4 sources and builder are unchanged. The mock gained an opt-in clock and an
 3. What the result resolves: `STAGE independence` answers whether the deal ends vassalage on turn 1 by itself and whether it causes war with Yuan Shao; `STAGE lu_bu_join_army` answers whether `add_existing_character_as_retinue` deploys a court character into an existing army and how the engine exposes a retinue general; `STAGE funds` + `TREASURY` answer whether `increase_treasury` works and holds; `STAGE landless` answers whether the gift works once every guard is satisfied (or names the guard that held); `PATRON` lines give M1/M3 evidence for the mercenary plan.
 
 Migration adds only portability wrappers, explicit local-test prerequisites, documentation and CI. See docs/MIGRATION_AUDIT.md for validation results. No game installation, saves or original ModLab files changed.
+
+
+## Latest user direction: playable employment compromise
+
+See docs/NEXT_INCREMENT.md for V0.2.7 manual observations, accepted retained settlement/manual deployment, economic and mercenary priorities, requested ability buff and original story drafts. This supersedes the strict landless-first gate. These new features are specifications, not implemented functionality.

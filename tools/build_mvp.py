@@ -47,8 +47,8 @@ def encode_string(value, wide=False):
     return struct.pack('<H', units) + data
 
 
-def encode_db(table_name, version, rows, guid, flag=True):
-    definitions = schemas()[table_name]
+def encode_db(table_name, version, rows, guid, flag=True, schema=None):
+    definitions = (schema if schema is not None else schemas())[table_name]
     if version not in definitions:
         raise ValueError(f'Unsupported DB version {version} for {table_name}')
     fields = definitions[version]
@@ -68,6 +68,12 @@ def encode_db(table_name, version, rows, guid, flag=True):
                 out += encode_string(value, False)
             elif kind == 'StringU16':
                 out += encode_string(value, True)
+            elif kind in ('OptionalStringU8', 'OptionalStringU16'):
+                # None = absent (flag byte 0); any string, even '', is present.
+                if value is None:
+                    out += bytes([0])
+                else:
+                    out += bytes([1]) + encode_string(value, kind.endswith('U16'))
             elif kind == 'Boolean':
                 if not isinstance(value, bool):
                     raise ValueError(f'Expected boolean for {name}')

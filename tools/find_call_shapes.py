@@ -46,6 +46,20 @@ CALL_PATTERNS = [
     ('settlement_gifted_as_if_by_payload',
      re.compile(r'settlement_gifted_as_if_by_payload\s*\(')),
     ('increase_treasury', re.compile(r'increase_treasury\s*\(')),
+    # V0.2.8 employment loop, economy breakdown, Diaochan and player-facing events.
+    ('trigger_dilemma', re.compile(r'trigger_dilemma\s*\(')),
+    ('trigger_incident', re.compile(r'trigger_incident\s*\(')),
+    ('create_dilemma_or_incident_builder', re.compile(r'create_(dilemma|incident)\s*\(')),
+    ('DilemmaChoiceMadeEvent', re.compile(r'DilemmaChoiceMadeEvent')),
+    ('context_choice', re.compile(r'context:choice\s*\(\s*\)')),
+    ('dilemma_choice_made', re.compile(r'dilemma_choice_made\s*\(')),
+    ('IncidentOccuredEvent', re.compile(r'IncidentOccuredEvent')),
+    ('projected_net_income', re.compile(r'projected_net_income\s*\(')),
+    ('force_upkeep', re.compile(r'[:.]\s*upkeep\s*\(')),
+    ('decrease_treasury', re.compile(r'decrease_treasury\s*\(')),
+    ('create_character_from_template', re.compile(r'create_character_from_template\s*\(')),
+    ('faction_apply_effect_bundle', re.compile(r'modify_faction\(.*apply_effect_bundle\s*\(')),
+    ('character_posts', re.compile(r'character_posts\s*\(')),
 ]
 
 # Function definitions where we need the parameter list and the engine calls
@@ -60,10 +74,13 @@ DEFINITIONS = [
      re.compile(r'function\s+[\w.:]*apply_automatic_deal_between_factions\s*\(')),
     ('def force_declare_war', re.compile(r'function\s+[\w.:]*force_declare_war\s*\(')),
     ('def get_vassal_master', re.compile(r'function\s+[\w.:]*get_vassal_master\s*\(')),
+    ('def trigger_dilemma', re.compile(r'function\s+[\w.:]*trigger_dilemma\s*\(')),
+    ('def trigger_incident', re.compile(r'function\s+[\w.:]*trigger_incident\s*\(')),
 ]
 INNER = re.compile(r'create_force|modify_|query_|callback|is_string|is_number|is_function'
                    r'|script_error|return|game_interface|char_lookup|deploy|spawn_location'
-                   r'|orientation|unit|apply_automatic|can_apply|vassal|at_war')
+                   r'|orientation|unit|apply_automatic|can_apply|vassal|at_war'
+                   r'|trigger_|dilemma|incident|choice')
 INNER_LIMIT = 40
 
 UNIT_KEY = re.compile(r'3k_\w*unit_\w+')

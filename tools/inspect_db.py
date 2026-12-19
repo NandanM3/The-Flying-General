@@ -13,8 +13,10 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 
-def schemas():
-    text = pathlib.Path(os.environ.get('FGLL_SCHEMA_PATH', ROOT / 'references/schema_frontend_3k.ron')).read_text(encoding='utf-8')
+def schemas(path=None):
+    if path is None:
+        path = os.environ.get('FGLL_SCHEMA_PATH', ROOT / 'references/schema_frontend_3k.ron')
+    text = pathlib.Path(path).read_text(encoding='utf-8')
     result = {}
     for table in re.finditer(r'^        "([^"\n]+_tables)": \[\n(.*?)^        \],', text, re.M | re.S):
         definitions = {}
@@ -28,9 +30,11 @@ def schemas():
 
 
 class Reader:
-    def __init__(self, data):
+    def __init__(self, data, exact=False):
         self.data = data
         self.stream = io.BytesIO(data)
+        # exact: an absent optional string decodes to None (re-encodes byte-identically).
+        self.exact = exact
 
     def take(self, size):
         data = self.stream.read(size)
@@ -56,12 +60,14 @@ class Reader:
         if kind in ('I16', 'I32', 'I64', 'F32', 'F64'):
             return self.number({'I16': 'h', 'I32': 'i', 'I64': 'q', 'F32': 'f', 'F64': 'd'}[kind])
         if kind in ('OptionalStringU8', 'OptionalStringU16'):
-            return self.string(kind.endswith('U16')) if self.field('Boolean') else ''
+            if self.field('Boolean'):
+                return self.string(kind.endswith('U16'))
+            return None if self.exact else ''
         raise ValueError('Unsupported field type ' + kind)
 
 
-def decode(data, definitions):
-    r = Reader(data)
+def decode(data, definitions, exact=False):
+    r = Reader(data, exact)
     guid, version = None, 0
     if data.startswith(bytes([253, 254, 252, 255])):
         r.take(4)

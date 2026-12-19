@@ -1,0 +1,14 @@
+# Known issues and failed approaches
+
+Confirmed current manual failures are listed once in HANDOVER.md. Their exact runtime causes remain open; do not infer engine success from mocks.
+
+- Official Lü Bu frontend selection remained inaccessible. Faction-row/year/fragment-priority changes did not solve it. Use Gao Gan host; do not bypass DLC ownership.
+- has_military_force() was incorrectly treated as sufficient evidence of retinue attachment. A null-interface owning_military_force() call aborted conversion before independence/territory transfer. V0.2.4 source attempts corrections; current engine acceptance still failed.
+- Duplicate Lua opening keys silently discarded fields. Consolidated source still requires runtime validation.
+- Duplicate-companion fixture dictionaries were userdata in Lua, not valid characters. Corrected fixture and ownership checks are preserved; no safety weakening.
+- V0.2.3 accidentally omitted mercenary integration. V0.2.4 includes the modules, but employer gameplay is unverified and deferred behind the opening gate.
+- Native Gao Gan mechanic remains and Momentum lacks a custom visible tracker. Court/army cleanup is incomplete.
+- A local helper named build_v024_release.py wrote text rather than a real PFH5 pack. It is intentionally excluded. Use tools/build_local.py.
+- Regionless bundle tooltip does not prove working recruitment/replenishment. Treasury failure needs concrete before/after values and effect evidence.
+
+Hypotheses to investigate, not established causes: listener ordering, asynchronous transfer/deployment completion, faction/retinue observation timing and interaction with 190E startup callbacks. Obtain targeted evidence before changing APIs.

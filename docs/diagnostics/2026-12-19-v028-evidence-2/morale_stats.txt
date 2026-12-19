@@ -1,0 +1,7 @@
+# phase stat effects whose stat contains 'morale': 104 rows, 1 stat/how pairs
+## stat=stat_morale how=add rows=104 value_min=-100.0 value_max=50.0
+  [190_expanded_all_in_one_epic.pack:db/special_ability_phase_stat_effects_tables/!!ironic_korea_skilltree] phase=ironic_korea_ability_dongmaeng_oath value=15.0 affects_enemies=False affects_allies=True abilities=['ironic_korea_ability_dongmaeng_oath']
+  [190_expanded_all_in_one_epic.pack:db/special_ability_phase_stat_effects_tables/!!ironic_korea_skilltree] phase=ironic_korea_ability_cheonguns_ground value=25.0 affects_enemies=False affects_allies=True abilities=['ironic_korea_ability_cheonguns_ground']
+  [190_expanded_all_in_one_epic.pack:db/special_ability_phase_stat_effects_tables/!!ironic_korea_skilltree] phase=ironic_korea_ability_bells_and_drums value=10.0 affects_enemies=False affects_allies=True abilities=['ironic_korea_ability_bells_and_drums']
+  [190_expanded_all_in_one_epic.pack:db/special_ability_phase_stat_effects_tables/!!ironic_korea_skilltree] phase=ironic_korea_ability_jindaebeop value=25.0 affects_enemies=False affects_allies=True abilities=['ironic_korea_ability_jindaebeop']
+  [190_expanded_all_in_one_epic.pack:db/special_ability_phase_stat_effects_tables/!!ironic_korea_skilltree] phase=ironic_korea_ability_queens_night value=-25.0 affects_enemies=True affects_allies=False abilities=['ironic_korea_ability_queens_night']

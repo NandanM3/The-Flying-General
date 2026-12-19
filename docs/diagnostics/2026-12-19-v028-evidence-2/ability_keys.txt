@@ -1,0 +1,320 @@
+### loc entries whose text contains 'Rage of': 7
+  [190_expanded_all_in_one_epic.pack] character_skills_localised_description_ironic_xu_sheng_earth = [text 83 chars]
+  [190_expanded_all_in_one_epic.pack] character_skills_localised_name_3k_main_skill_special_ability_wood_rage_of_lu_ji = [text 13 chars]
+  [190_expanded_all_in_one_epic.pack] effects_description_3k_main_skill_rage_of_lu_ji = [text 22 chars]
+  [190_expanded_all_in_one_epic.pack] special_ability_phases_onscreen_name_3k_main_ability_rage_of_lu_ji = Rage of Lü Ji
+  [190_expanded_all_in_one_epic.pack] unit_abilities_onscreen_name_3k_main_ability_rage_of_lu_ji = Rage of Lü Ji
+  [190_expanded_all_in_one_epic.pack] unit_abilities_tooltip_text_ironic_xu_sheng_earth = [text 83 chars]
+  [190_expanded_all_in_one_epic.pack] unit_ability_types_localised_description_3k_main_ability_rage_of_lu_ji = [text 13 chars]
+### loc entries whose text contains 'Rage of Bu': 0
+### loc entries whose text contains 'Lü Bu': 172
+  [local_br.pack] achievements_description_TK_ACHIEVEMENT_KILL_OR_WOUND_DONG_ZHUO_IN_BATTLE_WITH_LU_BU_IN_PARTY = [text 66 chars]
+  [local_br.pack] achievements_description_TK_DLC05_ACHIEVEMENT_LU_BU_1_KILL_LIST_COMPLETE = [text 60 chars]
+  [local_br.pack] achievements_description_TK_DLC05_ACHIEVEMENT_LU_BU_25_KILL_LIST_COMPLETE = [text 77 chars]
+  [local_br.pack] achievements_description_TK_DLC05_ACHIEVEMENT_LU_BU_WIN_THREE_BATTLES_ONE_TURN = [text 47 chars]
+  [local_br.pack] achievements_title_TK_DLC05_ACHIEVEMENT_LU_BU_25_KILL_LIST_COMPLETE = [text 19 chars]
+  [local_br.pack] advice_levels_onscreen_text_1118499897 = [text 83 chars]
+  [local_br.pack] advice_levels_onscreen_text_1210973283 = [text 83 chars]
+  [local_br.pack] advice_levels_onscreen_text_1463414486 = [text 83 chars]
+  [local_br.pack] advice_levels_onscreen_text_1486937254 = [text 83 chars]
+  [local_br.pack] advice_levels_onscreen_text_302180642 = [text 83 chars]
+  [local_br.pack] advice_levels_onscreen_text_30851369 = [text 83 chars]
+  [local_br.pack] advice_levels_onscreen_text_448775676 = [text 83 chars]
+  [local_br.pack] advice_levels_onscreen_text_556616862 = [text 83 chars]
+  [local_br.pack] advice_levels_onscreen_text_698991862 = [text 83 chars]
+  [local_br.pack] battles_description_3k_main_historical_battle_xiapi = [text 83 chars]
+  [local_br.pack] battles_loading_screen_text_3k_main_historical_battle_xiapi = [text 83 chars]
+  [local_br.pack] campaign_payload_ui_details_description_dummy_cao_cao_dlc05_introduction_01 = [text 21 chars]
+  [local_br.pack] campaign_payload_ui_details_description_dummy_dlc05_liu_bei_introduction_03 = [text 32 chars]
+  [local_br.pack] campaign_payload_ui_details_description_dummy_dlc05_zheng_jiang_introduction_02 = [text 27 chars]
+  [190_expanded_all_in_one_epic.pack] cdir_events_dilemma_choice_details_localised_choice_label_3k_mtu_global_event_lu_bu_interposes_yuan_and_liu_dilemma_ylSECOND = [text 24 chars]
+### loc entries whose text contains 'Lu Bu': 29
+  [190_expanded_all_in_one_epic.pack] MCT_localised_string_lu_bu_on_field_EN = [text 37 chars]
+  [190_expanded_all_in_one_epic.pack] campaign_localised_strings_string_ironic_lb_jrpg_help_gear_b = [text 83 chars]
+  [190_expanded_all_in_one_epic.pack] campaign_localised_strings_string_ironic_lb_jrpg_help_lubu_b = [text 83 chars]
+  [190_expanded_all_in_one_epic.pack] campaign_localised_strings_string_ironic_lb_jrpg_help_lubu_t = [text 19 chars]
+  [190_expanded_all_in_one_epic.pack] campaign_localised_strings_string_ironic_lb_jrpg_move_ignore_fail = [text 59 chars]
+  [190_expanded_all_in_one_epic.pack] campaign_localised_strings_string_ironic_lb_jrpg_move_ignore_ok = [text 83 chars]
+  [190_expanded_all_in_one_epic.pack] campaign_localised_strings_string_ironic_lb_jrpg_move_stare_fail = [text 55 chars]
+  [190_expanded_all_in_one_epic.pack] campaign_localised_strings_string_ironic_lb_jrpg_move_stare_ok = [text 74 chars]
+  [190_expanded_all_in_one_epic.pack] campaign_localised_strings_string_ironic_lb_jrpg_tt_help_body = [text 83 chars]
+  [190_expanded_all_in_one_epic.pack] campaign_localised_strings_string_ironic_lb_jrpg_tt_lb_halberd_body = [text 83 chars]
+  [190_expanded_all_in_one_epic.pack] campaign_payload_ui_details_description_dummy_mtu_lu_bu_interpose = [text 83 chars]
+  [190_expanded_all_in_one_epic.pack] ceo_equipped_set_bonuses_description_3k_ironic_item_set_amongst_men = [text 17 chars]
+  [190_expanded_all_in_one_epic.pack] dilemmas_localised_description_ironic_lubu_on_field = [text 83 chars]
+  [190_expanded_all_in_one_epic.pack] dilemmas_localised_description_setup_process_key = [text 83 chars]
+  [190_expanded_all_in_one_epic.pack] dilemmas_localised_title_ironic_lubu_on_field = [text 15 chars]
+  [190_expanded_all_in_one_epic.pack] effect_bundles_localised_title_3k_main_faction_lu_bu_chen_wen_effect = [text 27 chars]
+  [190_expanded_all_in_one_epic.pack] effects_description_relationship_3k_dlc05_faction_lu_bu_separatists = [text 69 chars]
+  [190_expanded_all_in_one_epic.pack] effects_description_relationship_3k_main_faction_lu_bu = [text 57 chars]
+  [190_expanded_all_in_one_epic.pack] frontend_characters_optional_name_override_3k_main_political_party_lu_bu_190 = [text 5 chars]
+  [190_expanded_all_in_one_epic.pack] frontend_faction_leaders_localised_description_3k_main_political_party_zhang_lu_190 = [text 83 chars]
+### unit_abilities keys containing 'lu_bu': 1
+  3k_main_ability_rage_of_lu_bu = Ira de Lü Bu
+### unit_abilities keys containing 'rage': 11
+  3k_dlc06_ability_desperate_rage = Raiva Desesperadora
+  3k_main_ability_call_of_courage = Call of Courage
+  3k_main_ability_cheers_of_encouragement = Personal Bodyguard
+  3k_main_ability_distant_courage = Coragem Distante
+  3k_main_ability_encouragement_25 = Encouragement
+  3k_main_ability_encouragement_50 = Encouragement
+  3k_main_ability_rage_of_lu_bu = Ira de Lü Bu
+  3k_main_ability_rage_of_lu_ji = Rage of Lü Ji
+  3k_mtu_ability_one_armed_rage = One Armed Rage
+  ep_dyn_ability_distant_courage = Coragem Distante
+  rew_iro_cai_mao_ship_barrage = Naval Support
+# describing 8 of 8 matched abilities: ['3k_main_ability_rage_of_lu_ji', '3k_main_ability_rage_of_lu_bu', '3k_main_ability_call_of_courage', '3k_main_ability_distant_courage', '3k_main_ability_encouragement_25', '3k_main_ability_encouragement_50', '3k_mtu_ability_one_armed_rage', 'ep_dyn_ability_distant_courage']
+# ability 3k_main_ability_rage_of_lu_ji
+  loc unit_abilities_onscreen_name_3k_main_ability_rage_of_lu_ji = Rage of Lü Ji
+  loc unit_abilities_tooltip_text_3k_main_ability_rage_of_lu_ji = [text 79 chars]
+### unit_abilities_tables: 2 row(s)
+  [190_expanded_all_in_one_epic.pack:db/unit_abilities_tables/_mtu_characters_skills_abilities] key=3k_main_ability_rage_of_lu_ji supersedes_ability=None requires_effect_enabling=True icon_name=ep_ability_sweeping_arc overpower_option=None type=3k_main_ability_rage_of_lu_ji video=None uniqueness=3k_main_common is_unit_upgrade=True is_hidden_in_ui=False sort_order=0 allow_multiple_selection_ui=True effect_type=positive ability_colour=wood is_hidden_in_custom_battle_selection=False
+  [190_expanded_all_in_one_epic.pack:db/unit_abilities_tables/zzz_mtu_storage] key=3k_main_ability_rage_of_lu_ji supersedes_ability=None requires_effect_enabling=True icon_name=ep_ability_sweeping_arc overpower_option=None type=3k_main_ability_rage_of_lu_ji video=None uniqueness=3k_main_common is_unit_upgrade=True is_hidden_in_ui=False sort_order=0 allow_multiple_selection_ui=True effect_type=positive ability_colour=wood is_hidden_in_custom_battle_selection=False
+### unit_special_abilities_tables: 1 row(s)
+  [190_expanded_all_in_one_epic.pack:db/unit_special_abilities_tables/_mtu_characters_skills_abilities] key=3k_main_ability_rage_of_lu_ji active_time=10.0 recharge_time=60.0 num_uses=-1 effect_range=0.0 affect_self=False num_effected_friendly_units=0 num_effected_enemy_units=-1 update_targets_every_frame=False initial_recharge=0.0 activated_projectile=None target_friends=False target_enemies=False target_ground=False target_intercept_range=5.0 assume_specific_behaviour=None clear_current_order=False wind_up_time=1.0 passive=False unique_id=987789121 bombardment=None spawned_unit=None wind_up_stance=ability_bindingfury mana_cost=0.0 min_range=0.0 targetting_aoe=None passive_aoe=None active_aoe=None activation_effect=None vortex=None miscast_chance=0.0 miscast_explosion=None ai_usage=aoe_melee audio=3k_main_ability_wood_binding_fury special_ability_display=None voiceover_state=battle_vo_order_bindingfury additional_melee_cp=45.0 additional_missile_cp=1.0 splash_attack_damage=5000 spawn_type=None target_ground_under_allies=False target_ground_under_enemies=False spawn_proxy_vfx=empty miscast_global_bonus=True target_self=False projectile_fire_arc=0.0 hp_cost_is_percentage=True hp_cost=0 vortex_spawn_delay=0.0
+### phase junctions: 1 row(s)
+  [190_expanded_all_in_one_epic.pack:db/special_ability_to_special_ability_phase_junctions_tables/_mtu_characters_skills_abilities] order=1 phase=3k_main_ability_rage_of_lu_ji special_ability=3k_main_ability_rage_of_lu_ji
+### phase 3k_main_ability_rage_of_lu_ji: 1 row(s)
+  [190_expanded_all_in_one_epic.pack:db/special_ability_phases_tables/_mtu_characters_skills_abilities] duration=10.0 effect_type=negative id=3k_main_ability_rage_of_lu_ji requested_stance=None unbreakable=False cant_move=False freeze_fatigue=False fatigue_change_ratio=0.0 inspiration_aura_range_mod=0.0 ability_recharge_change=10.0 hp_change_frequency=0.0 heal_amount=0 damage_chance=0.0 damage_amount=0 max_damaged_entities=-1 duplicated_heal_amount=0 resurrect=False mana_regen_mod=0.0 mana_max_depletion_mod=0.0 imbue_magical=False imbue_ignition=0 imbue_contact=None phase_display=3k_main_ability_binding_fury phase_audio=None recharge_time=45.0 is_hidden_in_ui=False affects_allies=False affects_enemies=True ability_colour=wood
+### phase 3k_main_ability_rage_of_lu_ji stat effects: 0 row(s)
+### phase 3k_main_ability_rage_of_lu_ji attribute effects: 0 row(s)
+### SHARING: other abilities using phase 3k_main_ability_rage_of_lu_ji: 0 row(s)
+### SHARING: effects modifying phase 3k_main_ability_rage_of_lu_ji: 0 row(s)
+### SHARING: land units with this ability: 6 row(s)
+  [190_expanded_all_in_one_epic.pack:db/land_units_to_unit_abilites_junctions_tables/_mtu_characters_skills_abilities_land_units] ability=3k_main_ability_rage_of_lu_ji land_unit=3k_main_hero_wood_generic
+  [190_expanded_all_in_one_epic.pack:db/land_units_to_unit_abilites_junctions_tables/_mtu_skill_grant] ability=3k_main_ability_rage_of_lu_ji land_unit=3k_main_hero_wood_generic
+  [190_expanded_all_in_one_epic.pack:db/land_units_to_unit_abilites_junctions_tables/_mtu_skill_grant] ability=3k_main_ability_rage_of_lu_ji land_unit=3k_main_hero_earth_generic
+  [190_expanded_all_in_one_epic.pack:db/land_units_to_unit_abilites_junctions_tables/_mtu_skill_grant] ability=3k_main_ability_rage_of_lu_ji land_unit=3k_main_hero_fire_generic
+  [190_expanded_all_in_one_epic.pack:db/land_units_to_unit_abilites_junctions_tables/_mtu_skill_grant] ability=3k_main_ability_rage_of_lu_ji land_unit=3k_main_hero_metal_generic
+  [190_expanded_all_in_one_epic.pack:db/land_units_to_unit_abilites_junctions_tables/_mtu_skill_grant] ability=3k_main_ability_rage_of_lu_ji land_unit=3k_main_hero_water_generic
+### SHARING: effects granting this ability: 2 row(s)
+  [190_expanded_all_in_one_epic.pack:db/effect_bonus_value_unit_ability_junctions_tables/_mtu_characters_skills_effects] effect=3k_main_skill_ability_recharge bonus_value_id=recharge_mod unit_ability=3k_main_ability_rage_of_lu_ji
+  [190_expanded_all_in_one_epic.pack:db/effect_bonus_value_unit_ability_junctions_tables/_mtu_characters_skills_effects] effect=3k_main_skill_rage_of_lu_ji bonus_value_id=enable unit_ability=3k_main_ability_rage_of_lu_ji
+### SHARING: unit sets with this ability: 0 row(s)
+### SHARING: ability groups: 0 row(s)
+### related: abilities superseding this one: 0 row(s)
+### related: abilities overpowering into this one: 0 row(s)
+# ability 3k_main_ability_rage_of_lu_bu
+  loc unit_abilities_onscreen_name_3k_main_ability_rage_of_lu_bu = [text 12 chars]
+  loc unit_abilities_tooltip_text_3k_main_ability_rage_of_lu_bu = [text 50 chars]
+### unit_abilities_tables: 1 row(s)
+  [database.pack:db/unit_abilities_tables/data__] key=3k_main_ability_rage_of_lu_bu supersedes_ability=None requires_effect_enabling=True icon_name=3k_main_ability_rage_of_lu_bu overpower_option=None type=3k_main_ability_rage_of_lu_bu video=None uniqueness=3k_main_common is_unit_upgrade=True is_hidden_in_ui=False sort_order=0 allow_multiple_selection_ui=True effect_type=neutral ability_colour=fire is_hidden_in_custom_battle_selection=False
+### unit_special_abilities_tables: 1 row(s)
+  [database.pack:db/unit_special_abilities_tables/data__] key=3k_main_ability_rage_of_lu_bu active_time=10.0 recharge_time=60.0 num_uses=-1 effect_range=0.0 affect_self=False num_effected_friendly_units=0 num_effected_enemy_units=-1 update_targets_every_frame=False initial_recharge=0.0 activated_projectile=None target_friends=False target_enemies=False target_ground=False target_intercept_range=5.0 assume_specific_behaviour=None clear_current_order=False wind_up_time=1.0 passive=False unique_id=1101861819 bombardment=None spawned_unit=None wind_up_stance=ability_rageoflubu mana_cost=0.0 min_range=0.0 targetting_aoe=None passive_aoe=None active_aoe=None activation_effect=None vortex=None miscast_chance=0.0 miscast_explosion=None ai_usage=aoe_melee audio=3k_main_ability_fire_rage_of_lu_bu special_ability_display=None voiceover_state=battle_vo_order_rageoflubu additional_melee_cp=10.0 additional_missile_cp=1.0 splash_attack_damage=2500 spawn_type=None target_ground_under_allies=False target_ground_under_enemies=False spawn_proxy_vfx=empty miscast_global_bonus=True target_self=False projectile_fire_arc=0.0 hp_cost_is_percentage=True hp_cost=0 vortex_spawn_delay=0.0
+### phase junctions: 1 row(s)
+  [database.pack:db/special_ability_to_special_ability_phase_junctions_tables/data__] order=1 phase=3k_main_ability_rage_of_lu_bu special_ability=3k_main_ability_rage_of_lu_bu
+### phase 3k_main_ability_rage_of_lu_bu: 1 row(s)
+  [database.pack:db/special_ability_phases_tables/data__] duration=10.0 effect_type=positive id=3k_main_ability_rage_of_lu_bu requested_stance=None unbreakable=False cant_move=False freeze_fatigue=False fatigue_change_ratio=0.0 inspiration_aura_range_mod=0.0 ability_recharge_change=0.0 hp_change_frequency=0.0 heal_amount=0 damage_chance=0.0 damage_amount=0 max_damaged_entities=-1 duplicated_heal_amount=0 resurrect=False mana_regen_mod=0.0 mana_max_depletion_mod=0.0 imbue_magical=False imbue_ignition=0 imbue_contact=None phase_display=3k_main_ability_rage_of_lu_bu phase_audio=None recharge_time=30.0 is_hidden_in_ui=False affects_allies=False affects_enemies=True ability_colour=fire
+### phase 3k_main_ability_rage_of_lu_bu stat effects: 0 row(s)
+### phase 3k_main_ability_rage_of_lu_bu attribute effects: 0 row(s)
+### SHARING: other abilities using phase 3k_main_ability_rage_of_lu_bu: 0 row(s)
+### SHARING: effects modifying phase 3k_main_ability_rage_of_lu_bu: 0 row(s)
+### SHARING: land units with this ability: 1 row(s)
+  [database.pack:db/land_units_to_unit_abilites_junctions_tables/data__] ability=3k_main_ability_rage_of_lu_bu land_unit=3k_main_hero_fire_lu_bu
+### SHARING: effects granting this ability: 3 row(s)
+  [database.pack:db/effect_bonus_value_unit_ability_junctions_tables/data__] effect=3k_dlc06_effect_attribute_cannot_dismount bonus_value_id=disable unit_ability=3k_main_ability_rage_of_lu_bu
+  [database.pack:db/effect_bonus_value_unit_ability_junctions_tables/data__] effect=3k_main_skill_ability_recharge bonus_value_id=recharge_mod unit_ability=3k_main_ability_rage_of_lu_bu
+  [database.pack:db/effect_bonus_value_unit_ability_junctions_tables/data__] effect=3k_main_skill_rage_of_lu_bu bonus_value_id=enable unit_ability=3k_main_ability_rage_of_lu_bu
+### SHARING: unit sets with this ability: 0 row(s)
+### SHARING: ability groups: 0 row(s)
+### related: abilities superseding this one: 0 row(s)
+### related: abilities overpowering into this one: 0 row(s)
+# ability 3k_main_ability_call_of_courage
+  loc unit_abilities_onscreen_name_3k_main_ability_call_of_courage = Call of Courage
+  loc unit_abilities_tooltip_text_3k_main_ability_call_of_courage = [text 54 chars]
+### unit_abilities_tables: 2 row(s)
+  [190_expanded_all_in_one_epic.pack:db/unit_abilities_tables/_mtu_characters_skills_abilities] key=3k_main_ability_call_of_courage supersedes_ability=None requires_effect_enabling=True icon_name=mh_lord_of_the_people overpower_option=None type=3k_main_ability_call_of_courage video=None uniqueness=3k_main_common is_unit_upgrade=True is_hidden_in_ui=False sort_order=0 allow_multiple_selection_ui=True effect_type=positive ability_colour=metal is_hidden_in_custom_battle_selection=False
+  [190_expanded_all_in_one_epic.pack:db/unit_abilities_tables/zzz_mtu_storage] key=3k_main_ability_call_of_courage supersedes_ability=None requires_effect_enabling=True icon_name=mh_lord_of_the_people overpower_option=None type=3k_main_ability_call_of_courage video=None uniqueness=3k_main_common is_unit_upgrade=True is_hidden_in_ui=False sort_order=0 allow_multiple_selection_ui=True effect_type=positive ability_colour=metal is_hidden_in_custom_battle_selection=False
+### unit_special_abilities_tables: 1 row(s)
+  [190_expanded_all_in_one_epic.pack:db/unit_special_abilities_tables/_mtu_characters_skills_abilities] key=3k_main_ability_call_of_courage active_time=20.0 recharge_time=60.0 num_uses=-1 effect_range=75.0 affect_self=False num_effected_friendly_units=-1 num_effected_enemy_units=0 update_targets_every_frame=True initial_recharge=0.0 activated_projectile=None target_friends=False target_enemies=False target_ground=False target_intercept_range=20.0 assume_specific_behaviour=None clear_current_order=False wind_up_time=0.0 passive=True unique_id=50608 bombardment=None spawned_unit=None wind_up_stance=None mana_cost=0.0 min_range=0.0 targetting_aoe=3k_main_default_ring_highlight_earth passive_aoe=None active_aoe=3k_main_default_ring_highlight_earth activation_effect=None vortex=None miscast_chance=0.0 miscast_explosion=None ai_usage=buff_charge audio=None special_ability_display=None voiceover_state=battle_vo_order_distantcourage additional_melee_cp=1.0 additional_missile_cp=1.0 splash_attack_damage=0 spawn_type=None target_ground_under_allies=False target_ground_under_enemies=False spawn_proxy_vfx=empty miscast_global_bonus=True target_self=False projectile_fire_arc=0.0 hp_cost_is_percentage=False hp_cost=0 vortex_spawn_delay=0.0
+### phase junctions: 1 row(s)
+  [190_expanded_all_in_one_epic.pack:db/special_ability_to_special_ability_phase_junctions_tables/_mtu_characters_skills_abilities] order=1 phase=3k_main_ability_call_of_courage special_ability=3k_main_ability_call_of_courage
+### phase 3k_main_ability_call_of_courage: 1 row(s)
+  [190_expanded_all_in_one_epic.pack:db/special_ability_phases_tables/_mtu_characters_skills_abilities] duration=20.0 effect_type=positive id=3k_main_ability_call_of_courage requested_stance=None unbreakable=False cant_move=False freeze_fatigue=False fatigue_change_ratio=0.0 inspiration_aura_range_mod=0.0 ability_recharge_change=0.0 hp_change_frequency=0.0 heal_amount=0 damage_chance=0.0 damage_amount=0 max_damaged_entities=-1 duplicated_heal_amount=0 resurrect=False mana_regen_mod=0.0 mana_max_depletion_mod=0.0 imbue_magical=False imbue_ignition=0 imbue_contact=None phase_display=3k_main_ability_reign_of_terror phase_audio=3k_Main_Ability_Fire_Buff_Reign_Of_Terror recharge_time=60.0 is_hidden_in_ui=False affects_allies=True affects_enemies=False ability_colour=metal
+### phase 3k_main_ability_call_of_courage stat effects: 2 row(s)
+  [190_expanded_all_in_one_epic.pack:db/special_ability_phase_stat_effects_tables/_mtu_characters_skills_abilities] phase=3k_main_ability_call_of_courage value=50.0 stat=stat_melee_defence how=add
+  [190_expanded_all_in_one_epic.pack:db/special_ability_phase_stat_effects_tables/_mtu_characters_skills_abilities] phase=3k_main_ability_call_of_courage value=1.25 stat=scalar_speed how=mult
+### phase 3k_main_ability_call_of_courage attribute effects: 0 row(s)
+### SHARING: other abilities using phase 3k_main_ability_call_of_courage: 0 row(s)
+### SHARING: effects modifying phase 3k_main_ability_call_of_courage: 0 row(s)
+### SHARING: land units with this ability: 10 row(s)
+  [190_expanded_all_in_one_epic.pack:db/land_units_to_unit_abilites_junctions_tables/_mtu_characters_skills_abilities_land_units] ability=3k_main_ability_call_of_courage land_unit=3k_main_hero_earth_generic
+  [190_expanded_all_in_one_epic.pack:db/land_units_to_unit_abilites_junctions_tables/_mtu_characters_skills_abilities_land_units] ability=3k_main_ability_call_of_courage land_unit=3k_main_hero_fire_generic
+  [190_expanded_all_in_one_epic.pack:db/land_units_to_unit_abilites_junctions_tables/_mtu_characters_skills_abilities_land_units] ability=3k_main_ability_call_of_courage land_unit=3k_main_hero_metal_generic
+  [190_expanded_all_in_one_epic.pack:db/land_units_to_unit_abilites_junctions_tables/_mtu_characters_skills_abilities_land_units] ability=3k_main_ability_call_of_courage land_unit=3k_main_hero_water_generic
+  [190_expanded_all_in_one_epic.pack:db/land_units_to_unit_abilites_junctions_tables/_mtu_characters_skills_abilities_land_units] ability=3k_main_ability_call_of_courage land_unit=3k_main_hero_wood_generic
+  [190_expanded_all_in_one_epic.pack:db/land_units_to_unit_abilites_junctions_tables/_mtu_skill_grant] ability=3k_main_ability_call_of_courage land_unit=3k_main_hero_earth_generic
+  [190_expanded_all_in_one_epic.pack:db/land_units_to_unit_abilites_junctions_tables/_mtu_skill_grant] ability=3k_main_ability_call_of_courage land_unit=3k_main_hero_fire_generic
+  [190_expanded_all_in_one_epic.pack:db/land_units_to_unit_abilites_junctions_tables/_mtu_skill_grant] ability=3k_main_ability_call_of_courage land_unit=3k_main_hero_metal_generic
+  [190_expanded_all_in_one_epic.pack:db/land_units_to_unit_abilites_junctions_tables/_mtu_skill_grant] ability=3k_main_ability_call_of_courage land_unit=3k_main_hero_water_generic
+  [190_expanded_all_in_one_epic.pack:db/land_units_to_unit_abilites_junctions_tables/_mtu_skill_grant] ability=3k_main_ability_call_of_courage land_unit=3k_main_hero_wood_generic
+### SHARING: effects granting this ability: 2 row(s)
+  [190_expanded_all_in_one_epic.pack:db/effect_bonus_value_unit_ability_junctions_tables/_mtu_characters_skills_effects] effect=3k_main_skill_ability_recharge bonus_value_id=recharge_mod unit_ability=3k_main_ability_call_of_courage
+  [190_expanded_all_in_one_epic.pack:db/effect_bonus_value_unit_ability_junctions_tables/_mtu_characters_skills_effects] effect=3k_main_skill_call_of_courage bonus_value_id=enable unit_ability=3k_main_ability_call_of_courage
+### SHARING: unit sets with this ability: 0 row(s)
+### SHARING: ability groups: 0 row(s)
+### related: abilities superseding this one: 0 row(s)
+### related: abilities overpowering into this one: 0 row(s)
+# ability 3k_main_ability_distant_courage
+  loc unit_abilities_onscreen_name_3k_main_ability_distant_courage = Coragem Distante
+  loc unit_abilities_tooltip_text_3k_main_ability_distant_courage = [text 64 chars]
+### unit_abilities_tables: 1 row(s)
+  [database.pack:db/unit_abilities_tables/data__] key=3k_main_ability_distant_courage supersedes_ability=None requires_effect_enabling=True icon_name=3k_main_ability_distant_courage overpower_option=None type=3k_main_ability_distant_courage video=None uniqueness=3k_main_common is_unit_upgrade=True is_hidden_in_ui=False sort_order=0 allow_multiple_selection_ui=True effect_type=positive ability_colour=earth is_hidden_in_custom_battle_selection=False
+### unit_special_abilities_tables: 1 row(s)
+  [database.pack:db/unit_special_abilities_tables/data__] key=3k_main_ability_distant_courage active_time=-1.0 recharge_time=0.0 num_uses=-1 effect_range=150.0 affect_self=False num_effected_friendly_units=-1 num_effected_enemy_units=0 update_targets_every_frame=True initial_recharge=0.0 activated_projectile=None target_friends=False target_enemies=False target_ground=False target_intercept_range=0.0 assume_specific_behaviour=None clear_current_order=False wind_up_time=0.0 passive=True unique_id=991230267 bombardment=None spawned_unit=None wind_up_stance=None mana_cost=0.0 min_range=0.0 targetting_aoe=3k_main_default_ring_highlight_earth passive_aoe=None active_aoe=3k_main_default_ring_highlight_earth activation_effect=None vortex=None miscast_chance=0.0 miscast_explosion=None ai_usage=None audio=None special_ability_display=None voiceover_state=battle_vo_order_distantcourage additional_melee_cp=1.0 additional_missile_cp=1.0 splash_attack_damage=0 spawn_type=None target_ground_under_allies=False target_ground_under_enemies=False spawn_proxy_vfx=empty miscast_global_bonus=True target_self=False projectile_fire_arc=0.0 hp_cost_is_percentage=True hp_cost=0 vortex_spawn_delay=0.0
+### phase junctions: 1 row(s)
+  [database.pack:db/special_ability_to_special_ability_phase_junctions_tables/data__] order=1 phase=3k_main_ability_distant_courage special_ability=3k_main_ability_distant_courage
+### phase 3k_main_ability_distant_courage: 1 row(s)
+  [database.pack:db/special_ability_phases_tables/data__] duration=-1.0 effect_type=positive id=3k_main_ability_distant_courage requested_stance=None unbreakable=False cant_move=False freeze_fatigue=False fatigue_change_ratio=0.0 inspiration_aura_range_mod=0.0 ability_recharge_change=0.0 hp_change_frequency=0.0 heal_amount=0 damage_chance=0.0 damage_amount=0 max_damaged_entities=-1 duplicated_heal_amount=0 resurrect=False mana_regen_mod=0.0 mana_max_depletion_mod=0.0 imbue_magical=False imbue_ignition=0 imbue_contact=None phase_display=3k_main_ability_distant_courage phase_audio=3k_Main_Ability_Earth_Buff_Distant_Courage recharge_time=-1.0 is_hidden_in_ui=False affects_allies=True affects_enemies=False ability_colour=earth
+### phase 3k_main_ability_distant_courage stat effects: 2 row(s)
+  [database.pack:db/special_ability_phase_stat_effects_tables/data__] phase=3k_main_ability_distant_courage value=1.5 stat=stat_charge_bonus how=mult
+  [database.pack:db/special_ability_phase_stat_effects_tables/data__] phase=3k_main_ability_distant_courage value=50.0 stat=stat_morale how=add
+### phase 3k_main_ability_distant_courage attribute effects: 0 row(s)
+### SHARING: other abilities using phase 3k_main_ability_distant_courage: 0 row(s)
+### SHARING: effects modifying phase 3k_main_ability_distant_courage: 0 row(s)
+### SHARING: land units with this ability: 1 row(s)
+  [database.pack:db/land_units_to_unit_abilites_junctions_tables/data__] ability=3k_main_ability_distant_courage land_unit=3k_main_hero_earth_yuan_shao
+### SHARING: effects granting this ability: 2 row(s)
+  [database.pack:db/effect_bonus_value_unit_ability_junctions_tables/data__] effect=3k_main_skill_ability_recharge bonus_value_id=recharge_mod unit_ability=3k_main_ability_distant_courage
+  [database.pack:db/effect_bonus_value_unit_ability_junctions_tables/data__] effect=3k_main_skill_distant_courage bonus_value_id=enable unit_ability=3k_main_ability_distant_courage
+### SHARING: unit sets with this ability: 0 row(s)
+### SHARING: ability groups: 0 row(s)
+### related: abilities superseding this one: 0 row(s)
+### related: abilities overpowering into this one: 0 row(s)
+# ability 3k_main_ability_encouragement_25
+  loc unit_abilities_onscreen_name_3k_main_ability_encouragement_25 = Encouragement
+  loc unit_abilities_tooltip_text_3k_main_ability_encouragement_25 = [text 41 chars]
+### unit_abilities_tables: 2 row(s)
+  [190_expanded_all_in_one_epic.pack:db/unit_abilities_tables/_mtu_characters_skills_abilities] key=3k_main_ability_encouragement_25 supersedes_ability=None requires_effect_enabling=True icon_name=3k_main_ability_inspiring_surge overpower_option=None type=3k_main_ability_encouragement_25 video=None uniqueness=3k_main_common is_unit_upgrade=True is_hidden_in_ui=False sort_order=0 allow_multiple_selection_ui=True effect_type=positive ability_colour=earth is_hidden_in_custom_battle_selection=False
+  [190_expanded_all_in_one_epic.pack:db/unit_abilities_tables/zzz_mtu_storage] key=3k_main_ability_encouragement_25 supersedes_ability=None requires_effect_enabling=True icon_name=3k_main_ability_inspiring_surge overpower_option=None type=3k_main_ability_encouragement_25 video=None uniqueness=3k_main_common is_unit_upgrade=True is_hidden_in_ui=False sort_order=0 allow_multiple_selection_ui=True effect_type=positive ability_colour=earth is_hidden_in_custom_battle_selection=False
+### unit_special_abilities_tables: 1 row(s)
+  [190_expanded_all_in_one_epic.pack:db/unit_special_abilities_tables/_mtu_characters_skills_abilities] key=3k_main_ability_encouragement_25 active_time=-1.0 recharge_time=0.0 num_uses=-1 effect_range=25.0 affect_self=False num_effected_friendly_units=-1 num_effected_enemy_units=0 update_targets_every_frame=True initial_recharge=0.0 activated_projectile=None target_friends=False target_enemies=False target_ground=False target_intercept_range=0.0 assume_specific_behaviour=None clear_current_order=False wind_up_time=0.0 passive=True unique_id=50509 bombardment=None spawned_unit=None wind_up_stance=None mana_cost=0.0 min_range=0.0 targetting_aoe=3k_main_default_ring_highlight_water passive_aoe=None active_aoe=3k_main_default_ring_highlight_water activation_effect=None vortex=None miscast_chance=0.0 miscast_explosion=None ai_usage=None audio=None special_ability_display=None voiceover_state=battle_vo_order_inspiringsurge additional_melee_cp=1.0 additional_missile_cp=1.0 splash_attack_damage=0 spawn_type=None target_ground_under_allies=False target_ground_under_enemies=False spawn_proxy_vfx=empty miscast_global_bonus=True target_self=False projectile_fire_arc=0.0 hp_cost_is_percentage=False hp_cost=0 vortex_spawn_delay=0.0
+### phase junctions: 1 row(s)
+  [190_expanded_all_in_one_epic.pack:db/special_ability_to_special_ability_phase_junctions_tables/_mtu_characters_skills_abilities] order=1 phase=3k_main_ability_encouragement_25 special_ability=3k_main_ability_encouragement_25
+### phase 3k_main_ability_encouragement_25: 1 row(s)
+  [190_expanded_all_in_one_epic.pack:db/special_ability_phases_tables/_mtu_characters_skills_abilities] duration=-1.0 effect_type=positive id=3k_main_ability_encouragement_25 requested_stance=None unbreakable=False cant_move=False freeze_fatigue=False fatigue_change_ratio=0.0 inspiration_aura_range_mod=0.0 ability_recharge_change=0.0 hp_change_frequency=0.0 heal_amount=0 damage_chance=0.0 damage_amount=0 max_damaged_entities=-1 duplicated_heal_amount=0 resurrect=False mana_regen_mod=0.0 mana_max_depletion_mod=0.0 imbue_magical=False imbue_ignition=0 imbue_contact=None phase_display=3k_main_ability_inspiring_surge phase_audio=None recharge_time=-1.0 is_hidden_in_ui=False affects_allies=True affects_enemies=False ability_colour=earth
+### phase 3k_main_ability_encouragement_25 stat effects: 2 row(s)
+  [190_expanded_all_in_one_epic.pack:db/special_ability_phase_stat_effects_tables/_mtu_characters_skills_abilities] phase=3k_main_ability_encouragement_25 value=1.100000023841858 stat=stat_melee_damage_ap how=mult
+  [190_expanded_all_in_one_epic.pack:db/special_ability_phase_stat_effects_tables/_mtu_characters_skills_abilities] phase=3k_main_ability_encouragement_25 value=1.100000023841858 stat=stat_melee_damage_base how=mult
+### phase 3k_main_ability_encouragement_25 attribute effects: 0 row(s)
+### SHARING: other abilities using phase 3k_main_ability_encouragement_25: 0 row(s)
+### SHARING: effects modifying phase 3k_main_ability_encouragement_25: 0 row(s)
+### SHARING: land units with this ability: 10 row(s)
+  [190_expanded_all_in_one_epic.pack:db/land_units_to_unit_abilites_junctions_tables/_mtu_characters_skills_abilities_land_units] ability=3k_main_ability_encouragement_25 land_unit=3k_main_hero_earth_generic
+  [190_expanded_all_in_one_epic.pack:db/land_units_to_unit_abilites_junctions_tables/_mtu_characters_skills_abilities_land_units] ability=3k_main_ability_encouragement_25 land_unit=3k_main_hero_fire_generic
+  [190_expanded_all_in_one_epic.pack:db/land_units_to_unit_abilites_junctions_tables/_mtu_characters_skills_abilities_land_units] ability=3k_main_ability_encouragement_25 land_unit=3k_main_hero_metal_generic
+  [190_expanded_all_in_one_epic.pack:db/land_units_to_unit_abilites_junctions_tables/_mtu_characters_skills_abilities_land_units] ability=3k_main_ability_encouragement_25 land_unit=3k_main_hero_water_generic
+  [190_expanded_all_in_one_epic.pack:db/land_units_to_unit_abilites_junctions_tables/_mtu_characters_skills_abilities_land_units] ability=3k_main_ability_encouragement_25 land_unit=3k_main_hero_wood_generic
+  [190_expanded_all_in_one_epic.pack:db/land_units_to_unit_abilites_junctions_tables/_mtu_skill_grant] ability=3k_main_ability_encouragement_25 land_unit=3k_main_hero_earth_generic
+  [190_expanded_all_in_one_epic.pack:db/land_units_to_unit_abilites_junctions_tables/_mtu_skill_grant] ability=3k_main_ability_encouragement_25 land_unit=3k_main_hero_fire_generic
+  [190_expanded_all_in_one_epic.pack:db/land_units_to_unit_abilites_junctions_tables/_mtu_skill_grant] ability=3k_main_ability_encouragement_25 land_unit=3k_main_hero_metal_generic
+  [190_expanded_all_in_one_epic.pack:db/land_units_to_unit_abilites_junctions_tables/_mtu_skill_grant] ability=3k_main_ability_encouragement_25 land_unit=3k_main_hero_water_generic
+  [190_expanded_all_in_one_epic.pack:db/land_units_to_unit_abilites_junctions_tables/_mtu_skill_grant] ability=3k_main_ability_encouragement_25 land_unit=3k_main_hero_wood_generic
+### SHARING: effects granting this ability: 2 row(s)
+  [190_expanded_all_in_one_epic.pack:db/effect_bonus_value_unit_ability_junctions_tables/_mtu_characters_skills_effects] effect=3k_main_skill_ability_recharge bonus_value_id=recharge_mod unit_ability=3k_main_ability_encouragement_25
+  [190_expanded_all_in_one_epic.pack:db/effect_bonus_value_unit_ability_junctions_tables/_mtu_characters_skills_effects] effect=3k_main_skill_encouragement_25 bonus_value_id=enable unit_ability=3k_main_ability_encouragement_25
+### SHARING: unit sets with this ability: 0 row(s)
+### SHARING: ability groups: 0 row(s)
+### related: abilities superseding this one: 0 row(s)
+### related: abilities overpowering into this one: 0 row(s)
+# ability 3k_main_ability_encouragement_50
+  loc unit_abilities_onscreen_name_3k_main_ability_encouragement_50 = Encouragement
+  loc unit_abilities_tooltip_text_3k_main_ability_encouragement_50 = [text 41 chars]
+### unit_abilities_tables: 2 row(s)
+  [190_expanded_all_in_one_epic.pack:db/unit_abilities_tables/_mtu_characters_skills_abilities] key=3k_main_ability_encouragement_50 supersedes_ability=None requires_effect_enabling=True icon_name=3k_main_ability_inspiring_surge overpower_option=None type=3k_main_ability_encouragement_50 video=None uniqueness=3k_main_common is_unit_upgrade=True is_hidden_in_ui=False sort_order=0 allow_multiple_selection_ui=True effect_type=positive ability_colour=earth is_hidden_in_custom_battle_selection=False
+  [190_expanded_all_in_one_epic.pack:db/unit_abilities_tables/zzz_mtu_storage] key=3k_main_ability_encouragement_50 supersedes_ability=None requires_effect_enabling=True icon_name=3k_main_ability_inspiring_surge overpower_option=None type=3k_main_ability_encouragement_50 video=None uniqueness=3k_main_common is_unit_upgrade=True is_hidden_in_ui=False sort_order=0 allow_multiple_selection_ui=True effect_type=positive ability_colour=earth is_hidden_in_custom_battle_selection=False
+### unit_special_abilities_tables: 1 row(s)
+  [190_expanded_all_in_one_epic.pack:db/unit_special_abilities_tables/_mtu_characters_skills_abilities] key=3k_main_ability_encouragement_50 active_time=-1.0 recharge_time=0.0 num_uses=-1 effect_range=50.0 affect_self=False num_effected_friendly_units=-1 num_effected_enemy_units=0 update_targets_every_frame=True initial_recharge=0.0 activated_projectile=None target_friends=False target_enemies=False target_ground=False target_intercept_range=0.0 assume_specific_behaviour=None clear_current_order=False wind_up_time=0.0 passive=True unique_id=50510 bombardment=None spawned_unit=None wind_up_stance=None mana_cost=0.0 min_range=0.0 targetting_aoe=3k_main_default_ring_highlight_water passive_aoe=None active_aoe=3k_main_default_ring_highlight_water activation_effect=None vortex=None miscast_chance=0.0 miscast_explosion=None ai_usage=None audio=None special_ability_display=None voiceover_state=battle_vo_order_inspiringsurge additional_melee_cp=1.0 additional_missile_cp=1.0 splash_attack_damage=0 spawn_type=None target_ground_under_allies=False target_ground_under_enemies=False spawn_proxy_vfx=empty miscast_global_bonus=True target_self=False projectile_fire_arc=0.0 hp_cost_is_percentage=False hp_cost=0 vortex_spawn_delay=0.0
+### phase junctions: 1 row(s)
+  [190_expanded_all_in_one_epic.pack:db/special_ability_to_special_ability_phase_junctions_tables/_mtu_characters_skills_abilities] order=1 phase=3k_main_ability_encouragement_50 special_ability=3k_main_ability_encouragement_50
+### phase 3k_main_ability_encouragement_50: 1 row(s)
+  [190_expanded_all_in_one_epic.pack:db/special_ability_phases_tables/_mtu_characters_skills_abilities] duration=-1.0 effect_type=positive id=3k_main_ability_encouragement_50 requested_stance=None unbreakable=False cant_move=False freeze_fatigue=False fatigue_change_ratio=0.0 inspiration_aura_range_mod=0.0 ability_recharge_change=0.0 hp_change_frequency=0.0 heal_amount=0 damage_chance=0.0 damage_amount=0 max_damaged_entities=-1 duplicated_heal_amount=0 resurrect=False mana_regen_mod=0.0 mana_max_depletion_mod=0.0 imbue_magical=False imbue_ignition=0 imbue_contact=None phase_display=3k_main_ability_inspiring_surge phase_audio=None recharge_time=-1.0 is_hidden_in_ui=False affects_allies=True affects_enemies=False ability_colour=earth
+### phase 3k_main_ability_encouragement_50 stat effects: 2 row(s)
+  [190_expanded_all_in_one_epic.pack:db/special_ability_phase_stat_effects_tables/_mtu_characters_skills_abilities] phase=3k_main_ability_encouragement_50 value=1.100000023841858 stat=stat_melee_damage_ap how=mult
+  [190_expanded_all_in_one_epic.pack:db/special_ability_phase_stat_effects_tables/_mtu_characters_skills_abilities] phase=3k_main_ability_encouragement_50 value=1.100000023841858 stat=stat_melee_damage_base how=mult
+### phase 3k_main_ability_encouragement_50 attribute effects: 0 row(s)
+### SHARING: other abilities using phase 3k_main_ability_encouragement_50: 0 row(s)
+### SHARING: effects modifying phase 3k_main_ability_encouragement_50: 0 row(s)
+### SHARING: land units with this ability: 10 row(s)
+  [190_expanded_all_in_one_epic.pack:db/land_units_to_unit_abilites_junctions_tables/_mtu_characters_skills_abilities_land_units] ability=3k_main_ability_encouragement_50 land_unit=3k_main_hero_earth_generic
+  [190_expanded_all_in_one_epic.pack:db/land_units_to_unit_abilites_junctions_tables/_mtu_characters_skills_abilities_land_units] ability=3k_main_ability_encouragement_50 land_unit=3k_main_hero_fire_generic
+  [190_expanded_all_in_one_epic.pack:db/land_units_to_unit_abilites_junctions_tables/_mtu_characters_skills_abilities_land_units] ability=3k_main_ability_encouragement_50 land_unit=3k_main_hero_metal_generic
+  [190_expanded_all_in_one_epic.pack:db/land_units_to_unit_abilites_junctions_tables/_mtu_characters_skills_abilities_land_units] ability=3k_main_ability_encouragement_50 land_unit=3k_main_hero_water_generic
+  [190_expanded_all_in_one_epic.pack:db/land_units_to_unit_abilites_junctions_tables/_mtu_characters_skills_abilities_land_units] ability=3k_main_ability_encouragement_50 land_unit=3k_main_hero_wood_generic
+  [190_expanded_all_in_one_epic.pack:db/land_units_to_unit_abilites_junctions_tables/_mtu_skill_grant] ability=3k_main_ability_encouragement_50 land_unit=3k_main_hero_earth_generic
+  [190_expanded_all_in_one_epic.pack:db/land_units_to_unit_abilites_junctions_tables/_mtu_skill_grant] ability=3k_main_ability_encouragement_50 land_unit=3k_main_hero_fire_generic
+  [190_expanded_all_in_one_epic.pack:db/land_units_to_unit_abilites_junctions_tables/_mtu_skill_grant] ability=3k_main_ability_encouragement_50 land_unit=3k_main_hero_metal_generic
+  [190_expanded_all_in_one_epic.pack:db/land_units_to_unit_abilites_junctions_tables/_mtu_skill_grant] ability=3k_main_ability_encouragement_50 land_unit=3k_main_hero_water_generic
+  [190_expanded_all_in_one_epic.pack:db/land_units_to_unit_abilites_junctions_tables/_mtu_skill_grant] ability=3k_main_ability_encouragement_50 land_unit=3k_main_hero_wood_generic
+### SHARING: effects granting this ability: 2 row(s)
+  [190_expanded_all_in_one_epic.pack:db/effect_bonus_value_unit_ability_junctions_tables/_mtu_characters_skills_effects] effect=3k_main_skill_ability_recharge bonus_value_id=recharge_mod unit_ability=3k_main_ability_encouragement_50
+  [190_expanded_all_in_one_epic.pack:db/effect_bonus_value_unit_ability_junctions_tables/_mtu_characters_skills_effects] effect=3k_main_skill_encouragement_50 bonus_value_id=enable unit_ability=3k_main_ability_encouragement_50
+### SHARING: unit sets with this ability: 0 row(s)
+### SHARING: ability groups: 0 row(s)
+### related: abilities superseding this one: 0 row(s)
+### related: abilities overpowering into this one: 0 row(s)
+# ability 3k_mtu_ability_one_armed_rage
+  loc unit_abilities_onscreen_name_3k_mtu_ability_one_armed_rage = One Armed Rage
+  loc unit_abilities_tooltip_text_3k_mtu_ability_one_armed_rage = [text 70 chars]
+### unit_abilities_tables: 2 row(s)
+  [190_expanded_all_in_one_epic.pack:db/unit_abilities_tables/_mtu_characters_skills_abilities] key=3k_mtu_ability_one_armed_rage supersedes_ability=None requires_effect_enabling=True icon_name=3k_ytr_ability_suprise_attack overpower_option=None type=3k_mtu_ability_one_armed_rage video=None uniqueness=3k_main_common is_unit_upgrade=True is_hidden_in_ui=False sort_order=0 allow_multiple_selection_ui=True effect_type=positive ability_colour=wood is_hidden_in_custom_battle_selection=False
+  [190_expanded_all_in_one_epic.pack:db/unit_abilities_tables/zzz_mtu_storage] key=3k_mtu_ability_one_armed_rage supersedes_ability=None requires_effect_enabling=True icon_name=3k_ytr_ability_suprise_attack overpower_option=None type=3k_mtu_ability_one_armed_rage video=None uniqueness=3k_main_common is_unit_upgrade=True is_hidden_in_ui=False sort_order=0 allow_multiple_selection_ui=True effect_type=positive ability_colour=wood is_hidden_in_custom_battle_selection=False
+### unit_special_abilities_tables: 1 row(s)
+  [190_expanded_all_in_one_epic.pack:db/unit_special_abilities_tables/_mtu_characters_skills_abilities] key=3k_mtu_ability_one_armed_rage active_time=60.0 recharge_time=90.0 num_uses=-1 effect_range=0.0 affect_self=True num_effected_friendly_units=0 num_effected_enemy_units=0 update_targets_every_frame=False initial_recharge=0.0 activated_projectile=None target_friends=False target_enemies=False target_ground=False target_intercept_range=0.0 assume_specific_behaviour=None clear_current_order=False wind_up_time=0.0 passive=False unique_id=987789161 bombardment=None spawned_unit=None wind_up_stance=None mana_cost=0.0 min_range=0.0 targetting_aoe=None passive_aoe=None active_aoe=None activation_effect=None vortex=None miscast_chance=0.0 miscast_explosion=None ai_usage=None audio=None special_ability_display=None voiceover_state=None additional_melee_cp=1.0 additional_missile_cp=1.0 splash_attack_damage=0 spawn_type=None target_ground_under_allies=False target_ground_under_enemies=False spawn_proxy_vfx=empty miscast_global_bonus=True target_self=False projectile_fire_arc=0.0 hp_cost_is_percentage=True hp_cost=0 vortex_spawn_delay=0.0
+### phase junctions: 2 row(s)
+  [190_expanded_all_in_one_epic.pack:db/special_ability_to_special_ability_phase_junctions_tables/_mtu_characters_skills_abilities] order=1 phase=3k_mtu_ability_one_armed_rage_1 special_ability=3k_mtu_ability_one_armed_rage
+  [190_expanded_all_in_one_epic.pack:db/special_ability_to_special_ability_phase_junctions_tables/_mtu_characters_skills_abilities] order=2 phase=3k_mtu_ability_one_armed_rage_2 special_ability=3k_mtu_ability_one_armed_rage
+### phase 3k_mtu_ability_one_armed_rage_1: 1 row(s)
+  [190_expanded_all_in_one_epic.pack:db/special_ability_phases_tables/_mtu_characters_skills_abilities] duration=30.0 effect_type=positive id=3k_mtu_ability_one_armed_rage_1 requested_stance=None unbreakable=False cant_move=False freeze_fatigue=False fatigue_change_ratio=0.0 inspiration_aura_range_mod=0.0 ability_recharge_change=0.0 hp_change_frequency=0.0 heal_amount=0 damage_chance=0.0 damage_amount=0 max_damaged_entities=-1 duplicated_heal_amount=0 resurrect=False mana_regen_mod=0.0 mana_max_depletion_mod=0.0 imbue_magical=False imbue_ignition=0 imbue_contact=None phase_display=3k_main_ability_elemental_vigour_5 phase_audio=None recharge_time=-1.0 is_hidden_in_ui=False affects_allies=True affects_enemies=True ability_colour=wood
+### phase 3k_mtu_ability_one_armed_rage_1 stat effects: 2 row(s)
+  [190_expanded_all_in_one_epic.pack:db/special_ability_phase_stat_effects_tables/_mtu_characters_skills_abilities] phase=3k_mtu_ability_one_armed_rage_1 value=2.0 stat=stat_melee_damage_ap how=mult
+  [190_expanded_all_in_one_epic.pack:db/special_ability_phase_stat_effects_tables/_mtu_characters_skills_abilities] phase=3k_mtu_ability_one_armed_rage_1 value=2.0 stat=stat_melee_damage_base how=mult
+### phase 3k_mtu_ability_one_armed_rage_1 attribute effects: 0 row(s)
+### SHARING: other abilities using phase 3k_mtu_ability_one_armed_rage_1: 0 row(s)
+### SHARING: effects modifying phase 3k_mtu_ability_one_armed_rage_1: 0 row(s)
+### phase 3k_mtu_ability_one_armed_rage_2: 1 row(s)
+  [190_expanded_all_in_one_epic.pack:db/special_ability_phases_tables/_mtu_characters_skills_abilities] duration=30.0 effect_type=positive id=3k_mtu_ability_one_armed_rage_2 requested_stance=None unbreakable=False cant_move=False freeze_fatigue=False fatigue_change_ratio=0.10000000149011612 inspiration_aura_range_mod=0.0 ability_recharge_change=0.0 hp_change_frequency=0.0 heal_amount=0 damage_chance=0.0 damage_amount=0 max_damaged_entities=-1 duplicated_heal_amount=0 resurrect=False mana_regen_mod=0.0 mana_max_depletion_mod=0.0 imbue_magical=False imbue_ignition=0 imbue_contact=None phase_display=3k_main_ability_elemental_vigour_3 phase_audio=None recharge_time=90.0 is_hidden_in_ui=False affects_allies=True affects_enemies=True ability_colour=wood
+### phase 3k_mtu_ability_one_armed_rage_2 stat effects: 2 row(s)
+  [190_expanded_all_in_one_epic.pack:db/special_ability_phase_stat_effects_tables/_mtu_characters_skills_abilities] phase=3k_mtu_ability_one_armed_rage_2 value=0.8999999761581421 stat=stat_melee_damage_ap how=mult
+  [190_expanded_all_in_one_epic.pack:db/special_ability_phase_stat_effects_tables/_mtu_characters_skills_abilities] phase=3k_mtu_ability_one_armed_rage_2 value=0.8999999761581421 stat=stat_melee_damage_base how=mult
+### phase 3k_mtu_ability_one_armed_rage_2 attribute effects: 0 row(s)
+### SHARING: other abilities using phase 3k_mtu_ability_one_armed_rage_2: 0 row(s)
+### SHARING: effects modifying phase 3k_mtu_ability_one_armed_rage_2: 0 row(s)
+### SHARING: land units with this ability: 7 row(s)
+  [190_expanded_all_in_one_epic.pack:db/land_units_to_unit_abilites_junctions_tables/_mtu_characters_skills_abilities_land_units] ability=3k_mtu_ability_one_armed_rage land_unit=3k_main_hero_wood_generic
+  [190_expanded_all_in_one_epic.pack:db/land_units_to_unit_abilites_junctions_tables/_mtu_characters_skills_abilities_land_units] ability=3k_mtu_ability_one_armed_rage land_unit=3k_mtu_hero_wood_wu_anguo
+  [190_expanded_all_in_one_epic.pack:db/land_units_to_unit_abilites_junctions_tables/_mtu_skill_grant] ability=3k_mtu_ability_one_armed_rage land_unit=3k_main_hero_wood_generic
+  [190_expanded_all_in_one_epic.pack:db/land_units_to_unit_abilites_junctions_tables/_mtu_skill_grant] ability=3k_mtu_ability_one_armed_rage land_unit=3k_main_hero_earth_generic
+  [190_expanded_all_in_one_epic.pack:db/land_units_to_unit_abilites_junctions_tables/_mtu_skill_grant] ability=3k_mtu_ability_one_armed_rage land_unit=3k_main_hero_fire_generic
+  [190_expanded_all_in_one_epic.pack:db/land_units_to_unit_abilites_junctions_tables/_mtu_skill_grant] ability=3k_mtu_ability_one_armed_rage land_unit=3k_main_hero_metal_generic
+  [190_expanded_all_in_one_epic.pack:db/land_units_to_unit_abilites_junctions_tables/_mtu_skill_grant] ability=3k_mtu_ability_one_armed_rage land_unit=3k_main_hero_water_generic
+### SHARING: effects granting this ability: 1 row(s)
+  [190_expanded_all_in_one_epic.pack:db/effect_bonus_value_unit_ability_junctions_tables/_mtu_characters_skills_effects] effect=3k_mtu_skill_one_armed_rage bonus_value_id=enable unit_ability=3k_mtu_ability_one_armed_rage
+### SHARING: unit sets with this ability: 0 row(s)
+### SHARING: ability groups: 0 row(s)
+### related: abilities superseding this one: 0 row(s)
+### related: abilities overpowering into this one: 0 row(s)
+# ability ep_dyn_ability_distant_courage
+  loc unit_abilities_onscreen_name_ep_dyn_ability_distant_courage = Coragem Distante
+  loc unit_abilities_tooltip_text_ep_dyn_ability_distant_courage = [text 66 chars]
+### unit_abilities_tables: 1 row(s)
+  [database.pack:db/unit_abilities_tables/data__] key=ep_dyn_ability_distant_courage supersedes_ability=None requires_effect_enabling=False icon_name=3k_main_ability_distant_courage overpower_option=None type=ep_dyn_ability_distant_courage video=None uniqueness=3k_main_common is_unit_upgrade=True is_hidden_in_ui=False sort_order=0 allow_multiple_selection_ui=True effect_type=positive ability_colour=earth is_hidden_in_custom_battle_selection=False
+### unit_special_abilities_tables: 1 row(s)
+  [database.pack:db/unit_special_abilities_tables/data__] key=ep_dyn_ability_distant_courage active_time=-1.0 recharge_time=-1.0 num_uses=-1 effect_range=100.0 affect_self=True num_effected_friendly_units=-1 num_effected_enemy_units=0 update_targets_every_frame=True initial_recharge=-1.0 activated_projectile=None target_friends=False target_enemies=False target_ground=False target_intercept_range=0.0 assume_specific_behaviour=None clear_current_order=False wind_up_time=0.0 passive=True unique_id=1468367819 bombardment=None spawned_unit=None wind_up_stance=None mana_cost=0.0 min_range=0.0 targetting_aoe=None passive_aoe=None active_aoe=None activation_effect=None vortex=None miscast_chance=0.0 miscast_explosion=None ai_usage=None audio=None special_ability_display=None voiceover_state=battle_vo_order_special_ability_default additional_melee_cp=5.0 additional_missile_cp=1.0 splash_attack_damage=0 spawn_type=None target_ground_under_allies=False target_ground_under_enemies=False spawn_proxy_vfx=empty miscast_global_bonus=True target_self=False projectile_fire_arc=0.0 hp_cost_is_percentage=True hp_cost=0 vortex_spawn_delay=0.0
+### phase junctions: 1 row(s)
+  [database.pack:db/special_ability_to_special_ability_phase_junctions_tables/data__] order=1 phase=ep_dyn_ability_distant_courage special_ability=ep_dyn_ability_distant_courage
+### phase ep_dyn_ability_distant_courage: 1 row(s)
+  [database.pack:db/special_ability_phases_tables/data__] duration=-1.0 effect_type=positive id=ep_dyn_ability_distant_courage requested_stance=None unbreakable=False cant_move=False freeze_fatigue=False fatigue_change_ratio=0.0 inspiration_aura_range_mod=0.0 ability_recharge_change=0.0 hp_change_frequency=0.0 heal_amount=0 damage_chance=0.0 damage_amount=0 max_damaged_entities=-1 duplicated_heal_amount=0 resurrect=False mana_regen_mod=0.0 mana_max_depletion_mod=0.0 imbue_magical=False imbue_ignition=0 imbue_contact=None phase_display=3k_main_ability_distant_courage phase_audio=3k_Main_Ability_Earth_Buff_Distant_Courage recharge_time=-1.0 is_hidden_in_ui=False affects_allies=True affects_enemies=False ability_colour=earth
+### phase ep_dyn_ability_distant_courage stat effects: 2 row(s)
+  [database.pack:db/special_ability_phase_stat_effects_tables/data__] phase=ep_dyn_ability_distant_courage value=15.0 stat=stat_melee_attack_interval how=add
+  [database.pack:db/special_ability_phase_stat_effects_tables/data__] phase=ep_dyn_ability_distant_courage value=15.0 stat=stat_melee_defence how=add
+### phase ep_dyn_ability_distant_courage attribute effects: 0 row(s)
+### SHARING: other abilities using phase ep_dyn_ability_distant_courage: 0 row(s)
+### SHARING: effects modifying phase ep_dyn_ability_distant_courage: 0 row(s)
+### SHARING: land units with this ability: 1 row(s)
+  [database.pack:db/land_units_to_unit_abilites_junctions_tables/data__] ability=ep_dyn_ability_distant_courage land_unit=ep_dyn_hero_earth_liu_zhang
+### SHARING: effects granting this ability: 0 row(s)
+### SHARING: unit sets with this ability: 0 row(s)
+### SHARING: ability groups: 0 row(s)
+### related: abilities superseding this one: 0 row(s)
+### related: abilities overpowering into this one: 0 row(s)

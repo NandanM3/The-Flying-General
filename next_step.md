@@ -1,5 +1,21 @@
 # Next step: continuing development on the gaming PC
 
+## Approved buff build checkpoint
+
+User explicitly approved +5000 damage, -25 morale and AI scope, enabling the exact preview scope, plus commit/push. User separately approved updating only the obsolete disabled-configuration assertion; runtime safety checks unchanged. Ability override now packed:damage:splash_attack_damage:2500->7500;morale:stat_morale:-25.0. Records packed with no failures. Candidate release/Flying-General-V0.2.8-candidate-20261219T182234035065Z/fgll_190_mvp.pack; SHA-256 72e5d73562b24d72d0572a1c7ec9eb67dacfeecadc652e60c18728325c5d7ee0. Not installed or engine-tested. Next: manual new-campaign test to turn 8 and immediate sanitized log collection after quitting.
+
+
+## Gaming-PC continuation: evidence and approval checkpoint
+
+On feature/sword-for-hire-v028 at 44901fd, local environment configured (ignored tools/dev_env.local.ps1). Python 3.13.9, existing Lupa; portable tests 232 run, 215 passed, 17 skipped. Complete evidence from 53e2f79 reused and detailed ability/build/preview collected at 44901fd. See docs/diagnostics/2026-12-19-v028-evidence-2/README.md.
+
+Records now pack successfully: failures=[], 562 localisation files decoded, text/db v1; installed field versions, targeting-only dilemma/incident precedents and employer factions confirmed. Candidate release/Flying-General-V0.2.8-candidate-20261219T181805873257Z/fgll_190_mvp.pack is 155396 bytes, SHA-256 19ca8ae0be8d3302444a0efdccef20e3d6252df564b746d14ee4598eafa8d43a. ability_override remains disabled:awaiting_ability_evidence; no deployment or engine verification.
+
+Rage confirmed by local_en.pack name Rage of Lü Bu, land unit 3k_main_hero_fire_lu_bu and enable effect 3k_main_skill_rage_of_lu_bu. Filled disabled spec; preview passes: splash_attack_damage 2500 -> 7500, proposed stat_morale/add/-25 on its enemy-only 10-second phase. Precedent ironic_korea_ability_queens_night. Exact scope: effect:3k_dlc06_effect_attribute_cannot_dismount; effect:3k_main_skill_ability_recharge; effect:3k_main_skill_rage_of_lu_bu; land_unit:3k_main_hero_fire_lu_bu. AI and player holders both affected. No other shared phase abilities found. Enabling and accept_scope await user OK; no checks changed.
+
+Next: user reviews README, diff and buff scope/value. Only after explicit approval enable and rebuild, then re-run portable tests before approved commit/push. No installation by agent. User manually tests a new campaign through turn 8, then quits for immediate sanitized log capture. Runtime collection and commit/push remain separately approval-gated.
+
+
 Written 2026-12-19, when development moved from a PC without the game to the gaming PC. Read this first. Then read CLAUDE.md, the V0.2.8 sections of HANDOVER.md, docs/KNOWN_ISSUES.md, references/VERIFIED_API.md and docs/NEXT_INCREMENT.md (the governing brief). Update this file when the next step changes.
 
 ## Where the mod stands
@@ -8,7 +24,7 @@ Written 2026-12-19, when development moved from a PC without the game to the gam
 - The last in-game result is still V0.2.7:
   - worked: independence from Yuan Shao, war with Dong Zhuo, Lü Bu as leader, settlement kept;
   - failed: Lü Bu stuck in court (manual deployment accepted instead), gold falling 1,000 then 1,300 a turn, no Diaochan, no FGLL lines in the log when it was collected later.
-- V0.2.8 has code for every item of the brief but has only run against mocks (portable suite). It was built once here with the script only (the records checks failed) and has never been played.
+- V0.2.8 has code for every item of the brief but has only run against mocks (portable suite). It was built once here with the script only (the records checks failed) and has never been played. The continuation checkpoint above supersedes the old script-only build status.
 
 | Brief item | V0.2.8 state |
 |---|---|

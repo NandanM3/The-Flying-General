@@ -1,23 +1,33 @@
 {
   "_purpose": "Rage of Lu Bu: +5000 damage and morale damage (user request 2026-12-19). Read by tools/ability_override.py. Holds identifiers and expected values only; the full rows are read from the installed data on the gaming PC at build time and are never committed.",
   "_how_to_fill": "From 'python tools/inspect_local_db.py ability' and 'stats --contains morale' output: ability_key; damage.table/match/field/expected_before for the record that carries the damage; morale.phase (the ability's phase), morale.precedent (an installed phase+stat already using a morale stat) and morale.value (same sign as the precedent). Copy the build's reported scope into accept_scope only after the user accepts it. Set evidence, then enabled.",
-  "enabled": false,
-  "ability_key": null,
+  "enabled": true,
+  "ability_key": "3k_main_ability_rage_of_lu_bu",
   "damage": {
     "enabled": true,
-    "table": null,
-    "match": {},
-    "field": null,
-    "expected_before": null,
+    "table": "unit_special_abilities_tables",
+    "match": {
+      "key": "3k_main_ability_rage_of_lu_bu"
+    },
+    "field": "splash_attack_damage",
+    "expected_before": 2500,
     "op": "add",
     "value": 5000
   },
   "morale": {
     "enabled": true,
-    "phase": null,
-    "precedent": {"phase": null, "stat": null},
-    "value": null
+    "phase": "3k_main_ability_rage_of_lu_bu",
+    "precedent": {
+      "phase": "ironic_korea_ability_queens_night",
+      "stat": "stat_morale"
+    },
+    "value": -25
   },
-  "accept_scope": [],
-  "evidence": null
+  "accept_scope": [
+    "effect:3k_dlc06_effect_attribute_cannot_dismount",
+    "effect:3k_main_skill_ability_recharge",
+    "effect:3k_main_skill_rage_of_lu_bu",
+    "land_unit:3k_main_hero_fire_lu_bu"
+  ],
+  "evidence": "docs/diagnostics/2026-12-19-v028-evidence-2/: detailed ability lookup links to land_unit 3k_main_hero_fire_lu_bu and enable effect 3k_main_skill_rage_of_lu_bu; morale_stats.txt provides enemy-only stat_morale/add/-25 precedent. Preview only; awaiting user acceptance."
 }

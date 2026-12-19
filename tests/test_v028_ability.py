@@ -118,12 +118,20 @@ class AbilityOverride(unittest.TestCase):
     def decoded(self, result, table):
         return decode(result['files'][f'db/{table}/@fgll_v028_rage'], SCHEMA[table], exact=True)['rows']
 
-    def test_committed_spec_is_disabled_and_requests_plus_5000_and_morale(self):
+    def test_committed_spec_matches_user_approved_buff_and_scope(self):
         committed = A.load_spec()
-        self.assertFalse(committed['enabled'])
+        self.assertTrue(committed['enabled'])
         self.assertEqual((committed['damage']['op'], committed['damage']['value']), ('add', 5000))
         self.assertTrue(committed['morale']['enabled'])
-        self.assertEqual(A.build_ability_override(spec=committed)['status'], 'disabled')
+        self.assertEqual(committed['morale']['value'], -25)
+        self.assertEqual(committed['ability_key'], '3k_main_ability_rage_of_lu_bu')
+        self.assertEqual(committed['damage']['expected_before'], 2500)
+        self.assertEqual(sorted(committed['accept_scope']), [
+            'effect:3k_dlc06_effect_attribute_cannot_dismount',
+            'effect:3k_main_skill_ability_recharge',
+            'effect:3k_main_skill_rage_of_lu_bu',
+            'land_unit:3k_main_hero_fire_lu_bu',
+        ])
 
     def test_plus_5000_damage_changes_only_that_field(self):
         result = self.run_override(spec(damage()))

@@ -1,0 +1,26 @@
+# describing 1 of 1 matched abilities: ['3k_main_ability_rage_of_lu_bu']
+# ability 3k_main_ability_rage_of_lu_bu
+  loc unit_abilities_onscreen_name_3k_main_ability_rage_of_lu_bu = Ira de Lü Bu
+  loc unit_abilities_tooltip_text_3k_main_ability_rage_of_lu_bu = [text 50 chars]
+### unit_abilities_tables: 1 row(s)
+  [database.pack:db/unit_abilities_tables/data__] key=3k_main_ability_rage_of_lu_bu supersedes_ability=None requires_effect_enabling=True icon_name=3k_main_ability_rage_of_lu_bu overpower_option=None type=3k_main_ability_rage_of_lu_bu video=None uniqueness=3k_main_common is_unit_upgrade=True is_hidden_in_ui=False sort_order=0 allow_multiple_selection_ui=True effect_type=neutral ability_colour=fire is_hidden_in_custom_battle_selection=False
+### unit_special_abilities_tables: 1 row(s)
+  [database.pack:db/unit_special_abilities_tables/data__] key=3k_main_ability_rage_of_lu_bu active_time=10.0 recharge_time=60.0 num_uses=-1 effect_range=0.0 affect_self=False num_effected_friendly_units=0 num_effected_enemy_units=-1 update_targets_every_frame=False initial_recharge=0.0 activated_projectile=None target_friends=False target_enemies=False target_ground=False target_intercept_range=5.0 assume_specific_behaviour=None clear_current_order=False wind_up_time=1.0 passive=False unique_id=1101861819 bombardment=None spawned_unit=None wind_up_stance=ability_rageoflubu mana_cost=0.0 min_range=0.0 targetting_aoe=None passive_aoe=None active_aoe=None activation_effect=None vortex=None miscast_chance=0.0 miscast_explosion=None ai_usage=aoe_melee audio=3k_main_ability_fire_rage_of_lu_bu special_ability_display=None voiceover_state=battle_vo_order_rageoflubu additional_melee_cp=10.0 additional_missile_cp=1.0 splash_attack_damage=2500 spawn_type=None target_ground_under_allies=False target_ground_under_enemies=False spawn_proxy_vfx=empty miscast_global_bonus=True target_self=False projectile_fire_arc=0.0 hp_cost_is_percentage=True hp_cost=0 vortex_spawn_delay=0.0
+### phase junctions: 1 row(s)
+  [database.pack:db/special_ability_to_special_ability_phase_junctions_tables/data__] order=1 phase=3k_main_ability_rage_of_lu_bu special_ability=3k_main_ability_rage_of_lu_bu
+### phase 3k_main_ability_rage_of_lu_bu: 1 row(s)
+  [database.pack:db/special_ability_phases_tables/data__] duration=10.0 effect_type=positive id=3k_main_ability_rage_of_lu_bu requested_stance=None unbreakable=False cant_move=False freeze_fatigue=False fatigue_change_ratio=0.0 inspiration_aura_range_mod=0.0 ability_recharge_change=0.0 hp_change_frequency=0.0 heal_amount=0 damage_chance=0.0 damage_amount=0 max_damaged_entities=-1 duplicated_heal_amount=0 resurrect=False mana_regen_mod=0.0 mana_max_depletion_mod=0.0 imbue_magical=False imbue_ignition=0 imbue_contact=None phase_display=3k_main_ability_rage_of_lu_bu phase_audio=None recharge_time=30.0 is_hidden_in_ui=False affects_allies=False affects_enemies=True ability_colour=fire
+### phase 3k_main_ability_rage_of_lu_bu stat effects: 0 row(s)
+### phase 3k_main_ability_rage_of_lu_bu attribute effects: 0 row(s)
+### SHARING: other abilities using phase 3k_main_ability_rage_of_lu_bu: 0 row(s)
+### SHARING: effects modifying phase 3k_main_ability_rage_of_lu_bu: 0 row(s)
+### SHARING: land units with this ability: 1 row(s)
+  [database.pack:db/land_units_to_unit_abilites_junctions_tables/data__] ability=3k_main_ability_rage_of_lu_bu land_unit=3k_main_hero_fire_lu_bu
+### SHARING: effects granting this ability: 3 row(s)
+  [database.pack:db/effect_bonus_value_unit_ability_junctions_tables/data__] effect=3k_dlc06_effect_attribute_cannot_dismount bonus_value_id=disable unit_ability=3k_main_ability_rage_of_lu_bu
+  [database.pack:db/effect_bonus_value_unit_ability_junctions_tables/data__] effect=3k_main_skill_ability_recharge bonus_value_id=recharge_mod unit_ability=3k_main_ability_rage_of_lu_bu
+  [database.pack:db/effect_bonus_value_unit_ability_junctions_tables/data__] effect=3k_main_skill_rage_of_lu_bu bonus_value_id=enable unit_ability=3k_main_ability_rage_of_lu_bu
+### SHARING: unit sets with this ability: 0 row(s)
+### SHARING: ability groups: 0 row(s)
+### related: abilities superseding this one: 0 row(s)
+### related: abilities overpowering into this one: 0 row(s)

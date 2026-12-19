@@ -1,0 +1,89 @@
+{
+  "packed": true,
+  "detail": "packed:dilemmas=5,choices=10,dilemma_options=10,incidents=12,incident_options=12,bundles=5",
+  "dilemmas": 5,
+  "incidents": 12,
+  "bundles": 5,
+  "loc_entries": 64,
+  "failures": [],
+  "facts": [
+    "dilemmas_tables=v1 (13 fragments)",
+    "cdir_events_dilemma_choice_details_tables=v2 (12 fragments)",
+    "cdir_events_dilemma_option_junctions_tables=v0 (18 fragments)",
+    "incidents_tables=v1 (22 fragments)",
+    "cdir_events_incident_option_junctions_tables=v0 (27 fragments)",
+    "effect_bundles_tables=v3 (77 fragments)",
+    "cdir_events_dilemma_payloads_tables=v0 (18 fragments)",
+    "cdir_events_incident_payloads_tables=v0 (16 fragments)",
+    "factions_tables=v41 (4 fragments)",
+    "loc decodes (562 files)",
+    "loc version 1",
+    "loc folder text/db",
+    "dilemma + choice loc patterns confirmed on 3k_dlc04_dilemma_3k_dlc04_faction_tao_qian_dilemma_01",
+    "incident loc patterns confirmed on 3k_dlc04_emergence_global_emergence_leave_kong_rong_incident",
+    "bundle loc patterns confirmed on rew_iro_path_of_glory_sun_jian_payload_01",
+    "dilemma precedent empty_land_occupied_by_looters options=[('CND_UNIQUE', 'default'), ('GEN_TARGET_NONE', 'default')] (11 candidates)",
+    "incident precedent 3k_dlc04_faction_han_dynasty_imperial_court_growing_displeasure_incident options=[('GEN_TARGET_NONE', 'default')] (105 candidates)",
+    "employer factions present"
+  ],
+  "reused": {
+    "dilemma": {
+      "source": "empty_land_occupied_by_looters",
+      "options": [
+        [
+          "CND_UNIQUE",
+          "default"
+        ],
+        [
+          "GEN_TARGET_NONE",
+          "default"
+        ]
+      ],
+      "ui_image": "3k_event_colonise",
+      "prioritized": false,
+      "event_category": "agenda",
+      "sound_popup_override": null,
+      "sound_click_override": null,
+      "icon_override": null
+    },
+    "incident": {
+      "source": "3k_dlc04_faction_han_dynasty_imperial_court_growing_displeasure_incident",
+      "options": [
+        [
+          "GEN_TARGET_NONE",
+          "default"
+        ]
+      ],
+      "ui_image": "mh_event_imperial_court_intrigue",
+      "prioritised": false,
+      "event_category": "faction",
+      "should_apply_payloads": true
+    },
+    "bundle": {
+      "source": "3k_dlc04_effect_bundle_free_force",
+      "ui_icon": "prestige.png",
+      "bundle_target": "faction",
+      "icon_supplement_colour_type": "positive",
+      "show_in_generic_bundle_display": true
+    }
+  },
+  "versions": {
+    "dilemmas_tables": 1,
+    "cdir_events_dilemma_choice_details_tables": 2,
+    "cdir_events_dilemma_option_junctions_tables": 0,
+    "incidents_tables": 1,
+    "cdir_events_incident_option_junctions_tables": 0,
+    "effect_bundles_tables": 3
+  },
+  "loc_path": "text/db/fgll_v028.loc",
+  "loc_version": 1,
+  "paths": [
+    "db/cdir_events_dilemma_choice_details_tables/fgll_v028",
+    "db/cdir_events_dilemma_option_junctions_tables/fgll_v028",
+    "db/cdir_events_incident_option_junctions_tables/fgll_v028",
+    "db/dilemmas_tables/fgll_v028",
+    "db/effect_bundles_tables/fgll_v028",
+    "db/incidents_tables/fgll_v028",
+    "text/db/fgll_v028.loc"
+  ]
+}

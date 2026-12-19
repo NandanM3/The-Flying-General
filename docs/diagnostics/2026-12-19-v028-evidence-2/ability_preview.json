@@ -1,0 +1,36 @@
+{
+  "status": "preview",
+  "detail": "preview:damage:splash_attack_damage:2500->7500;morale:stat_morale:-25.0",
+  "ability": "3k_main_ability_rage_of_lu_bu",
+  "damage": {
+    "table": "unit_special_abilities_tables",
+    "field": "splash_attack_damage",
+    "match": {
+      "key": "3k_main_ability_rage_of_lu_bu"
+    },
+    "op": "add",
+    "value": 5000,
+    "before": 2500,
+    "after": 7500,
+    "source_pack": "database.pack",
+    "shadowed_rows": 0
+  },
+  "morale": {
+    "phase": "3k_main_ability_rage_of_lu_bu",
+    "stat": "stat_morale",
+    "how": "add",
+    "value": -25.0,
+    "precedent": {
+      "phase": "ironic_korea_ability_queens_night",
+      "value": -25.0,
+      "how": "add"
+    }
+  },
+  "scope": [
+    "effect:3k_dlc06_effect_attribute_cannot_dismount",
+    "effect:3k_main_skill_ability_recharge",
+    "effect:3k_main_skill_rage_of_lu_bu",
+    "land_unit:3k_main_hero_fire_lu_bu"
+  ],
+  "scope_accepted": false
+}

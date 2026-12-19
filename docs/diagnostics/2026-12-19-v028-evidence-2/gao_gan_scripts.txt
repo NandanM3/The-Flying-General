@@ -1,0 +1,17 @@
+# find_call_shapes: scanned 708 Lua files (paths relative to root)
+## gao_gan_faction_key (26 shown, max 60)
+3k_main_faction_cao_cao_events.lua:328: not cm:query_faction("3k_main_faction_gao_gan"):is_dead()
+3k_main_faction_cao_cao_events.lua:329: and not cm:query_faction("3k_main_faction_gao_gan"):has_specified_diplomatic_deal_with("treaty_components_alliance", cm:query_faction(local_faction_key))
+3k_main_faction_cao_cao_events.lua:330: and not cm:query_faction("3k_main_faction_gao_gan"):has_specified_diplomatic_deal_with("treaty_components_coalition", cm:query_faction(local_faction_key))
+3k_main_faction_cao_cao_events.lua:331: and not cm:query_faction("3k_main_faction_gao_gan"):has_specified_diplomatic_deal_with("treaty_components_vassalage", cm:query_faction(local_faction_key))
+3k_main_faction_gao_gan_start.lua:11: return context:faction():name() == "3k_main_faction_gao_gan"
+## gao_gan_named (60 shown, max 60)
+mock_mvp_v024_campaign.lua:88: local character = M.mock_query_character("gao_gan")
+3k_main_faction_cao_cao_events.lua:328: not cm:query_faction("3k_main_faction_gao_gan"):is_dead()
+3k_main_faction_cao_cao_events.lua:329: and not cm:query_faction("3k_main_faction_gao_gan"):has_specified_diplomatic_deal_with("treaty_components_alliance", cm:query_faction(local_faction_key))
+3k_main_faction_cao_cao_events.lua:330: and not cm:query_faction("3k_main_faction_gao_gan"):has_specified_diplomatic_deal_with("treaty_components_coalition", cm:query_faction(local_faction_key))
+3k_main_faction_cao_cao_events.lua:331: and not cm:query_faction("3k_main_faction_gao_gan"):has_specified_diplomatic_deal_with("treaty_components_vassalage", cm:query_faction(local_faction_key))
+3k_main_faction_cao_cao_events.lua:334: core:trigger_event(success_key .. "gao_gan_alive");
+ironic_council_options.lua:2211: target    = function(mf) return Q.char_gao_gan(mf) end,
+3k_main_faction_gao_gan_start.lua:11: return context:faction():name() == "3k_main_faction_gao_gan"
+3k_main_faction_gao_gan_tutorial.lua:14: cdir_events_manager:add_prioritised_incidents( context:faction():command_queue_index(), "3k_main_introduction_gao_gan_incident" );

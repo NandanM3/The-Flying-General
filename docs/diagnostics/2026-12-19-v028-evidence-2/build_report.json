@@ -1,0 +1,150 @@
+{
+  "artifact": "fgll_190_mvp.pack",
+  "version": "V0.2.8",
+  "script_path": "script/campaign/mod/zzzz_fgll_190_v028.lua",
+  "sha256": "72e5d73562b24d72d0572a1c7ec9eb67dacfeecadc652e60c18728325c5d7ee0",
+  "bytes": 155993,
+  "paths": [
+    "db/cdir_events_dilemma_choice_details_tables/fgll_v028",
+    "db/cdir_events_dilemma_option_junctions_tables/fgll_v028",
+    "db/cdir_events_incident_option_junctions_tables/fgll_v028",
+    "db/dilemmas_tables/fgll_v028",
+    "db/effect_bundles_tables/fgll_v028",
+    "db/incidents_tables/fgll_v028",
+    "db/special_ability_phase_stat_effects_tables/@fgll_v028_rage",
+    "db/unit_special_abilities_tables/@fgll_v028_rage",
+    "script/campaign/mod/zzzz_fgll_190_v028.lua",
+    "text/db/fgll_v028.loc"
+  ],
+  "records_packed": true,
+  "records_detail": "packed:dilemmas=5,choices=10,dilemma_options=10,incidents=12,incident_options=12,bundles=5",
+  "records": {
+    "dilemmas": 5,
+    "incidents": 12,
+    "bundles": 5,
+    "loc_entries": 64,
+    "failures": [],
+    "facts": [
+      "dilemmas_tables=v1 (13 fragments)",
+      "cdir_events_dilemma_choice_details_tables=v2 (12 fragments)",
+      "cdir_events_dilemma_option_junctions_tables=v0 (18 fragments)",
+      "incidents_tables=v1 (22 fragments)",
+      "cdir_events_incident_option_junctions_tables=v0 (27 fragments)",
+      "effect_bundles_tables=v3 (77 fragments)",
+      "cdir_events_dilemma_payloads_tables=v0 (18 fragments)",
+      "cdir_events_incident_payloads_tables=v0 (16 fragments)",
+      "factions_tables=v41 (4 fragments)",
+      "loc decodes (562 files)",
+      "loc version 1",
+      "loc folder text/db",
+      "dilemma + choice loc patterns confirmed on 3k_dlc04_dilemma_3k_dlc04_faction_tao_qian_dilemma_01",
+      "incident loc patterns confirmed on 3k_dlc04_emergence_global_emergence_leave_kong_rong_incident",
+      "bundle loc patterns confirmed on rew_iro_path_of_glory_sun_jian_payload_01",
+      "dilemma precedent empty_land_occupied_by_looters options=[('CND_UNIQUE', 'default'), ('GEN_TARGET_NONE', 'default')] (11 candidates)",
+      "incident precedent 3k_dlc04_faction_han_dynasty_imperial_court_growing_displeasure_incident options=[('GEN_TARGET_NONE', 'default')] (105 candidates)",
+      "employer factions present"
+    ],
+    "reused": {
+      "dilemma": {
+        "source": "empty_land_occupied_by_looters",
+        "options": [
+          [
+            "CND_UNIQUE",
+            "default"
+          ],
+          [
+            "GEN_TARGET_NONE",
+            "default"
+          ]
+        ],
+        "ui_image": "3k_event_colonise",
+        "prioritized": false,
+        "event_category": "agenda",
+        "sound_popup_override": null,
+        "sound_click_override": null,
+        "icon_override": null
+      },
+      "incident": {
+        "source": "3k_dlc04_faction_han_dynasty_imperial_court_growing_displeasure_incident",
+        "options": [
+          [
+            "GEN_TARGET_NONE",
+            "default"
+          ]
+        ],
+        "ui_image": "mh_event_imperial_court_intrigue",
+        "prioritised": false,
+        "event_category": "faction",
+        "should_apply_payloads": true
+      },
+      "bundle": {
+        "source": "3k_dlc04_effect_bundle_free_force",
+        "ui_icon": "prestige.png",
+        "bundle_target": "faction",
+        "icon_supplement_colour_type": "positive",
+        "show_in_generic_bundle_display": true
+      }
+    },
+    "versions": {
+      "dilemmas_tables": 1,
+      "cdir_events_dilemma_choice_details_tables": 2,
+      "cdir_events_dilemma_option_junctions_tables": 0,
+      "incidents_tables": 1,
+      "cdir_events_incident_option_junctions_tables": 0,
+      "effect_bundles_tables": 3
+    },
+    "loc_path": "text/db/fgll_v028.loc",
+    "loc_version": 1,
+    "paths": [
+      "db/cdir_events_dilemma_choice_details_tables/fgll_v028",
+      "db/cdir_events_dilemma_option_junctions_tables/fgll_v028",
+      "db/cdir_events_incident_option_junctions_tables/fgll_v028",
+      "db/dilemmas_tables/fgll_v028",
+      "db/effect_bundles_tables/fgll_v028",
+      "db/incidents_tables/fgll_v028",
+      "text/db/fgll_v028.loc"
+    ]
+  },
+  "ability_override": "packed:damage:splash_attack_damage:2500->7500;morale:stat_morale:-25.0",
+  "ability_report": {
+    "ability": "3k_main_ability_rage_of_lu_bu",
+    "damage": {
+      "table": "unit_special_abilities_tables",
+      "field": "splash_attack_damage",
+      "match": {
+        "key": "3k_main_ability_rage_of_lu_bu"
+      },
+      "op": "add",
+      "value": 5000,
+      "before": 2500,
+      "after": 7500,
+      "source_pack": "database.pack",
+      "shadowed_rows": 0
+    },
+    "morale": {
+      "phase": "3k_main_ability_rage_of_lu_bu",
+      "stat": "stat_morale",
+      "how": "add",
+      "value": -25.0,
+      "precedent": {
+        "phase": "ironic_korea_ability_queens_night",
+        "value": -25.0,
+        "how": "add"
+      }
+    },
+    "scope": [
+      "effect:3k_dlc06_effect_attribute_cannot_dismount",
+      "effect:3k_main_skill_ability_recharge",
+      "effect:3k_main_skill_rage_of_lu_bu",
+      "land_unit:3k_main_hero_fire_lu_bu"
+    ],
+    "paths": [
+      "db/special_ability_phase_stat_effects_tables/@fgll_v028_rage",
+      "db/unit_special_abilities_tables/@fgll_v028_rage"
+    ],
+    "evidence": "docs/diagnostics/2026-12-19-v028-evidence-2/: detailed ability lookup links to land_unit 3k_main_hero_fire_lu_bu and enable effect 3k_main_skill_rage_of_lu_bu; morale_stats.txt provides enemy-only stat_morale/add/-25 precedent. Preview only; awaiting user acceptance."
+  },
+  "runtime_verified": false,
+  "deployed": false,
+  "collision_check": "against local audit indexes; refresh after game/mod updates"
+}

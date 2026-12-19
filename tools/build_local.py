@@ -1,7 +1,7 @@
 """Build a uniquely named candidate; never installs or overwrites a release.
 
-Builds the current candidate (V0.2.6 opening). Earlier assemblies remain in
-build_mvp_v024.py / build_mvp_v025.py for regression work.
+Builds the current candidate (V0.2.7 staged opening). Earlier assemblies remain in
+build_mvp_v024.py .. build_mvp_v026.py for regression work.
 """
 import datetime
 import hashlib
@@ -9,10 +9,10 @@ import json
 from lupa.lua51 import LuaRuntime
 from audit_pack import index_pack
 from build_mvp import find_collisions
-from build_mvp_v026 import SCRIPT_PATH, VERSION_LABEL, build_script_v026
+from build_mvp_v027 import SCRIPT_PATH, VERSION_LABEL, build_script_v027
 from build_probe import ROOT, pack_bytes
 
-script = build_script_v026()
+script = build_script_v027()
 lua = LuaRuntime(unpack_returned_tuples=True)
 ok, error = lua.eval('function(s) local f,e=loadstring(s); return f~=nil,e end')(script.decode('utf-8'))
 if not ok:

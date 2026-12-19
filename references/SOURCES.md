@@ -46,6 +46,10 @@ API evidence includes lib_ironicscriptdata.lua (query model, template identities
 - Campaign-manager docs for sibling titles, used only to understand the legacy `create_force_with_existing_general` wrapper contract: https://chadvandy.github.io/tw_modding_resources/WH2/campaign/campaign_manager.html and https://chadvandy.github.io/tw_modding_resources/Troy/campaign/campaign_manager.html.
 - Read 2026-12-19. Only method names/signatures are recorded in VERIFIED_API.md; no code copied. Documentation is not runtime evidence.
 
+## Public code search (2026-12-19)
+
+- grep.app (https://grep.app) and Sourcegraph (https://sourcegraph.com) were queried for the 3K identifiers listed in docs/OPENING_ROUTES.md. grep.app returned HTTP 429 for every query; Sourcegraph returned 0 matches with a partial-index warning. No repository found, nothing copied. Result recorded as "not found", not as proof of absence.
+
 ## Regionless recruitment reference
 
 - Author: Huoshengyu.

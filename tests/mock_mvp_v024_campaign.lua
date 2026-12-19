@@ -19,6 +19,7 @@ local deal_calls, war_calls, bundle_calls = {}, {}, {}
 local create_calls, move_calls, force_calls, attach_calls = {}, {}, {}, {}
 local region_transfer_calls, diplomacy_enable_calls, events = {}, {}, {}
 local vassal_of, war_pairs = {}, {}
+local diplomacy_precheck_calls = {}
 local opts = {allow_break=true, allow_war=true, allow_attach=true,
               allow_create_force=true, allow_region_transfer=true,
               allow_create=true}
@@ -30,6 +31,16 @@ local function event(name)
 end
 local fire_event -- assigned below; used by force creation to raise events
 local char_query -- assigned below; used by force_query:general_character
+
+-- Methods removed by mock.drop_method(kind, name), modelling documented 3K
+-- methods that are absent at runtime (V0.2.6: default_force_orientation_angle).
+-- kind is one of faction, force, character, modify_character, modify_model,
+-- modify_force; objects are stripped when built.
+local dropped = {}
+local function strip(kind, object)
+    for name in pairs(dropped[kind] or {}) do object[name] = nil end
+    return object
+end
 
 local function find_char_cqi(cqi)
     for _, ch in ipairs(characters) do
@@ -43,6 +54,28 @@ local function find_char_template(template)
     end
 end
 
+local function force_commander(force)
+    for _, ch in ipairs(characters) do
+        if ch.has_force and ch.force == force.id and not ch.dead then return ch end
+    end
+end
+
+-- Retinue commanders of a force: its general first, then attached members
+-- in cqi order. A 3K army holds up to three retinues.
+local function force_retinue_chars(force)
+    local result = {}
+    local commander = force_commander(force)
+    if commander then result[#result+1] = commander end
+    local cqis = {}
+    for cqi in pairs(force.members or {}) do cqis[#cqis+1] = cqi end
+    table.sort(cqis)
+    for _, cqi in ipairs(cqis) do
+        local ch = find_char_cqi(cqi)
+        if ch and ch ~= commander then result[#result+1] = ch end
+    end
+    return result
+end
+
 local function force_query(force)
     local q = {}
     q.is_null_interface = function() return false end
@@ -54,22 +87,26 @@ local function force_query(force)
     end
     q.military_force_retinues = function()
         local items = {}
-        for cqi in pairs(force.members or {}) do
-            local ch = find_char_cqi(cqi)
-            if ch then
-                items[#items+1] = {
-                    is_null_interface=function() return false end,
-                    retinue_commander=function()
-                        local cq = {}
-                        cq.is_null_interface=function() return false end
-                        cq.cqi=function() return ch.cqi end
-                        return cq
-                    end,
-                }
-            end
+        for _, ch in ipairs(force_retinue_chars(force)) do
+            items[#items+1] = {
+                is_null_interface=function() return false end,
+                retinue_commander=function()
+                    local cq = {}
+                    cq.is_null_interface=function() return false end
+                    cq.cqi=function() return ch.cqi end
+                    return cq
+                end,
+            }
         end
         return list(items)
     end
+    q.character_list = function()
+        local items = {}
+        for _, ch in ipairs(force_retinue_chars(force)) do items[#items+1] = char_query(ch) end
+        return list(items)
+    end
+    q.has_general = function() return force_commander(force) ~= nil end
+    q.is_armed_citizenry = function() return force.armed_citizenry and true or false end
     q.active_stance = function()
         return 'MILITARY_FORCE_ACTIVE_STANCE_TYPE_NONE'
     end
@@ -80,7 +117,7 @@ local function force_query(force)
         end
         return nullq
     end
-    return q
+    return strip('force', q)
 end
 
 local function region_query(reg)
@@ -101,6 +138,9 @@ char_query = function(ch)
     q.has_military_force = function() return ch.has_force and true or false end
     q.military_force = function()
         local fid = ch.has_force and ch.force or ch.retinue_force
+        -- Hypothesis switch: a retinue general may not report the army it
+        -- serves in through military_force(); only force lists show it.
+        if not ch.has_force and opts.retinue_hidden_from_character_force then fid = nil end
         if not fid or not forces[fid] then return nullq end
         return force_query(forces[fid])
     end
@@ -121,7 +161,7 @@ char_query = function(ch)
     q.is_deployed = function()
         return (ch.has_force or ch.retinue_force ~= nil) and true or false
     end
-    return q
+    return strip('character', q)
 end
 
 local function add_force(faction_key, id, units, commander_cqi)
@@ -196,7 +236,21 @@ local function add_faction(key, data)
         if not regions[region_key] then return false end
         return true, 11, 22
     end
-    fq[key] = q
+    q.is_vassal = function() return vassal_of[key] ~= nil end
+    q.has_specified_diplomatic_deal_with = function(_, component, other)
+        return false
+    end
+    -- QUERY_FACTION:can_apply_automatic_diplomatic_deal(deal, other, params).
+    q.can_apply_automatic_diplomatic_deal = function(_, deal, other, params)
+        diplomacy_precheck_calls[#diplomacy_precheck_calls+1] = {faction=key,
+            deal=deal, other=other and other:name() or nil, params=params}
+        if opts.can_apply_result ~= nil then return opts.can_apply_result end
+        if deal == 'data_defined_situation_vassal_declares_independence' then
+            return other ~= nil and vassal_of[key] == other:name()
+        end
+        return false
+    end
+    fq[key] = strip('faction', q)
 end
 
 local function opt(spec, key)
@@ -288,7 +342,7 @@ cm.modify_faction = function(_, key)
     end
     m.increase_treasury = function(_, amount) data.treasury = data.treasury + amount end
     m.decrease_treasury = function(_, amount) data.treasury = data.treasury - amount end
-    return m
+    return strip('modify_faction', m)
 end
 -- Shared force spawn for both creation paths. Hypothesis switches (off by
 -- default; none is engine evidence):
@@ -382,7 +436,7 @@ cm.modify_character = function(_, target)
         if not regions[region_key] or regions[region_key].owner ~= ch.faction then return end
         spawn_force_for(ch, ch.faction, unit_list, region_key, id)
     end
-    return m
+    return strip('modify_character', m)
 end
 cm.modify_model = function()
     local m = {is_null_interface=function() return false end}
@@ -404,11 +458,18 @@ cm.modify_model = function()
                 template=ch.template, flag=flag}
             if opts.allow_attach == false then return end
             if opts.attach_fails_for == ch.template then return end
+            -- Hypothesis switch: the engine accepts the call and changes nothing.
+            if opts.retinue_attach_noop then return end
+            if type(opts.max_retinues_per_force) == 'number'
+                and #force_retinue_chars(forces[fid]) >= opts.max_retinues_per_force then
+                event('attach_rejected_full:' .. tostring(ch.template))
+                return
+            end
             ch.retinue_force = fid
             forces[fid].members[ch.cqi] = true
             event('attach:' .. tostring(ch.template))
         end
-        return mf
+        return strip('modify_force', mf)
     end
     m.get_modify_character = function(_, char_arg)
         local cqi
@@ -435,7 +496,7 @@ cm.modify_model = function()
         end
         return mr
     end
-    return m
+    return strip('modify_model', m)
 end
 cm.create_force_with_existing_general = function(_, cqi, faction_key, unit_list,
         region_key, x, y, category, subtype, size)
@@ -491,7 +552,10 @@ diplomacy.apply_automatic_deal_between_factions = function(_, primary, target, d
     if opts.allow_break == false then return false end
     if deal == 'data_defined_situation_vassal_declares_independence' then
         if vassal_of[primary] ~= target then return false end
-        if opts.break_ignores_effect ~= true then vassal_of[primary] = nil end
+        if opts.break_ignores_effect ~= true then
+            vassal_of[primary] = nil
+            if opts.independence_causes_war then war_pairs[primary .. '|' .. target] = true end
+        end
         event('break_vassalage:' .. tostring(target))
         return true
     end
@@ -542,6 +606,21 @@ fire_event = function(event_name, context)
 end
 
 mock.env = env
+mock.diplomacy_precheck_calls = diplomacy_precheck_calls
+-- Remove a documented method, as observed at runtime for
+-- default_force_orientation_angle. 'diplomacy' edits the shared manager;
+-- other kinds strip objects as they are built (existing factions included).
+mock.drop_method = function(kind, name)
+    if kind == 'diplomacy' then
+        diplomacy[name] = nil
+        return
+    end
+    dropped[kind] = dropped[kind] or {}
+    dropped[kind][name] = true
+    if kind == 'faction' then
+        for _, q in pairs(fq) do q[name] = nil end
+    end
+end
 mock.logs = logs
 mock.listeners = listeners
 mock.callbacks = callbacks

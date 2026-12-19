@@ -1,0 +1,26 @@
+[FGLL 190 V025] FIRST_TICK armed turn=1 singleplayer
+[FGLL 190 V025 HOST] TREASURY turn=1 treasury=3000 regions=1 forces=2 regionless_bundle=false
+[FGLL 190 V025 HOST] CAPABILITY cm.create_force_with_existing_general=function faction.get_valid_spawn_location_in_region=function faction.treasury=function global.spawn_character_create_army=function
+[FGLL 190 V025 HOST] PROBE stage=before_opening treasury=3000 regions=1 forces=2 leader=3k_main_template_historical_gao_gan_hero_metal lu_bu_cqi=157 lu_bu_faction=3k_main_faction_dong_zhuo lu_bu_is_leader=false lu_bu_has_force=true lu_bu_force_cqi=12 lu_bu_embedded=false
+[FGLL 190 V025 HOST] START_STATE vassal_master=3k_main_faction_yuan_shao at_war_with_enemy=true recipient_at_war=false
+[FGLL 190 V025 HOST] BEGIN host_prepare faction=3k_main_faction_gao_gan recipient=3k_main_faction_yuan_shao
+[FGLL 190 V025 HOST] STEP establish_lu_bu_leadership ok=true result=moved:leader_ready
+[FGLL 190 V025 HOST] PROBE stage=after_leader treasury=3000 regions=1 forces=2 leader=3k_main_template_historical_lu_bu_hero_fire lu_bu_cqi=157 lu_bu_faction=3k_main_faction_gao_gan lu_bu_is_leader=true lu_bu_has_force=false lu_bu_force_cqi=nil lu_bu_embedded=false
+[FGLL 190 V025 HOST] STEP create_or_reuse_lu_bu_force ok=true status=pending result=create_force_requested:region=3k_main_taiyuan_resource_1;x=424;y=554;cqi=157:lu_bu_has_no_force
+[FGLL 190 V025 HOST] PROBE stage=after_force_request treasury=3000 regions=1 forces=2 leader=3k_main_template_historical_lu_bu_hero_fire lu_bu_cqi=157 lu_bu_faction=3k_main_faction_gao_gan lu_bu_is_leader=true lu_bu_has_force=false lu_bu_force_cqi=nil lu_bu_embedded=false
+[FGLL 190 V025 HOST] POLL lu_bu_force attempt=1/8 ok=false result=lu_bu_has_no_force
+[FGLL 190 V025 HOST] POLL lu_bu_force attempt=2/8 ok=false result=lu_bu_has_no_force
+[FGLL 190 V025 HOST] POLL lu_bu_force attempt=3/8 ok=false result=lu_bu_has_no_force
+[FGLL 190 V025 HOST] POLL lu_bu_force attempt=4/8 ok=false result=lu_bu_has_no_force
+[FGLL 190 V025 HOST] POLL lu_bu_force attempt=5/8 ok=false result=lu_bu_has_no_force
+[FGLL 190 V025 HOST] POLL lu_bu_force attempt=6/8 ok=false result=lu_bu_has_no_force
+[FGLL 190 V025 HOST] POLL lu_bu_force attempt=7/8 ok=false result=lu_bu_has_no_force
+[FGLL 190 V025 HOST] POLL lu_bu_force attempt=8/8 ok=false result=lu_bu_has_no_force
+[FGLL 190 V025 HOST] BLOCKER host_prepare army_failed:lu_bu_force_not_created_after_wait:lu_bu_has_no_force
+[FGLL 190 V025 HOST] PROBE stage=blocked_at_force_poll treasury=3000 regions=1 forces=2 leader=3k_main_template_historical_lu_bu_hero_fire lu_bu_cqi=157 lu_bu_faction=3k_main_faction_gao_gan lu_bu_is_leader=true lu_bu_has_force=false lu_bu_force_cqi=nil lu_bu_embedded=false
+[FGLL 190 V025] BLOCKER preflight leader:not_deployed
+[FGLL 190 V025] BLOCKER preflight companion:expected_one_living_character:0
+[FGLL 190 V025] BLOCKER preflight lieutenant:wrong_faction
+[FGLL 190 V025] BLOCKER preflight lieutenant:not_deployed
+[FGLL 190 V025] BLOCKER preflight target_has_settlements
+[FGLL 190 V025] END bootstrap applied=false ready=false reason=preflight_blocked

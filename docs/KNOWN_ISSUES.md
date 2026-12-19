@@ -4,6 +4,7 @@ Confirmed current manual failures are listed once in HANDOVER.md. Their exact ru
 
 - Official Lü Bu frontend selection remained inaccessible. Faction-row/year/fragment-priority changes did not solve it. Use Gao Gan host; do not bypass DLC ownership.
 - has_military_force() was incorrectly treated as sufficient evidence of retinue attachment. A null-interface owning_military_force() call aborted conversion before independence/territory transfer. V0.2.4 source attempts corrections; current engine acceptance still failed.
+- V0.2.4/V0.2.5 created Lü Bu's army with `cm:create_force_with_existing_general(<bare cqi>, …, 'new_general', nil, 100)`. V0.2.5 runtime proved it a silent no-op (no error, no force in 4 s). The wrapper is absent from the 3K interface reference and the call matched no documented shape; the 14-unit list also exceeded one 3K retinue (six units). Polling longer would not fix it. V0.2.6 uses MODIFY_CHARACTER:create_force with six units; argument types still need local confirmation.
 - Duplicate Lua opening keys silently discarded fields. Consolidated source still requires runtime validation.
 - Duplicate-companion fixture dictionaries were userdata in Lua, not valid characters. Corrected fixture and ownership checks are preserved; no safety weakening.
 - V0.2.3 accidentally omitted mercenary integration. V0.2.4 includes the modules, but employer gameplay is unverified and deferred behind the opening gate.

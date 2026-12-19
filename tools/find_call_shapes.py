@@ -1,0 +1,137 @@
+"""Read-only finder for engine call shapes in locally extracted Lua scripts.
+
+Run on the gaming PC only. It scans the *extracted* base-game / 190 Expanded
+Lua files under the local audit root (FGLL_LOCAL_DATA, or --root) and prints
+short call lines and signatures, never whole function bodies, so the output
+can be reviewed and pasted back as targeted evidence. It writes nothing.
+
+Usage:
+    python tools/find_call_shapes.py [--root PATH] [--max N]
+
+Review the printed lines before sharing them; paths are printed relative to
+the root so no user directory names appear.
+"""
+import argparse
+import os
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+
+# Call sites whose real argument shapes we need (one line each).
+CALL_PATTERNS = [
+    ('character_create_force', re.compile(r':\s*create_force\s*\(')),
+    ('create_force_with_general', re.compile(r'create_force_with_general\s*\(')),
+    ('create_force_with_existing_general', re.compile(r'create_force_with_existing_general\s*\(')),
+    ('spawn_character_create_army_call', re.compile(r'spawn_character_create_army\s*\(')),
+    ('default_force_orientation_angle', re.compile(r'default_force_orientation_angle\s*\(')),
+    ('get_valid_spawn_location', re.compile(r'get_valid_spawn_location_(in_region|near)\s*\(')),
+    ('set_is_deployable', re.compile(r'set_is_deployable\s*\(')),
+    ('get_is_deployable_or_is_deployed', re.compile(r'(get_is_deployable|is_deployed)\s*\(')),
+    ('add_existing_character_as_retinue', re.compile(r'add_existing_character_as_retinue\s*\(')),
+    ('ScriptedForceCreated', re.compile(r'ScriptedForceCreated')),
+    ('char_lookup_str', re.compile(r'char_lookup_str\s*\(')),
+]
+
+# Function definitions where we need the parameter list and the engine calls
+# made inside (only lines matching INNER are printed, up to INNER_LIMIT).
+DEFINITIONS = [
+    ('def spawn_character_create_army',
+     re.compile(r'function\s+[\w.:]*spawn_character_create_army\s*\(')),
+    ('def create_force_with_existing_general',
+     re.compile(r'function\s+[\w.:]*create_force_with_existing_general\s*\(')),
+    ('def char_lookup_str', re.compile(r'function\s+[\w.:]*char_lookup_str\s*\(')),
+]
+INNER = re.compile(r'create_force|modify_|query_|callback|is_string|is_number|is_function'
+                   r'|script_error|return|game_interface|char_lookup|deploy|spawn_location'
+                   r'|orientation|unit')
+INNER_LIMIT = 40
+
+UNIT_KEY = re.compile(r'3k_\w*unit_\w+')
+
+
+def configured_units():
+    """Unit keys used by the current candidate config (for presence checks)."""
+    config = ROOT / 'src/campaigns/flying_general/config_v026.lua'
+    if not config.exists():
+        return []
+    return sorted(set(UNIT_KEY.findall(config.read_text(encoding='utf-8'))))
+
+
+def lua_files(root):
+    for path in root.rglob('*.lua'):
+        try:
+            if path.is_file() and path.stat().st_size < 8_000_000:
+                yield path
+        except OSError:
+            continue
+
+
+def short(line, width=220):
+    line = line.strip()
+    return line if len(line) <= width else line[:width] + ' ...'
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument('--root', default=os.environ.get('FGLL_LOCAL_DATA'),
+                        help='local audit root containing extracted Lua (default FGLL_LOCAL_DATA)')
+    parser.add_argument('--max', type=int, default=12, help='max call lines per pattern')
+    args = parser.parse_args()
+    if not args.root:
+        sys.exit('Set FGLL_LOCAL_DATA or pass --root (the local ModLab directory).')
+    root = pathlib.Path(args.root)
+    if not root.is_dir():
+        sys.exit('Root is not a directory.')
+
+    calls = {name: [] for name, _ in CALL_PATTERNS}
+    definitions = []
+    units = configured_units()
+    unit_hits = {key: 0 for key in units}
+    files = 0
+    for path in lua_files(root):
+        files += 1
+        rel = path.relative_to(root).as_posix()
+        try:
+            lines = path.read_text(encoding='utf-8', errors='replace').splitlines()
+        except OSError:
+            continue
+        for number, line in enumerate(lines, 1):
+            for key in units:
+                if key in line:
+                    unit_hits[key] += 1
+            for name, pattern in CALL_PATTERNS:
+                if pattern.search(line) and len(calls[name]) < args.max:
+                    calls[name].append(f'{rel}:{number}: {short(line)}')
+            for name, pattern in DEFINITIONS:
+                if pattern.search(line):
+                    inner = [f'  {rel}:{number}: {short(line)}']
+                    for offset, body in enumerate(lines[number:number + 120], number + 1):
+                        if re.match(r'^end\b', body):
+                            inner.append(f'  {rel}:{offset}: end')
+                            break
+                        if INNER.search(body) and len(inner) <= INNER_LIMIT:
+                            inner.append(f'  {rel}:{offset}: {short(body)}')
+                    definitions.append((name, inner))
+
+    print(f'# find_call_shapes: scanned {files} Lua files (paths relative to root)')
+    for name, _ in CALL_PATTERNS:
+        print(f'\n## {name} ({len(calls[name])} shown, max {args.max})')
+        for line in calls[name] or ['  (none found)']:
+            print(line if line.startswith('  ') else '  ' + line)
+    print('\n## definitions')
+    if not definitions:
+        print('  (none found)')
+    for name, inner in definitions:
+        print(f'### {name}')
+        for line in inner:
+            print(line)
+    if units:
+        print('\n## configured unit keys: occurrences in extracted Lua')
+        for key in units:
+            print(f'  {key}: {unit_hits[key]}')
+
+
+if __name__ == '__main__':
+    main()

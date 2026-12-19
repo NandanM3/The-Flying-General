@@ -25,6 +25,26 @@ All items below were observed in base-game scripts, installed 190 Expanded scrip
 - Force war (base manager `:614`): `diplomacy_manager:force_declare_war(faction_key, target_faction_key, is_silent)` rejects self/already-at-war, then applies `data_defined_situation_war_proposer_to_recipient`.
 - Vassal independence: DLC05 `dlc05_campaign_global_events.lua:429-432` calls `apply_automatic_deal_between_factions(vassal, master, "data_defined_situation_vassal_declares_independence")` (Sun Ce/Wu Jing vs Yuan Shu). DB maps it to deal `3k_dlc05_automatic_deal_declare_independence` -> component `treaty_components_declare_independence`; replacement table breaks `vassalage_recipient_to_proposer`. Generic break-deal with a cqi: mercenary treaties `break_treaty` uses `modifed_faction:apply_automatic_diplomatic_deal("data_defined_situation_break_deal", cm:query_faction(recipient), "deal_cqi:"..cqi)`.
 
+## Runtime observations (V0.2.5, 2026-12-19, docs/diagnostics/2026-12-19-v025-*)
+
+First engine evidence in this project; one new 190 Gao Gan campaign, candidate SHA-256 `f33d15bf…f971`.
+- Works: `cm:modify_character(cqi)` → `move_to_faction_and_make_recruited(host)`, `set_is_deployable(true)`, `replenish_action_points()`, `assign_faction_leader()` (Lü Bu became host leader); `query_faction:get_valid_spawn_location_in_region(region, false)` returned a position; `diplomacy_manager:get_vassal_master` / `is_at_war_with`; `FactionTurnStart` + `cm:callback`; `query_faction:treasury()`.
+- At the 190 start Lü Bu (CQI varies) is in **Dong Zhuo's** faction commanding a force. After `move_to_faction_and_make_recruited` he has no force (court, UI cooldown).
+- `cm:create_force_with_existing_general(<bare cqi>, faction, units, region, x, y, 'new_general', nil, 100)` raised nothing and created nothing within 4 s. Not a valid 3K army-creation path for this project.
+
+## 3K public interface reference (documentation, not runtime evidence)
+
+Source: https://chadvandy.github.io/tw_modding_resources/3k/scripting_doc.html ("Three Kingdoms Events & Interfaces"). Signatures as documented; the page has gaps and inconsistent quoting.
+- `create_force_with_existing_general` and `char_lookup_str` do **not** appear in the 3K reference. In WH2/Troy campaign-manager docs the wrapper takes a character *lookup string* (`"character_cqi:N"`) and an optional callback, so the V0.2.4/V0.2.5 call shape matched no documented version.
+- MODIFY_CHARACTER: `create_force(region_key, unit_list, x, y, id, starting_health_percentage_override, starting_orientation_angle)` "Create an army at a position"; `default_force_orientation_angle()` → float; `set_is_deployable(bool)` "Set if the character can be deployed as a general"; `move_to_faction_and_make_recruited(faction_key)`; `assign_faction_leader()`; `teleport_to(x, y)`. No cooldown-related method exists.
+- MODIFY_FACTION: `create_force(unit_list, region_key, x, y, id, exclude_named_characters, health, orientation)`; `create_force_with_general(unit_list, region_key, x, y, agent_type, agent_subtype, template_key, id, make_faction_leader, health, orientation)`; `create_character_from_template(agent_type, subtype, template, must_be_adult)`; `increase_treasury(n)` / `decrease_treasury(n)`.
+- QUERY_FACTION: `get_valid_spawn_location_in_region(region_key, ignore_zoc)` → (found, x, y); `treasury()`.
+- QUERY_CHARACTER: `get_is_deployable()`, `is_deployed()`. QUERY_MILITARY_FORCE: `has_general()`, `general_character()`.
+- MODIFY_MILITARY_FORCE: `add_existing_character_as_retinue(modify_character, create_units_at_max_health)` "Deploys the given modifying character into the force."
+- Events: `ScriptedForceCreated` (`context:id()`), `MilitaryForceCreated` (`context:military_force_created()`).
+- Game rule (public sources): a 3K army is up to three retinues; one general leads at most six units.
+- Exact argument types for `create_force` (e.g. health as 100 vs 1.0) still need local call-site evidence: `tools/find_call_shapes.py`.
+
 ## 190 Expanded integration facts
 
 - `IronicStartingLuBuorDong` (`script/campaign/mod/ironic_events.lua` ~628): listener on `FactionTurnStart` when `context:query_model():turn_number() == 1`; for human `3k_main_faction_lu_bu`: spawns Ding Yuan (`3k_dlc04_template_historical_ding_yuan_wood`), equips/defeats CEO, kills Ding Yuan, moves Lu Ji, Lady Du, Qin Yilu, Li Su, Lady Yan, Lu Bu, Gao Shun to Lu Bu; assigns Lu Bu leader and Lu Ji `faction_heir`; calls `spawn_character_create_army("3k_main_faction_lu_bu", "3k_main_luoyang_resource_1", "3k_main_template_historical_gao_shun_hero_fire")`; adds Hou Cheng (`3k_dlc05_template_historical_hou_cheng_hero_wood`); replenishes Gao Shun AP; applies `data_defined_situation_set_up_lu_bu_annexation` to every living faction except `rebels`, self and `vassal_master`.

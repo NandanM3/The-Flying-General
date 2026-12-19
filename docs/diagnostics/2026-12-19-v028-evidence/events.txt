@@ -1,0 +1,43 @@
+## dilemmas: total=538 generate_false=293 generate_false_without_payload_rows=17 generate_false_without_option_rows=13
+## choice_key values: {'FIRST': 499, 'SECOND': 487, 'THIRD': 201, 'FOURTH': 65}
+## option_key values on generate=[text 259 chars]
+## payload_key values on generate=[text 249 chars]
+## incidents: total=1126 generate_false=775 generate_false_without_payload_rows=144
+# reference dilemma: 3k_dlc04_dilemma_3k_dlc04_faction_tao_qian_dilemma_01
+### dilemmas_tables: 1 row(s)
+  [database.pack:db/dilemmas_tables/data__] generate=False key=3k_dlc04_dilemma_3k_dlc04_faction_tao_qian_dilemma_01 localised_description=text localised_title=text ui_image=3k_event_economy_neutral prioritized=True event_category=faction sound_popup_override=UI_CAM_EVENT_Dilemma sound_click_override=None icon_override=None
+### choice details: 4 row(s)
+  [database.pack:db/cdir_events_dilemma_choice_details_tables/data__] choice_key=FIRST dilemma_key=3k_dlc04_dilemma_3k_dlc04_faction_tao_qian_dilemma_01 display_dilemma_choice_if_ceo_active=False required_ceos=None
+  [database.pack:db/cdir_events_dilemma_choice_details_tables/data__] choice_key=FOURTH dilemma_key=3k_dlc04_dilemma_3k_dlc04_faction_tao_qian_dilemma_01 display_dilemma_choice_if_ceo_active=False required_ceos=None
+  [database.pack:db/cdir_events_dilemma_choice_details_tables/data__] choice_key=SECOND dilemma_key=3k_dlc04_dilemma_3k_dlc04_faction_tao_qian_dilemma_01 display_dilemma_choice_if_ceo_active=False required_ceos=None
+  [database.pack:db/cdir_events_dilemma_choice_details_tables/data__] choice_key=THIRD dilemma_key=3k_dlc04_dilemma_3k_dlc04_faction_tao_qian_dilemma_01 display_dilemma_choice_if_ceo_active=False required_ceos=None
+### option junctions: 3 row(s)
+  [database.pack:db/cdir_events_dilemma_option_junctions_tables/data__] dilemma_key=3k_dlc04_dilemma_3k_dlc04_faction_tao_qian_dilemma_01 id=1214819921 option_key=GEN_CND_SELF value=None target=target_faction_1
+  [database.pack:db/cdir_events_dilemma_option_junctions_tables/data__] dilemma_key=3k_dlc04_dilemma_3k_dlc04_faction_tao_qian_dilemma_01 id=1674525796 option_key=GEN_TARGET_FACTION value=None target=target_faction_1
+  [database.pack:db/cdir_events_dilemma_option_junctions_tables/data__] dilemma_key=3k_dlc04_dilemma_3k_dlc04_faction_tao_qian_dilemma_01 id=1675297997 option_key=CND_UNIQUE value=None target=default
+### payloads: 5 row(s)
+  [database.pack:db/cdir_events_dilemma_payloads_tables/data__] choice_key=SECOND dilemma_key=3k_dlc04_dilemma_3k_dlc04_faction_tao_qian_dilemma_01 id=1432234837 payload_key=EFFECT_BUNDLE value=KEY[3k_dlc04_effect_shift_investment_from_commerce_agricultu... target_key=target_faction_1
+  [database.pack:db/cdir_events_dilemma_payloads_tables/data__] choice_key=FOURTH dilemma_key=3k_dlc04_dilemma_3k_dlc04_faction_tao_qian_dilemma_01 id=1517620674 payload_key=TREASURY value=AMOUNT[-200] target_key=target_faction_1
+  [database.pack:db/cdir_events_dilemma_payloads_tables/data__] choice_key=FIRST dilemma_key=3k_dlc04_dilemma_3k_dlc04_faction_tao_qian_dilemma_01 id=288410071 payload_key=EFFECT_BUNDLE value=KEY[3k_main_payload_faction_council_water_5];DURATION[10] target_key=target_faction_1
+  [database.pack:db/cdir_events_dilemma_payloads_tables/data__] choice_key=FIRST dilemma_key=3k_dlc04_dilemma_3k_dlc04_faction_tao_qian_dilemma_01 id=986086576 payload_key=TREASURY value=AMOUNT[-1000] target_key=target_faction_1
+  [database.pack:db/cdir_events_dilemma_payloads_tables/data__] choice_key=FOURTH dilemma_key=3k_dlc04_dilemma_3k_dlc04_faction_tao_qian_dilemma_01 id=997741974 payload_key=GIVE_CEO value=CEO_KEY[3k_main_ancillary_follower_trader] target_key=target_faction_1
+### loc keys containing the dilemma key: 0
+# reference incident: 3k_dlc04_emergence_global_emergence_leave_kong_rong_incident
+### incidents_tables: 1 row(s)
+  [database.pack:db/incidents_tables/data__] generate=False key=3k_dlc04_emergence_global_emergence_leave_kong_rong_incident ui_image=mh_event_imperial_court_intrigue prioritised=True event_category=special should_apply_payloads=True
+### option junctions: 2 row(s)
+  [database.pack:db/cdir_events_incident_option_junctions_tables/data__] id=1154718489 incident_key=3k_dlc04_emergence_global_emergence_leave_kong_rong_incident option_key=GEN_CND_CHARACTER_TEMPLATE value=3k_main_template_historical_kong_rong_hero_water target=target_character_1
+  [database.pack:db/cdir_events_incident_option_junctions_tables/data__] id=1386925669 incident_key=3k_dlc04_emergence_global_emergence_leave_kong_rong_incident option_key=GEN_TARGET_CHARACTER value=None target=target_character_1
+### payloads: 2 row(s)
+  [database.pack:db/cdir_events_incident_payloads_tables/data__] id=1295127069 incident_key=3k_dlc04_emergence_global_emergence_leave_kong_rong_incident payload_key=TEXT_DISPLAY value=LOOKUP[dummy_dlc04_character_leaves] target_key=default
+  [database.pack:db/cdir_events_incident_payloads_tables/data__] id=666246040 incident_key=3k_dlc04_emergence_global_emergence_leave_kong_rong_incident payload_key=LOCATED value=CHARACTER target_key=target_character_1
+### loc keys containing the incident key: 0
+# reference effect bundle: 3k_dlc04_effect_bundle_free_force
+### effect_bundles_tables: 1 row(s)
+  [database.pack:db/effect_bundles_tables/data__] key=3k_dlc04_effect_bundle_free_force localised_description=text localised_title=text ui_icon=prestige.png bundle_target=faction icon_supplement_colour_type=positive show_in_generic_bundle_display=True
+### effects in bundle: 4 row(s)
+  [190_expanded_all_in_one_epic.pack:db/effect_bundles_to_effects_junctions_tables/regionless_recruit] effect_bundle_key=3k_dlc04_effect_bundle_free_force effect_key=3k_dlc05_dummy_effect_can_recruit_while_regionless effect_scope=faction_to_faction_own value=1.0 advancement_stage=start_turn_completed
+  [190_expanded_all_in_one_epic.pack:db/effect_bundles_to_effects_junctions_tables/regionless_recruit] effect_bundle_key=3k_dlc04_effect_bundle_free_force effect_key=3k_main_effect_forces_replenishment_foreign_land effect_scope=faction_to_general_own value=10.0 advancement_stage=start_turn_completed
+  [database.pack:db/effect_bundles_to_effects_junctions_tables/data__] effect_bundle_key=3k_dlc04_effect_bundle_free_force effect_key=3k_main_effect_force_military_supplies_territory_hostile_or_... effect_scope=faction_to_force_own value=50.0 advancement_stage=start_turn_completed
+  [database.pack:db/effect_bundles_to_effects_junctions_tables/data__] effect_bundle_key=3k_dlc04_effect_bundle_free_force effect_key=3k_main_effect_force_retinue_upkeep effect_scope=faction_to_force_own value=-50.0 advancement_stage=start_turn_completed
+### loc keys containing the bundle key: 0

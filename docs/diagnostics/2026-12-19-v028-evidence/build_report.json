@@ -1,0 +1,46 @@
+{
+  "artifact": "fgll_190_mvp.pack",
+  "version": "V0.2.8",
+  "script_path": "script/campaign/mod/zzzz_fgll_190_v028.lua",
+  "sha256": "f23ded9e186673235b4b59c0bdf73863c286dd4ff71639d2a6f7358a6f70a8ea",
+  "bytes": 123468,
+  "paths": [
+    "script/campaign/mod/zzzz_fgll_190_v028.lua"
+  ],
+  "records_packed": false,
+  "records_detail": "gate_failed:dilemmas_tables:v1_fields_not_fillable:icon_override",
+  "records": {
+    "dilemmas": 5,
+    "incidents": 12,
+    "bundles": 5,
+    "loc_entries": 64,
+    "failures": [
+      "dilemmas_tables:v1_fields_not_fillable:icon_override",
+      "incidents_tables:v1_fields_not_fillable:should_apply_payloads",
+      "bundle:loc_pattern_unconfirmed",
+      "dilemma:no_installed_scripted_dilemma_without_payload_and_option_rows"
+    ],
+    "facts": [
+      "dilemmas_tables=v1 (13 fragments)",
+      "cdir_events_dilemma_choice_details_tables=v2 (12 fragments)",
+      "incidents_tables=v1 (22 fragments)",
+      "effect_bundles_tables=v3 (77 fragments)",
+      "cdir_events_dilemma_payloads_tables=v0 (18 fragments)",
+      "cdir_events_dilemma_option_junctions_tables=v0 (18 fragments)",
+      "cdir_events_incident_payloads_tables=v0 (16 fragments)",
+      "factions_tables=v41 (4 fragments)",
+      "loc decodes (324 files)",
+      "loc version 1",
+      "loc folder text/mtu_text",
+      "dilemma + choice loc patterns confirmed on 3k_mtu_global_event_bring_cai_yan_dilemma_pc",
+      "incident loc patterns confirmed on 3k_dlc05_ceo_set_lu_bu_hebei_scripted",
+      "scripted incidents without payload rows exist",
+      "employer factions present"
+    ]
+  },
+  "ability_override": "disabled:awaiting_ability_evidence",
+  "ability_report": {},
+  "runtime_verified": false,
+  "deployed": false,
+  "collision_check": "against local audit indexes; refresh after game/mod updates"
+}

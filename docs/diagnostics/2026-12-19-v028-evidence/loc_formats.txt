@@ -1,0 +1,3 @@
+# localisation: files=324 decoded_keys=25983 decode_errors=0
+## loc folders: {'text/mtu_text': 31, 'text/ui': 26, 'text/db': 24, 'text/ceo/general_items': 23, 'text/db/buildings/unqiuebuildings': 18, 'text/db/skills': 13}
+## first loc header 190_expanded_all_in_one_epic.pack:text/audio/advisor/flyby/liu_yu_flyby.pack.loc: fffe4c4f43000100000009000000

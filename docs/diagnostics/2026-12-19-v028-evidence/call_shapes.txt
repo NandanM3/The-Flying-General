@@ -1,0 +1,397 @@
+# find_call_shapes: scanned 756 Lua files (paths relative to root)
+
+## character_create_force (0 shown, max 12)
+  (none found)
+
+## create_force_with_general (0 shown, max 12)
+  (none found)
+
+## create_force_with_existing_general (12 shown, max 12)
+  src/adapters/three_kingdoms_opening_v021.lua:90: env.cm:create_force_with_existing_general(
+  src/adapters/three_kingdoms_opening_v024.lua:213: env.cm:create_force_with_existing_general(
+  snapshots/pre-v024-package-20261219-135038-746528/build/mvp_v024/zzzz_fgll_190_v024.lua:1370: env.cm:create_force_with_existing_general(
+  build/mvp_v021/zzzz_fgll_190_v021.lua:902: env.cm:create_force_with_existing_general(
+  build/mvp_v022/zzzz_fgll_190_v022.lua:1120: env.cm:create_force_with_existing_general(
+  build/mvp_v023/zzzz_fgll_190_v023.lua:986: env.cm:create_force_with_existing_general(
+  build/mvp_v024/zzzz_fgll_190_v024.lua:1381: env.cm:create_force_with_existing_general(
+  audit/base-scripts-all/script/campaign/dlc04_mandate/dlc04_campaign_global_events.lua:300: cm:create_force_with_existing_general(m_char_zhang_fei:query_character():command_queue_index(), local_faction_key, "", region_key, x, y, "liu_bei_zhang_fei", nil, 100);
+  audit/base-scripts-all/script/campaign/dlc04_mandate/dlc04_campaign_global_events.lua:312: cm:create_force_with_existing_general(m_char_guan_yu:query_character():command_queue_index(), local_faction_key, "", region_key, x, y, "liu_bei_guan_yu", nil, 100);
+  audit/base-scripts-all/script/campaign/dlc05_new_year/factions/3k_dlc05_faction_sun_ce/3k_dlc05_faction_sun_ce_tutorial.lua:142: cm:create_force_with_existing_general(characterToFind:cqi(), sun_ce_faction_key, unit_list, context:faction():faction_leader():region():name(), (position_x_character-5), (position_y_character), "141",function(cqi) cm:for ...
+  audit/base-scripts-all/script/campaign/dlc05_new_year/factions/3k_dlc05_faction_sun_ce/3k_dlc05_faction_sun_ce_tutorial.lua:310: cm:create_force_with_existing_general(characterToFind:cqi(), sun_ce_faction_key, unit_list, context:faction():faction_leader():region():name(), (position_x_character-5), (position_y_character), "141",function(cqi) cm:for ...
+  audit/190-expanded/extracted/script/_lib/mod/lib_ironicscriptdata.lua:480: cm:create_force_with_existing_general(m_general:query_character():command_queue_index(), faction_key, "", region_key, x, y, "new_general", nil, 100);
+
+## spawn_character_create_army_call (4 shown, max 12)
+  audit/190-expanded/extracted/script/_lib/mod/lib_ironicscriptdata.lua:485: function spawn_character_create_army(faction_key, region_key, template, unit_list)
+  audit/190-expanded/extracted/script/campaign/mod/ironic_events.lua:197: spawn_character_create_army("3k_main_faction_lu_bu", "3k_main_luoyang_resource_1", "3k_main_template_historical_gao_shun_hero_fire")
+  audit/190-expanded/extracted/script/campaign/mod/ironic_events.lua:672: spawn_character_create_army("3k_main_faction_lu_bu", "3k_main_luoyang_resource_1", "3k_main_template_historical_gao_shun_hero_fire")
+  audit/190-expanded/extracted/script/campaign/mod/ui/ironic_northern_captains.lua:799: spawn_character_create_army(faction_key, capital_name, "ironic_template_fictional_zi_luan_hero_earth", unit_list)
+
+## default_force_orientation_angle (0 shown, max 12)
+  (none found)
+
+## get_valid_spawn_location (12 shown, max 12)
+  src/adapters/three_kingdoms_opening_v021.lua:86: local found, x, y = host:get_valid_spawn_location_in_region(region_key, false)
+  src/adapters/three_kingdoms_opening_v024.lua:209: local found, x, y = host:get_valid_spawn_location_in_region(region_key, false)
+  snapshots/pre-v024-package-20261219-135038-746528/build/mvp_v024/zzzz_fgll_190_v024.lua:1366: local found, x, y = host:get_valid_spawn_location_in_region(region_key, false)
+  build/mvp_v021/zzzz_fgll_190_v021.lua:898: local found, x, y = host:get_valid_spawn_location_in_region(region_key, false)
+  build/mvp_v022/zzzz_fgll_190_v022.lua:1116: local found, x, y = host:get_valid_spawn_location_in_region(region_key, false)
+  build/mvp_v023/zzzz_fgll_190_v023.lua:982: local found, x, y = host:get_valid_spawn_location_in_region(region_key, false)
+  build/mvp_v024/zzzz_fgll_190_v024.lua:1377: local found, x, y = host:get_valid_spawn_location_in_region(region_key, false)
+  audit/base-scripts-all/script/campaign/dlc04_mandate/dlc04_campaign_global_events.lua:293: local found_pos, x, y = q_faction:get_valid_spawn_location_near(general_x, general_y, 4, false);
+  audit/base-scripts-all/script/campaign/dlc04_mandate/dlc04_campaign_global_events.lua:296: found_pos, x, y = q_faction:get_valid_spawn_location_in_region(region_key, false);
+  audit/base-scripts-all/script/campaign/dlc04_mandate/dlc04_campaign_global_events.lua:305: found_pos, x, y = q_faction:get_valid_spawn_location_near(general_x, general_y, 10, false);
+  audit/base-scripts-all/script/campaign/dlc04_mandate/dlc04_campaign_global_events.lua:308: found_pos, x, y = q_faction:get_valid_spawn_location_in_region(region_key, false);
+  audit/base-scripts-all/script/campaign/_shared/3k_campaign_faction_council.lua:1474: local can_invade, valid_x, valid_y = cm:query_faction("3k_dlc04_faction_rebels"):get_valid_spawn_location_near(invasion_spawn_data.x_pos, invasion_spawn_data.y_pos,30 ,false)
+
+## set_is_deployable (12 shown, max 12)
+  src/adapters/three_kingdoms_mvp.lua:199: modify:set_is_deployable(true)
+  src/adapters/three_kingdoms_opening_v021.lua:46: modified:set_is_deployable(true)
+  src/adapters/three_kingdoms_opening_v021.lua:142: env.cm:modify_character(character:cqi()):set_is_deployable(true)
+  src/adapters/three_kingdoms_opening_v024.lua:162: modify:set_is_deployable(true)
+  src/adapters/three_kingdoms_opening_v024.lua:177: modify:set_is_deployable(true)
+  snapshots/pre-v024-package-20261219-135038-746528/build/mvp_v024/zzzz_fgll_190_v024.lua:1103: modify:set_is_deployable(true)
+  snapshots/pre-v024-package-20261219-135038-746528/build/mvp_v024/zzzz_fgll_190_v024.lua:1319: modify:set_is_deployable(true)
+  snapshots/pre-v024-package-20261219-135038-746528/build/mvp_v024/zzzz_fgll_190_v024.lua:1334: modify:set_is_deployable(true)
+  build/mvp/zzzz_fgll_190_mvp.lua:635: modify:set_is_deployable(true)
+  build/mvp_v011/zzzz_fgll_190_mvp.lua:635: modify:set_is_deployable(true)
+  build/mvp_v012/zzzz_fgll_190_mvp.lua:635: modify:set_is_deployable(true)
+  build/mvp_v02/zzzz_fgll_190_v02.lua:640: modify:set_is_deployable(true)
+
+## get_is_deployable_or_is_deployed (5 shown, max 12)
+  audit/base-scripts-all/script/campaign/_shared/3k_campaign_faction_council.lua:927: if obj_type == "character" and not query_interface:is_deployed() then -- guard against characters not being present on map
+  audit/base-scripts-all/script/campaign/_shared/3k_campaign_faction_council.lua:983: if obj_type == "character" and not query_interface:is_deployed() then -- guard against characters not being present on map
+  audit/190-expanded/extracted/script/campaign/mod/ironic_misc.lua:1349: ModLog("[245:]".. tostring(character:is_deployed()))
+  audit/190-expanded/extracted/script/campaign/_shared/3k_campaign_faction_council.lua:1000: if obj_type == "character" and not query_interface:is_deployed() then -- guard against characters not being present on map
+  audit/190-expanded/extracted/script/campaign/_shared/3k_campaign_faction_council.lua:1056: if obj_type == "character" and not query_interface:is_deployed() then -- guard against characters not being present on map
+
+## add_existing_character_as_retinue (12 shown, max 12)
+  src/adapters/three_kingdoms_host_transition.lua:68: modify_force:add_existing_character_as_retinue(
+  src/adapters/three_kingdoms_opening_v021.lua:103: :add_existing_character_as_retinue(
+  src/adapters/three_kingdoms_opening_v021.lua:148: :add_existing_character_as_retinue(
+  src/adapters/three_kingdoms_opening_v024.lua:235: modify_force:add_existing_character_as_retinue(
+  src/adapters/three_kingdoms_opening_v024.lua:274: modify_force:add_existing_character_as_retinue(modify_char, true)
+  snapshots/pre-v024-package-20261219-135038-746528/build/mvp_v024/zzzz_fgll_190_v024.lua:1392: modify_force:add_existing_character_as_retinue(
+  snapshots/pre-v024-package-20261219-135038-746528/build/mvp_v024/zzzz_fgll_190_v024.lua:1431: modify_force:add_existing_character_as_retinue(modify_char, true)
+  build/mvp_v02/zzzz_fgll_190_v02.lua:763: modify_force:add_existing_character_as_retinue(
+  build/mvp_v021/zzzz_fgll_190_v021.lua:751: modify_force:add_existing_character_as_retinue(
+  build/mvp_v021/zzzz_fgll_190_v021.lua:915: :add_existing_character_as_retinue(
+  build/mvp_v021/zzzz_fgll_190_v021.lua:960: :add_existing_character_as_retinue(
+  build/mvp_v022/zzzz_fgll_190_v022.lua:969: modify_force:add_existing_character_as_retinue(
+
+## ScriptedForceCreated (0 shown, max 12)
+  (none found)
+
+## char_lookup_str (3 shown, max 12)
+  audit/190-expanded/extracted/script/_lib/lib_mod_loader.lua:770: function char_lookup_str(obj)
+  audit/190-expanded/extracted/script/_lib/lib_mod_loader.lua:772: script_error("ERROR: char_lookup_str() called but supplied object is nil");
+  audit/190-expanded/extracted/script/_lib/lib_mod_loader.lua:790: script_error( "ERROR: char_lookup_str() called but could not recognise supplied object [" .. tostring(obj) .. "]" )
+
+## apply_automatic_deal_between_factions (12 shown, max 12)
+  src/adapters/three_kingdoms_mercenary_v022.lua:49: local applied = env.diplomacy_manager:apply_automatic_deal_between_factions(
+  src/adapters/three_kingdoms_mercenary_v022.lua:73: return env.diplomacy_manager:apply_automatic_deal_between_factions(
+  src/adapters/three_kingdoms_mvp.lua:228: return env.diplomacy_manager:apply_automatic_deal_between_factions(
+  snapshots/pre-v024-package-20261219-135038-746528/build/mvp_v024/zzzz_fgll_190_v024.lua:1132: return env.diplomacy_manager:apply_automatic_deal_between_factions(
+  snapshots/pre-v024-package-20261219-135038-746528/build/mvp_v024/zzzz_fgll_190_v024.lua:1592: local applied = env.diplomacy_manager:apply_automatic_deal_between_factions(
+  snapshots/pre-v024-package-20261219-135038-746528/build/mvp_v024/zzzz_fgll_190_v024.lua:1616: return env.diplomacy_manager:apply_automatic_deal_between_factions(
+  build/mvp/zzzz_fgll_190_mvp.lua:664: return env.diplomacy_manager:apply_automatic_deal_between_factions(
+  build/mvp_v011/zzzz_fgll_190_mvp.lua:664: return env.diplomacy_manager:apply_automatic_deal_between_factions(
+  build/mvp_v012/zzzz_fgll_190_mvp.lua:664: return env.diplomacy_manager:apply_automatic_deal_between_factions(
+  build/mvp_v02/zzzz_fgll_190_v02.lua:669: return env.diplomacy_manager:apply_automatic_deal_between_factions(
+  build/mvp_v021/zzzz_fgll_190_v021.lua:657: return env.diplomacy_manager:apply_automatic_deal_between_factions(
+  build/mvp_v022/zzzz_fgll_190_v022.lua:875: return env.diplomacy_manager:apply_automatic_deal_between_factions(
+
+## vassal_declares_independence (12 shown, max 12)
+  tests/mock_mvp_campaign.lua:234: if deal ~= 'data_defined_situation_vassal_declares_independence' then return false end
+  tests/mock_mvp_v024_campaign.lua:422: if deal == 'data_defined_situation_vassal_declares_independence' then
+  src/campaigns/flying_general/config.lua:54: independence_deal = 'data_defined_situation_vassal_declares_independence',
+  src/campaigns/flying_general/config_v02.lua:60: independence_deal = 'data_defined_situation_vassal_declares_independence',
+  src/campaigns/flying_general/config_v021.lua:55: independence_deal = 'data_defined_situation_vassal_declares_independence',
+  src/campaigns/flying_general/config_v022.lua:37: diplomacy={independence_deal='data_defined_situation_vassal_declares_independence', independence_target='3k_main_faction_yuan_shao'},
+  src/campaigns/flying_general/config_v023.lua:29: diplomacy={independence_deal='data_defined_situation_vassal_declares_independence',independence_target='3k_main_faction_yuan_shao'},
+  src/campaigns/flying_general/config_v024.lua:50: independence_deal='data_defined_situation_vassal_declares_independence',
+  snapshots/pre-v024-package-20261219-135038-746528/build/mvp_v024/zzzz_fgll_190_v024.lua:53: independence_deal='data_defined_situation_vassal_declares_independence',
+  build/mvp/zzzz_fgll_190_mvp.lua:57: independence_deal = 'data_defined_situation_vassal_declares_independence',
+  build/mvp_v011/zzzz_fgll_190_mvp.lua:57: independence_deal = 'data_defined_situation_vassal_declares_independence',
+  build/mvp_v012/zzzz_fgll_190_mvp.lua:57: independence_deal = 'data_defined_situation_vassal_declares_independence',
+
+## can_apply_automatic_diplomatic_deal (7 shown, max 12)
+  audit/base-scripts-all/script/campaign/_shared/3k_campaign_diplomacy_manager.lua:577: if not primary_faction:can_apply_automatic_diplomatic_deal(deal_key, target_faction, "faction_key:" .. target_faction_key) then
+  audit/base-scripts-all/script/campaign/_shared/3k_campaign_faction_council.lua:1941: if cm:query_faction(invasion_faction_key):can_apply_automatic_diplomatic_deal("data_defined_situation_war_proposer_to_recipient", target_region:owning_faction(), "faction_key:"..invasion_faction_key) then
+  audit/base-scripts-all/script/campaign/_shared/3k_campaign_faction_council_world_data_queries.lua:2388: if faction:can_apply_automatic_diplomatic_deal("data_defined_situation_trade", filter_faction, "faction_key:" .. filter_faction:name()) then -- faction has trade capacity and there are factions they can sign trade agreem ...
+  audit/base-scripts-all/script/campaign/dlc07_guandu/factions/3k_dlc05_faction_sun_ce/3k_dlc05_faction_sun_ce_events.lua:324: if cm:query_faction("3k_dlc07_faction_li_shu"):can_apply_automatic_diplomatic_deal("data_defined_situation_vassal_declares_independence", cm:query_faction(local_faction_key), "") then
+  audit/base-scripts/script/campaign/_shared/3k_campaign_diplomacy_manager.lua:577: if not primary_faction:can_apply_automatic_diplomatic_deal(deal_key, target_faction, "faction_key:" .. target_faction_key) then
+  audit/190-expanded/extracted/script/campaign/_shared/3k_campaign_diplomacy_manager.lua:610: if not primary_faction:can_apply_automatic_diplomatic_deal(deal_key, target_faction, "faction_key:" .. target_faction_key) then
+  audit/190-expanded/extracted/script/campaign/_shared/3k_campaign_faction_council.lua:2017: if cm:query_faction(invasion_faction_key):can_apply_automatic_diplomatic_deal("data_defined_situation_war_proposer_to_recipient", target_region:owning_faction(), "faction_key:"..invasion_faction_key) then
+
+## apply_automatic_diplomatic_deal (12 shown, max 12)
+  audit/base-scripts-all/script/campaign/dlc04_mandate/dlc04_campaign_default_diplomacy.lua:827: yt_generic_faction:apply_automatic_diplomatic_deal("data_defined_situation_yellow_turban_generic_awaken_from_death", current_yt_main_faction, "faction_key:3k_main_faction_yellow_turban_generic");
+  audit/base-scripts-all/script/campaign/dlc05_new_year/3k_dlc05_default_diplomacy.lua:833: yt_generic_faction:apply_automatic_diplomatic_deal("data_defined_situation_yellow_turban_generic_awaken_from_death", current_yt_main_faction, "faction_key:3k_main_faction_yellow_turban_generic");
+  audit/base-scripts-all/script/campaign/dlc07_guandu/3k_dlc07_default_diplomacy.lua:827: yt_generic_faction:apply_automatic_diplomatic_deal("data_defined_situation_yellow_turban_generic_awaken_from_death", current_yt_main_faction, "faction_key:3k_main_faction_yellow_turban_generic");
+  audit/base-scripts-all/script/campaign/three_kingdoms_early/3k_campaign_default_diplomacy.lua:829: yt_generic_faction:apply_automatic_diplomatic_deal("data_defined_situation_yellow_turban_generic_awaken_from_death", current_yt_main_faction, "faction_key:3k_main_faction_yellow_turban_generic");
+  audit/base-scripts-all/script/campaign/_shared/3k_campaign_diplomacy_manager.lua:605: cm:modify_faction(primary_faction):apply_automatic_diplomatic_deal(
+  audit/base-scripts-all/script/campaign/_shared/3k_campaign_faction_council.lua:1416: cm:modify_faction(target_faction):apply_automatic_diplomatic_deal("data_defined_situation_trade", faction_interface, "faction_key:"..target_faction:name());
+  audit/base-scripts-all/script/campaign/_shared/3k_campaign_faction_council.lua:1438: cm:modify_faction(target_faction):apply_automatic_diplomatic_deal("data_defined_situation_attitude_manipulation_hostage", faction_interface, "faction_key:"..target_faction:name());
+  audit/base-scripts-all/script/campaign/_shared/3k_campaign_faction_council.lua:1942: cm:modify_faction(invasion_faction_key):apply_automatic_diplomatic_deal("data_defined_situation_war_proposer_to_recipient", target_region:owning_faction(), "faction_key:"..invasion_faction_key);
+  audit/base-scripts-all/script/campaign/_shared/3k_campaign_historical_events.lua:80: cm:modify_faction(my_faction):apply_automatic_diplomatic_deal("data_defined_situation_liu_bei_confederate_recipient", local_other_faction, "");
+  audit/base-scripts-all/script/campaign/_shared/3k_campaign_historical_events.lua:81: --other_faction:apply_automatic_diplomatic_deal("3k_main_automatic_deal_confederate_recipient", my_faction);
+  audit/base-scripts-all/script/campaign/_shared/3k_dlc05_campaign_mercenary_treaties.lua:502: modifed_faction:apply_automatic_diplomatic_deal(
+  audit/base-scripts-all/script/campaign/_shared/dlc07_faction_cao_cao_schemes.lua:955: cm:modify_faction(target_faction_key):apply_automatic_diplomatic_deal(self.schemes_data[scheme_key].automatic_deal_key, cm:query_faction("3k_main_faction_cao_cao"), "faction_key:"..target_faction_key);
+
+## is_vassal (12 shown, max 12)
+  audit/base-scripts-all/script/campaign/_shared/3k_campaign_diplomacy_manager.lua:373: function diplomacy_manager:is_vassal(faction_key)
+  audit/base-scripts-all/script/campaign/_shared/3k_campaign_emperor_manager.lua:141: local vassal = diplomacy_manager:is_vassal(emperor_owner)
+  audit/base-scripts-all/script/campaign/_shared/3k_campaign_emperor_manager.lua:278: if faction:is_dead() == false and faction:subculture() == "3k_main_chinese" and faction:name() ~= "3k_main_faction_han_empire" and faction:name() ~= "3k_dlc04_faction_empress_he" and faction:name() ~= "3k_dlc04_faction_r ...
+  audit/base-scripts-all/script/campaign/_shared/3k_dlc05_faction_ceos_sun_ce.lua:507: if not diplomacy_manager:is_vassal(sun_ce_faction_key) then
+  audit/base-scripts-all/script/campaign/_shared/dlc06_faction_ceos_nanman_fealty.lua:993: if not self:get_sv_have_tribes_been_united_by_anyone() and not diplomacy_manager:is_vassal(tested_faction_key)  then
+  audit/base-scripts-all/script/campaign/_shared/global_events/dlc06_campaign_global_events.lua:157: if (meng_huo_faction:is_human() or lady_zhurong_faction:is_human()) and (diplomacy_manager:is_vassal(mh_faction_key) or diplomacy_manager:is_vassal(zr_faction_key)) then
+  audit/base-scripts-all/script/campaign/_shared/global_events/dlc06_campaign_global_events.lua:182: if (meng_huo_faction:is_human() or lady_zhurong_faction:is_human()) and (diplomacy_manager:is_vassal(mh_faction_key) or diplomacy_manager:is_vassal(zr_faction_key)) then
+  audit/base-scripts-all/script/campaign/three_kingdoms_early/factions/3k_dlc06_faction_nanman_king_shamoke/3k_dlc06_faction_nanman_king_shamoke_events.lua:54: and not diplomacy_manager:is_vassal(faction:name())
+  audit/base-scripts-all/script/campaign/three_kingdoms_early/factions/3k_dlc06_faction_nanman_king_shamoke/3k_dlc06_faction_nanman_king_shamoke_events.lua:208: if diplomacy_manager:is_vassal(local_faction_key) or diplomacy_manager:is_vassal("3k_dlc06_faction_nanman_king_duosi") then
+  audit/base-scripts/script/campaign/_shared/3k_campaign_diplomacy_manager.lua:373: function diplomacy_manager:is_vassal(faction_key)
+  audit/190-expanded/extracted/script/campaign/mod/ironic_korea_script.lua:150: if filter_faction:is_dead() or diplomacy_manager:is_vassal(filter_faction) or filter_faction:name() == context:faction():name() then
+  audit/190-expanded/extracted/script/campaign/mod/ironic_misc.lua:725: if not diplomacy_manager:is_vassal(context:faction():name()) then
+
+## force_declare_war (12 shown, max 12)
+  src/adapters/three_kingdoms_mvp.lua:238: return env.diplomacy_manager:force_declare_war(spec.primary, spec.target, true)
+  snapshots/pre-v024-package-20261219-135038-746528/build/mvp_v024/zzzz_fgll_190_v024.lua:1142: return env.diplomacy_manager:force_declare_war(spec.primary, spec.target, true)
+  build/mvp/zzzz_fgll_190_mvp.lua:674: return env.diplomacy_manager:force_declare_war(spec.primary, spec.target, true)
+  build/mvp_v011/zzzz_fgll_190_mvp.lua:674: return env.diplomacy_manager:force_declare_war(spec.primary, spec.target, true)
+  build/mvp_v012/zzzz_fgll_190_mvp.lua:674: return env.diplomacy_manager:force_declare_war(spec.primary, spec.target, true)
+  build/mvp_v02/zzzz_fgll_190_v02.lua:679: return env.diplomacy_manager:force_declare_war(spec.primary, spec.target, true)
+  build/mvp_v021/zzzz_fgll_190_v021.lua:667: return env.diplomacy_manager:force_declare_war(spec.primary, spec.target, true)
+  build/mvp_v022/zzzz_fgll_190_v022.lua:885: return env.diplomacy_manager:force_declare_war(spec.primary, spec.target, true)
+  build/mvp_v023/zzzz_fgll_190_v023.lua:751: return env.diplomacy_manager:force_declare_war(spec.primary, spec.target, true)
+  build/mvp_v024/zzzz_fgll_190_v024.lua:1152: return env.diplomacy_manager:force_declare_war(spec.primary, spec.target, true)
+  audit/base-scripts-all/script/campaign/_shared/3k_campaign_diplomacy_manager.lua:614: function diplomacy_manager:force_declare_war(faction_key, target_faction_key, is_silent)
+  audit/base-scripts-all/script/campaign/_shared/3k_campaign_emergent_factions.lua:358: diplomacy_manager:force_declare_war(self.faction_key, region_owner_key, false);
+
+## get_modify_military_force (12 shown, max 12)
+  src/adapters/three_kingdoms_host_transition.lua:67: local modify_force = modify_model:get_modify_military_force(commander:military_force())
+  src/adapters/three_kingdoms_opening_v021.lua:102: env.cm:modify_model():get_modify_military_force(force)
+  src/adapters/three_kingdoms_opening_v021.lua:147: env.cm:modify_model():get_modify_military_force(lu_bu:military_force())
+  src/adapters/three_kingdoms_opening_v024.lua:233: local modify_force = modify_model:get_modify_military_force(force)
+  src/adapters/three_kingdoms_opening_v024.lua:270: local modify_force = modify_model:get_modify_military_force(target_force)
+  snapshots/pre-v024-package-20261219-135038-746528/build/mvp_v024/zzzz_fgll_190_v024.lua:1390: local modify_force = modify_model:get_modify_military_force(force)
+  snapshots/pre-v024-package-20261219-135038-746528/build/mvp_v024/zzzz_fgll_190_v024.lua:1427: local modify_force = modify_model:get_modify_military_force(target_force)
+  build/mvp_v02/zzzz_fgll_190_v02.lua:762: local modify_force = modify_model:get_modify_military_force(commander:military_force())
+  build/mvp_v021/zzzz_fgll_190_v021.lua:750: local modify_force = modify_model:get_modify_military_force(commander:military_force())
+  build/mvp_v021/zzzz_fgll_190_v021.lua:914: env.cm:modify_model():get_modify_military_force(force)
+  build/mvp_v021/zzzz_fgll_190_v021.lua:959: env.cm:modify_model():get_modify_military_force(lu_bu:military_force())
+  build/mvp_v022/zzzz_fgll_190_v022.lua:968: local modify_force = modify_model:get_modify_military_force(commander:military_force())
+
+## military_force_retinues (9 shown, max 12)
+  src/adapters/three_kingdoms_opening_v024.lua:48: return force:military_force_retinues()
+  snapshots/pre-v024-package-20261219-135038-746528/build/mvp_v024/zzzz_fgll_190_v024.lua:1205: return force:military_force_retinues()
+  build/mvp_v024/zzzz_fgll_190_v024.lua:1216: return force:military_force_retinues()
+  audit/base-scripts-all/script/_lib/lib_campaign_pending_battle_cache.lua:376: o.num_retinues = military_force:military_force_retinues():num_items();
+  audit/base-scripts-all/script/_lib/lib_campaign_pending_battle_cache.lua:384: local pb_retinue = pending_battle_retinue:new(military_force:military_force_retinues():item_at(i));
+  audit/base-scripts-all/script/campaign/_shared/dlc07_faction_yuan_shao_captain_armoury.lua:703: for j = 0, context:faction():military_force_list():item_at(i):military_force_retinues():num_items() - 1 do
+  audit/base-scripts-all/script/campaign/_shared/dlc07_faction_yuan_shao_captain_armoury.lua:704: local retinue = context:faction():military_force_list():item_at(i):military_force_retinues():item_at(j)
+  audit/190-expanded/extracted/script/campaign/8p_start_pos/mod/dlc07_faction_yuan_shao_captain_armoury.lua:708: for j = 0, context:faction():military_force_list():item_at(i):military_force_retinues():num_items() - 1 do
+  audit/190-expanded/extracted/script/campaign/8p_start_pos/mod/dlc07_faction_yuan_shao_captain_armoury.lua:709: local retinue = context:faction():military_force_list():item_at(i):military_force_retinues():item_at(j)
+
+## settlement_gifted_as_if_by_payload (12 shown, max 12)
+  src/adapters/three_kingdoms_host_transition.lua:107: modify_region:settlement_gifted_as_if_by_payload(env.cm:modify_faction(recipient_key))
+  src/adapters/three_kingdoms_opening_v021.lua:197: :settlement_gifted_as_if_by_payload(
+  src/adapters/three_kingdoms_opening_v024.lua:360: modify_region:settlement_gifted_as_if_by_payload(
+  snapshots/pre-v024-package-20261219-135038-746528/build/mvp_v024/zzzz_fgll_190_v024.lua:1517: modify_region:settlement_gifted_as_if_by_payload(
+  build/mvp_v02/zzzz_fgll_190_v02.lua:802: modify_region:settlement_gifted_as_if_by_payload(env.cm:modify_faction(recipient_key))
+  build/mvp_v021/zzzz_fgll_190_v021.lua:790: modify_region:settlement_gifted_as_if_by_payload(env.cm:modify_faction(recipient_key))
+  build/mvp_v021/zzzz_fgll_190_v021.lua:1009: :settlement_gifted_as_if_by_payload(
+  build/mvp_v022/zzzz_fgll_190_v022.lua:1008: modify_region:settlement_gifted_as_if_by_payload(env.cm:modify_faction(recipient_key))
+  build/mvp_v022/zzzz_fgll_190_v022.lua:1227: :settlement_gifted_as_if_by_payload(
+  build/mvp_v023/zzzz_fgll_190_v023.lua:874: modify_region:settlement_gifted_as_if_by_payload(env.cm:modify_faction(recipient_key))
+  build/mvp_v023/zzzz_fgll_190_v023.lua:1093: :settlement_gifted_as_if_by_payload(
+  build/mvp_v024/zzzz_fgll_190_v024.lua:1528: modify_region:settlement_gifted_as_if_by_payload(
+
+## increase_treasury (12 shown, max 12)
+  src/adapters/three_kingdoms_mercenary_v022.lua:64: env.cm:modify_faction(config.faction):increase_treasury(amount)
+  src/adapters/three_kingdoms_momentum_v023.lua:43: env.cm:modify_faction(config.faction):increase_treasury(amount)
+  src/adapters/three_kingdoms_opening_v021.lua:169: modify:increase_treasury(spec.treasury_grant_once)
+  src/adapters/three_kingdoms_opening_v024.lua:314: modify:increase_treasury(spec.treasury_grant_once)
+  snapshots/pre-v024-package-20261219-135038-746528/build/mvp_v024/zzzz_fgll_190_v024.lua:1471: modify:increase_treasury(spec.treasury_grant_once)
+  snapshots/pre-v024-package-20261219-135038-746528/build/mvp_v024/zzzz_fgll_190_v024.lua:1607: env.cm:modify_faction(config.faction):increase_treasury(amount)
+  snapshots/pre-v024-package-20261219-135038-746528/build/mvp_v024/zzzz_fgll_190_v024.lua:1671: env.cm:modify_faction(config.faction):increase_treasury(amount)
+  build/mvp_v021/zzzz_fgll_190_v021.lua:981: modify:increase_treasury(spec.treasury_grant_once)
+  build/mvp_v022/zzzz_fgll_190_v022.lua:1199: modify:increase_treasury(spec.treasury_grant_once)
+  build/mvp_v022/zzzz_fgll_190_v022.lua:1311: env.cm:modify_faction(config.faction):increase_treasury(amount)
+  build/mvp_v023/zzzz_fgll_190_v023.lua:1065: modify:increase_treasury(spec.treasury_grant_once)
+  build/mvp_v023/zzzz_fgll_190_v023.lua:1156: env.cm:modify_faction(config.faction):increase_treasury(amount)
+
+## trigger_dilemma (12 shown, max 12)
+  audit/base-scripts-all/script/campaign/dlc05_new_year/3k_dlc05_campaign_lu_bu_features.lua:104: cm:trigger_dilemma("3k_main_faction_lu_bu", "3k_dlc05_faction_leader_dies_dilemma_generic", true)
+  audit/base-scripts-all/script/campaign/dlc05_new_year/3k_dlc05_faction_ceos_lu_bu.lua:207: cm:modify_faction("3k_main_faction_lu_bu"):trigger_dilemma("3k_dlc05_historical_lu_bu_joins_liu_bei_dilemma", true)
+  audit/base-scripts-all/script/campaign/ep_eight_princes/ep_emperor_manager.lua:107: cm:trigger_dilemma(attacking_faction_key, "ep_dilemma_contextual_emperor_captured", true)
+  audit/base-scripts-all/script/campaign/ep_eight_princes/ep_emperor_manager.lua:131: cm:trigger_dilemma(faction, "ep_dilemma_contextual_emperor_captured", true)
+  audit/base-scripts-all/script/campaign/ep_eight_princes/ep_emperor_manager.lua:153: cm:trigger_dilemma(faction_key, "ep_dilemma_contextual_emperor_captured", true)
+  audit/base-scripts-all/script/campaign/ep_eight_princes/ep_emperor_manager.lua:158: cm:trigger_dilemma(faction_key, "ep_dilemma_contextual_continue_regency_or_become_emperor", true)
+  audit/base-scripts-all/script/campaign/ep_eight_princes/ep_emperor_manager.lua:235: cm:trigger_dilemma(faction_key, "ep_dilemma_contextual_empress_dies", false)
+  audit/base-scripts-all/script/campaign/ep_eight_princes/ep_events.lua:94: cm:trigger_dilemma(faction_key,"ep_dilemma_missions_empress_start_sima_liang",true)
+  audit/base-scripts-all/script/campaign/ep_eight_princes/ep_events.lua:96: cm:trigger_dilemma(faction_key,"ep_dilemma_missions_empress_start_sima_wei",true)
+  audit/base-scripts-all/script/campaign/ep_eight_princes/ep_events.lua:97: else cm:trigger_dilemma(faction_key, "ep_dilemma_missions_empress_start_generic",true)
+  audit/base-scripts-all/script/campaign/ep_eight_princes/ep_events.lua:136: --   cm:trigger_dilemma(faction:name(),"ep_dilemma_contextual_empress_dies",false)
+  audit/base-scripts-all/script/campaign/ep_eight_princes/ep_storybook.lua:388: while cm:trigger_dilemma(faction_key, eligible_events[event_number], true) == false do -- try to generate a random event from the eligible events list. if the event chosen can't be generated, keep going until you find on ...
+
+## trigger_incident (12 shown, max 12)
+  audit/base-scripts-all/script/campaign/dlc04_mandate/dlc04_campaign_emergent_factions.lua:86: cm:modify_faction(faction_key):trigger_incident("3k_dlc06_emergence_global_nanman_spawn_incident", true);
+  audit/base-scripts-all/script/campaign/dlc05_new_year/3k_dlc05_faction_ceos_lu_bu.lua:293: cm:trigger_incident(self.faction_key, lu_bu_greatest_warrior_ceo_incident, true, true);
+  audit/base-scripts-all/script/campaign/dlc05_new_year/3k_dlc05_faction_ceos_lu_bu.lua:295: --	cm:trigger_incident(self.faction_key, lu_bu_greatest_warrior_ceo_incident, true, true);
+  audit/base-scripts-all/script/campaign/ep_eight_princes/ep_events.lua:175: cm:trigger_incident(faction,"ep_war_with_the_jin_empire_incident",true)
+  audit/base-scripts-all/script/campaign/_shared/3k_campaign_ancillaries_master_craftsmen.lua:270: if not selected_trigger_data.event_key or not slot:faction():is_human() or not modify_owner_faction:trigger_incident(selected_trigger_data.event_key, true) then
+  audit/base-scripts-all/script/campaign/_shared/3k_campaign_cdir_events_data.lua:747: cm:trigger_incident(character:faction():name(),"3k_dlc06_char_deeds_wei_yan_capture_nanman",true,true)
+  audit/base-scripts-all/script/campaign/_shared/3k_campaign_cdir_events_manager.lua:327: pri_event_triggered = modify_faction:trigger_incident( incidents[i], true);
+  audit/base-scripts-all/script/campaign/_shared/3k_campaign_cdir_events_manager.lua:334: pri_event_triggered = modify_faction:trigger_incident( dilemmas[i], true);
+  audit/base-scripts-all/script/campaign/_shared/3k_campaign_cdir_events_manager.lua:543: incident_fired = modify_faction:trigger_incident( table.concat( incident_keys, "," ), fire_immediately);
+  audit/base-scripts-all/script/campaign/_shared/3k_campaign_cdir_events_manager.lua:554: incident_fired = modify_faction:trigger_incident( table.concat( incident_keys, "," ), fire_immediately);
+  audit/base-scripts-all/script/campaign/_shared/3k_campaign_cdir_global_events.lua:946: local event_result = self:trigger_incident(incident_key);
+  audit/base-scripts-all/script/campaign/_shared/3k_campaign_cdir_global_events.lua:1070: function global_event:trigger_incident(key)
+
+## create_dilemma_or_incident_builder (12 shown, max 12)
+  audit/base-scripts-all/script/campaign/_shared/3k_campaign_cdir_events_manager.lua:96: local incident = cm:modify_model():create_incident("3k_dlc07_faction_council_issue_hostile_armies_replenishing_target_incident");
+  audit/base-scripts-all/script/campaign/_shared/3k_campaign_faction_council.lua:408: local incident = cm:modify_model():create_incident("3k_dlc07_faction_council_ready_to_be_convened");
+  audit/base-scripts-all/script/campaign/_shared/3k_campaign_faction_council.lua:1442: local incident = cm:modify_model():create_incident("3k_dlc07_faction_council_issue_own_vassal_relationship_poor_title_source_incident");
+  audit/base-scripts-all/script/campaign/_shared/3k_campaign_faction_council.lua:1741: local incident = cm:modify_model():create_incident(incident_key);
+  audit/base-scripts-all/script/campaign/_shared/dlc07_faction_cao_cao_schemes.lua:785: incident = cm:modify_model():create_incident(selected_scheme.incident_key)
+  audit/base-scripts-all/script/campaign/_shared/dlc07_faction_cao_cao_schemes.lua:930: incident = cm:modify_model():create_incident(self.schemes_data[scheme_key].incident_key);
+  audit/base-scripts-all/script/campaign/_shared/dlc07_imperial_intrigue.lua:334: incident = cm:modify_model():create_incident("3k_dlc07_child_emperor_incident_political_scheme_good")
+  audit/base-scripts-all/script/campaign/_shared/dlc07_imperial_intrigue.lua:350: incident = cm:modify_model():create_incident("3k_dlc07_child_emperor_incident_political_scheme_bad")
+  audit/base-scripts-all/script/campaign/_shared/dlc07_imperial_intrigue.lua:360: incident = cm:modify_model():create_incident("3k_dlc07_child_emperor_incident_political_scheme_good")
+  audit/base-scripts-all/script/campaign/_shared/dlc07_imperial_intrigue.lua:366: incident = cm:modify_model():create_incident("3k_dlc07_child_emperor_incident_political_scheme_bad")
+  audit/190-expanded/extracted/script/campaign/mod/council_fix.lua:254: local incident = cm:modify_model():create_incident("3k_dlc07_faction_council_issue_own_vassal_relationship_poor_title_source_incident");
+  audit/190-expanded/extracted/script/campaign/mod/horde_mechanic.lua:737: ev = cm:modify_model():create_dilemma(key)
+
+## DilemmaChoiceMadeEvent (12 shown, max 12)
+  audit/base-scripts-all/script/campaign/dlc04_mandate/dlc04_mandate_war_manager.lua:106: "DilemmaChoiceMadeEvent", -- Campaign Event to listen for
+  audit/base-scripts-all/script/campaign/dlc05_new_year/3k_dlc05_campaign_lu_bu_features.lua:114: "DilemmaChoiceMadeEventLuBuLeaderDeath",
+  audit/base-scripts-all/script/campaign/dlc05_new_year/3k_dlc05_campaign_lu_bu_features.lua:115: "DilemmaChoiceMadeEvent",
+  audit/base-scripts-all/script/campaign/dlc05_new_year/3k_dlc05_faction_ceos_lu_bu.lua:216: "DilemmaChoiceMadeEvent", -- trigger event
+  audit/base-scripts-all/script/campaign/dlc05_new_year/3k_dlc05_faction_ceos_lu_bu.lua:243: "DilemmaChoiceMadeEvent", -- trigger event
+  audit/base-scripts-all/script/campaign/ep_eight_princes/ep_emperor_manager.lua:54: "DilemmaChoiceMadeEventEmperorChoiceMade",
+  audit/base-scripts-all/script/campaign/ep_eight_princes/ep_emperor_manager.lua:55: "DilemmaChoiceMadeEvent",
+  audit/base-scripts-all/script/campaign/ep_eight_princes/ep_emperor_manager.lua:122: "DilemmaChoiceMadeEventEmperorChoiceMade",
+  audit/base-scripts-all/script/campaign/ep_eight_princes/ep_emperor_manager.lua:123: "DilemmaChoiceMadeEvent",
+  audit/base-scripts-all/script/campaign/ep_eight_princes/ep_events.lua:128: ---    "DilemmaChoiceMadeEventMilestone3",
+  audit/base-scripts-all/script/campaign/ep_eight_princes/ep_events.lua:129: --    "DilemmaChoiceMadeEvent",
+  audit/base-scripts-all/script/campaign/ep_eight_princes/ep_events.lua:146: "DilemmaChoiceMadeEventUsurpEmperor",
+
+## context_choice (12 shown, max 12)
+  audit/base-scripts-all/script/campaign/dlc05_new_year/3k_dlc05_campaign_lu_bu_features.lua:120: if context:choice() == 1 then
+  audit/base-scripts-all/script/campaign/dlc05_new_year/3k_dlc05_faction_ceos_lu_bu.lua:219: if context:dilemma() == "3k_dlc05_historical_lu_bu_joins_liu_bei_dilemma" and context:choice() == 0 then
+  audit/base-scripts-all/script/campaign/dlc05_new_year/3k_dlc05_faction_ceos_lu_bu.lua:248: and context:choice() == 0 then
+  audit/base-scripts-all/script/campaign/ep_eight_princes/ep_emperor_manager.lua:62: local outcome = self.choice_to_outcome[dilemma..context:choice()]
+  audit/base-scripts-all/script/campaign/ep_eight_princes/ep_emperor_manager.lua:79: if dilemma == string.match(dilemma, "ep_dilemma_welcomed_into_capital.*") or dilemma == "ep_dilemma_contextual_emperor_captured" or (dilemma == "ep_dilemma_contextual_continue_regency_or_become_emperor" and (context:choi ...
+  audit/base-scripts-all/script/campaign/ep_eight_princes/ep_emperor_manager.lua:126: local choice = context:choice()
+  audit/base-scripts-all/script/campaign/ep_eight_princes/ep_events.lua:40: --This dictionary links dilemma choices to the associated mission. Format for the dictionary entries is the dilemma key + a number for the choice. This uses the numeric format the script gets in response to the context:c ...
+  audit/base-scripts-all/script/campaign/ep_eight_princes/ep_events.lua:149: return context:dilemma() == self.regent_usurps_emperor_dilemma_string and context:choice() ~= 0 -- has the player chosen anything other than the first choice in the specified dilemma?
+  audit/base-scripts-all/script/campaign/ep_eight_princes/ep_events.lua:194: local choice_key = context:choice();
+  audit/base-scripts-all/script/campaign/ep_eight_princes/ep_storybook.lua:326: local emperor_choice = self.emperor_dilemmas[context:dilemma()][context:choice() + 1]
+  audit/base-scripts-all/script/campaign/_shared/3k_campaign_cdir_events_manager.lua:583: return self.mp_mirror_events[context:dilemma()][3] == context:choice();
+  audit/base-scripts-all/script/campaign/_shared/3k_campaign_cdir_events_manager.lua:622: if self.post_trigger_actions[context:dilemma()][2] ~= nil and self.post_trigger_actions[context:dilemma()][2] ~= context:choice() then
+
+## dilemma_choice_made (1 shown, max 12)
+  audit/base-scripts-all/script/campaign/dlc07_guandu/factions/3k_main_faction_liu_yan/3k_main_faction_liu_yan_events.lua:67: and event_gen:dilemma_choice_made(q_faction, "3k_dlc07_dilemma_liu_yan_save_sons") == 1
+
+## IncidentOccuredEvent (12 shown, max 12)
+  src/bootstrap_mvp.lua:429: 'IncidentOccuredEvent',
+  tests/mock_mvp_campaign.lua:388: fire_event('IncidentOccuredEvent', context)
+  tests/mock_mvp_v024_campaign.lua:566: fire_event('IncidentOccuredEvent',
+  snapshots/pre-v024-package-20261219-135038-746528/build/mvp_v024/zzzz_fgll_190_v024.lua:2664: 'IncidentOccuredEvent',
+  build/mvp/zzzz_fgll_190_mvp.lua:1117: 'IncidentOccuredEvent',
+  build/mvp_v011/zzzz_fgll_190_mvp.lua:1117: 'IncidentOccuredEvent',
+  build/mvp_v012/zzzz_fgll_190_mvp.lua:1117: 'IncidentOccuredEvent',
+  build/mvp_v02/zzzz_fgll_190_v02.lua:1468: 'IncidentOccuredEvent',
+  build/mvp_v021/zzzz_fgll_190_v021.lua:1793: 'IncidentOccuredEvent',
+  build/mvp_v022/zzzz_fgll_190_v022.lua:2168: 'IncidentOccuredEvent',
+  build/mvp_v023/zzzz_fgll_190_v023.lua:2095: 'IncidentOccuredEvent',
+  build/mvp_v024/zzzz_fgll_190_v024.lua:2675: 'IncidentOccuredEvent',
+
+## projected_net_income (11 shown, max 12)
+  audit/base-scripts-all/script/campaign/dlc04_mandate/dlc04_faction_ceos_lu_zhi.lua:398: return self:is_lz_faction(context:faction()) and context:faction():projected_net_income() >= 0;
+  audit/base-scripts-all/script/campaign/dlc04_mandate/dlc04_faction_ceos_lu_zhi.lua:401: self:set_points("3k_dlc04_ceo_factional_great_library_cunning_exceptional",  context:faction():projected_net_income(), false);
+  audit/base-scripts-all/script/campaign/_shared/3k_dlc05_faction_ceos_titles.lua:715: if(3000<=faction:projected_net_income()) then
+  audit/base-scripts-all/script/campaign/_shared/dlc07_faction_liu_yan_resource_manager.lua:715: local current_income = query_faction_liu_yan:projected_net_income()
+  audit/190-expanded/extracted/script/campaign/dlc04_mandate/dlc04_faction_ceos_lu_zhi.lua:401: return self:is_lz_faction(context:faction()) and context:faction():projected_net_income() >= 0;
+  audit/190-expanded/extracted/script/campaign/dlc04_mandate/dlc04_faction_ceos_lu_zhi.lua:404: self:set_points("3k_dlc04_ceo_factional_great_library_cunning_exceptional",  context:faction():projected_net_income(), false);
+  audit/190-expanded/extracted/script/campaign/mod/ironic_council_options.lua:598: -- failing. projected_net_income() is the same "predicted income" the UI shows and is already NET of
+  audit/190-expanded/extracted/script/campaign/mod/ironic_council_options.lua:604: local income = safe(function() return f:projected_net_income() end)
+  audit/190-expanded/extracted/script/campaign/_shared/dlc07_faction_liu_yan_resource_manager.lua:711: local current_income = query_faction_liu_yan:projected_net_income()
+  audit/190-expanded/extracted/script/campaign/mod/ceos/dlc04_faction_ceos_ying_shao.lua:407: return self:is_lz_faction(context:faction()) and context:faction():projected_net_income() >= 0;
+  audit/190-expanded/extracted/script/campaign/mod/ceos/dlc04_faction_ceos_ying_shao.lua:410: self:set_points("3k_dlc04_ceo_factional_great_library_cunning_exceptional",  context:faction():projected_net_income(), false);
+
+## force_upkeep (0 shown, max 12)
+  (none found)
+
+## decrease_treasury (10 shown, max 12)
+  audit/base-scripts-all/script/campaign/_shared/3k_campaign_faction_council.lua:1120: cm:modify_faction(faction_key):decrease_treasury(cost);
+  audit/190-expanded/extracted/script/_lib/mod/lib_ironicscriptdata.lua:465: m_faction:decrease_treasury(treasury)
+  audit/190-expanded/extracted/script/campaign/mod/horde_mechanic.lua:486: if pay > 0 then cm:modify_faction(faction_key):decrease_treasury(pay) end
+  audit/190-expanded/extracted/script/campaign/mod/ironic_edicts.lua:343: cm:modify_faction(CFG.faction):decrease_treasury(n)
+  audit/190-expanded/extracted/script/campaign/mod/ironic_stables.lua:401: local ok = pcall(function() cm:modify_faction(CFG.faction):decrease_treasury(n) end)
+  audit/190-expanded/extracted/script/campaign/mod/ironic_titles.lua:990: cm:modify_faction(faction_key):decrease_treasury(math.min(gold, treasury))
+  audit/190-expanded/extracted/script/campaign/mod/ironic_trade_expeditions.lua:385: cm:modify_faction(FACTION):decrease_treasury(d.total_cost)
+  audit/190-expanded/extracted/script/campaign/mod/ironic_trade_expeditions.lua:469: if owed > 0 then cm:modify_faction(FACTION):decrease_treasury(owed) end
+  audit/190-expanded/extracted/script/campaign/mod/loot_case.lua:827: cm:modify_faction(fk):decrease_treasury(total_cost)
+  audit/190-expanded/extracted/script/campaign/_shared/3k_campaign_faction_council.lua:1193: cm:modify_faction(faction_key):decrease_treasury(cost);
+
+## create_character_from_template (12 shown, max 12)
+  src/adapters/three_kingdoms_mvp.lua:210: faction:create_character_from_template('general', spec.subtype, spec.template, true)
+  src/adapters/three_kingdoms_opening_v024.lua:143: faction:create_character_from_template(
+  snapshots/pre-v024-package-20261219-135038-746528/build/mvp_v024/zzzz_fgll_190_v024.lua:1114: faction:create_character_from_template('general', spec.subtype, spec.template, true)
+  snapshots/pre-v024-package-20261219-135038-746528/build/mvp_v024/zzzz_fgll_190_v024.lua:1300: faction:create_character_from_template(
+  build/mvp/zzzz_fgll_190_mvp.lua:646: faction:create_character_from_template('general', spec.subtype, spec.template, true)
+  build/mvp_v011/zzzz_fgll_190_mvp.lua:646: faction:create_character_from_template('general', spec.subtype, spec.template, true)
+  build/mvp_v012/zzzz_fgll_190_mvp.lua:646: faction:create_character_from_template('general', spec.subtype, spec.template, true)
+  build/mvp_v02/zzzz_fgll_190_v02.lua:651: faction:create_character_from_template('general', spec.subtype, spec.template, true)
+  build/mvp_v021/zzzz_fgll_190_v021.lua:639: faction:create_character_from_template('general', spec.subtype, spec.template, true)
+  build/mvp_v022/zzzz_fgll_190_v022.lua:857: faction:create_character_from_template('general', spec.subtype, spec.template, true)
+  build/mvp_v023/zzzz_fgll_190_v023.lua:723: faction:create_character_from_template('general', spec.subtype, spec.template, true)
+  build/mvp_v024/zzzz_fgll_190_v024.lua:1124: faction:create_character_from_template('general', spec.subtype, spec.template, true)
+
+## faction_apply_effect_bundle (12 shown, max 12)
+  src/adapters/three_kingdoms_opening_v021.lua:25: env.cm:modify_faction(config.faction):apply_effect_bundle(
+  src/adapters/three_kingdoms_opening_v024.lua:292: env.cm:modify_faction(config.faction):apply_effect_bundle(bundle, -1)
+  snapshots/pre-v024-package-20261219-135038-746528/build/mvp_v024/zzzz_fgll_190_v024.lua:1449: env.cm:modify_faction(config.faction):apply_effect_bundle(bundle, -1)
+  build/mvp_v021/zzzz_fgll_190_v021.lua:837: env.cm:modify_faction(config.faction):apply_effect_bundle(
+  build/mvp_v022/zzzz_fgll_190_v022.lua:1055: env.cm:modify_faction(config.faction):apply_effect_bundle(
+  build/mvp_v023/zzzz_fgll_190_v023.lua:921: env.cm:modify_faction(config.faction):apply_effect_bundle(
+  build/mvp_v024/zzzz_fgll_190_v024.lua:1460: env.cm:modify_faction(config.faction):apply_effect_bundle(bundle, -1)
+  audit/base-scripts-all/script/campaign/dlc04_mandate/dlc04_mandate_war_manager.lua:612: cm:modify_faction(faction_key):apply_effect_bundle(bundle_key, 5);
+  audit/base-scripts-all/script/campaign/dlc05_new_year/dlc05_campaign_global_events.lua:273: cm:modify_faction("3k_main_faction_liu_bei"):apply_effect_bundle("3k_dlc05_effect_bundle_ai_cao_cao_bonus_income",-1)
+  audit/base-scripts-all/script/campaign/dlc05_new_year/dlc05_campaign_global_events.lua:348: cm:modify_faction(lu_bu_faction):apply_effect_bundle("3k_dlc05_introduction_mission_bundle_lu_bu",10)
+  audit/base-scripts-all/script/campaign/dlc05_new_year/dlc05_campaign_global_events.lua:667: cm:modify_faction("3k_main_faction_cao_cao"):apply_effect_bundle("3k_dlc05_effect_bundle_ai_cao_cao_bonus_income",-1)
+  audit/base-scripts-all/script/campaign/dlc05_new_year/dlc05_campaign_global_events.lua:677: cm:modify_faction("3k_main_faction_liu_bei"):apply_effect_bundle("3k_dlc05_faction_trait_liu_bei",-1)
+
+## character_posts (12 shown, max 12)
+  audit/base-scripts-all/script/campaign/_shared/3k_campaign_faction_council.lua:533: local faction_character_posts = query_faction_interface:character_posts();
+  audit/base-scripts-all/script/campaign/_shared/3k_campaign_faction_council.lua:587: local faction_character_posts = query_faction_interface:character_posts();
+  audit/base-scripts-all/script/campaign/_shared/3k_campaign_faction_council.lua:1422: local heir_post = target_faction:character_posts():filter(function(filter_post)
+  audit/base-scripts-all/script/campaign/_shared/3k_campaign_faction_council.lua:1611: local filtered_post_list = cm:query_faction(faction_key):character_posts();
+  audit/base-scripts-all/script/campaign/_shared/3k_campaign_faction_council_world_data_queries.lua:2412: local heir_post = filter_faction:character_posts():find_if(function(filter_post) return filter_post:ministerial_position_record_key() == "faction_heir" end)
+  audit/base-scripts-all/script/campaign/_shared/dlc06_nanman_tech_missions.lua:228: local character_posts = context:faction():character_posts()
+  audit/base-scripts-all/script/campaign/_shared/dlc07_faction_liu_yan_resource_manager.lua:1328: local target_post = cm:query_faction(self.liu_yan_faction_key):character_posts():find_if(
+  audit/base-scripts-all/script/campaign/_shared/validation/faction_validation.lua:9: local found_leader = faction:character_posts():any_of(function (post)
+  audit/base-scripts-all/script/campaign/_shared/validation/faction_validation.lua:24: local found_heir = faction:character_posts():any_of(function (post)
+  audit/base-scripts-all/script/campaign/_shared/validation/faction_validation.lua:39: local has_government = not faction:character_posts():is_empty();
+  audit/190-expanded/extracted/script/campaign/mod/council_fix.lua:234: local heir_post = target_faction:character_posts():filter(function(filter_post)
+  audit/190-expanded/extracted/script/campaign/mod/ironic_bandit_council.lua:297: local posts = query_faction_interface:character_posts()
+
+## definitions
+  audit/base-scripts-all/script/campaign/_shared/3k_campaign_cdir_global_events.lua:1070: function global_event:trigger_incident(key)
+  audit/base-scripts-all/script/campaign/_shared/3k_campaign_cdir_global_events.lua:1176: function global_event:trigger_dilemma(key)
+  audit/base-scripts-all/script/campaign/_shared/3k_campaign_diplomacy_manager.lua:393: function diplomacy_manager:get_vassal_master(query_vassal_faction)
+  audit/base-scripts-all/script/campaign/_shared/3k_campaign_diplomacy_manager.lua:552: function diplomacy_manager:apply_automatic_deal_between_factions(primary_faction_key, target_faction_key, deal_key, is_silent)
+  audit/base-scripts-all/script/campaign/_shared/3k_campaign_diplomacy_manager.lua:614: function diplomacy_manager:force_declare_war(faction_key, target_faction_key, is_silent)
+  audit/base-scripts/script/campaign/_shared/3k_campaign_diplomacy_manager.lua:393: function diplomacy_manager:get_vassal_master(query_vassal_faction)
+  audit/base-scripts/script/campaign/_shared/3k_campaign_diplomacy_manager.lua:552: function diplomacy_manager:apply_automatic_deal_between_factions(primary_faction_key, target_faction_key, deal_key, is_silent)
+  audit/base-scripts/script/campaign/_shared/3k_campaign_diplomacy_manager.lua:614: function diplomacy_manager:force_declare_war(faction_key, target_faction_key, is_silent)
+  audit/190-expanded/extracted/script/_lib/lib_mod_loader.lua:770: function char_lookup_str(obj)
+  audit/190-expanded/extracted/script/_lib/mod/lib_ironicscriptdata.lua:485: function spawn_character_create_army(faction_key, region_key, template, unit_list)
+  audit/190-expanded/extracted/script/campaign/_shared/3k_campaign_diplomacy_manager.lua:402: function diplomacy_manager:get_vassal_master(query_vassal_faction)
+  audit/190-expanded/extracted/script/campaign/_shared/3k_campaign_diplomacy_manager.lua:585: function diplomacy_manager:apply_automatic_deal_between_factions(primary_faction_key, target_faction_key, deal_key, is_silent)
+  audit/190-expanded/extracted/script/campaign/_shared/3k_campaign_diplomacy_manager.lua:647: function diplomacy_manager:force_declare_war(faction_key, target_faction_key, is_silent)
+## configured unit keys: occurrences in extracted Lua
+  3k_main_unit_earth_sabre_cavalry: 19
+  3k_main_unit_fire_lance_cavalry: 25
+  3k_main_unit_metal_sabre_infantry: 19
+  3k_main_unit_water_archers: 14
+  3k_main_unit_wood_spear_guards: 17

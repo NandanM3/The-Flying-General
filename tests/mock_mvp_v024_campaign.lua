@@ -20,6 +20,8 @@ local create_calls, move_calls, force_calls, attach_calls = {}, {}, {}, {}
 local region_transfer_calls, diplomacy_enable_calls, events = {}, {}, {}
 local vassal_of, war_pairs = {}, {}
 local diplomacy_precheck_calls = {}
+-- V0.2.8: dilemma/incident launches and the cross-check answer per dilemma key.
+local trigger_calls, choice_made = {}, {}
 local opts = {allow_break=true, allow_war=true, allow_attach=true,
               allow_create_force=true, allow_region_transfer=true,
               allow_create=true}
@@ -107,6 +109,7 @@ local function force_query(force)
     end
     q.has_general = function() return force_commander(force) ~= nil end
     q.is_armed_citizenry = function() return force.armed_citizenry and true or false end
+    q.upkeep = function() return force.upkeep or 0 end
     q.active_stance = function()
         return 'MILITARY_FORCE_ACTIVE_STANCE_TYPE_NONE'
     end
@@ -161,6 +164,7 @@ char_query = function(ch)
     q.is_deployed = function()
         return (ch.has_force or ch.retinue_force ~= nil) and true or false
     end
+    q.character_post = function() return nullq end
     return strip('character', q)
 end
 
@@ -225,6 +229,9 @@ local function add_faction(key, data)
         return list(items)
     end
     q.has_effect_bundle = function(_, bundle) return data.bundles[bundle] ~= nil end
+    -- 3K reference (doc only): projected_net_income(), losing_money().
+    q.projected_net_income = function() return data.net_income or 0 end
+    q.losing_money = function() return (data.net_income or 0) < 0 end
     q.faction_leader = function()
         if data.leader_cqi == nil then return nullq end
         local ch = find_char_cqi(data.leader_cqi)
@@ -281,6 +288,10 @@ end
 
 local model = {}
 model.campaign_name = function() return state.campaign end
+-- 3K reference (doc only): event_generator_interface():dilemma_choice_made(faction, key) -> string.
+model.event_generator_interface = function()
+    return {dilemma_choice_made=function(_, faction, key) return choice_made[key] or 'NONE' end}
+end
 model.character_for_template = function(_, template)
     local ch = find_char_template(template)
     if ch then return char_query(ch) end
@@ -340,7 +351,23 @@ cm.modify_faction = function(_, key)
         bundle_calls[#bundle_calls+1] = {action='remove', faction=key, bundle=bundle}
         data.bundles[bundle] = nil
     end
-    m.increase_treasury = function(_, amount) data.treasury = data.treasury + amount end
+    m.increase_treasury = function(_, amount)
+        if opts.treasury_increase_noop then return end
+        data.treasury = data.treasury + amount
+    end
+    -- 3K reference (doc only): trigger_dilemma/trigger_incident(keys_csv, fire_immediately) -> bool.
+    m.trigger_dilemma = function(_, keys, immediate)
+        trigger_calls[#trigger_calls+1] = {kind='dilemma', faction=key, key=keys, immediate=immediate}
+        event('dilemma:' .. tostring(keys))
+        if opts.trigger_result ~= nil then return opts.trigger_result end
+        return true
+    end
+    m.trigger_incident = function(_, keys, immediate)
+        trigger_calls[#trigger_calls+1] = {kind='incident', faction=key, key=keys, immediate=immediate}
+        event('incident:' .. tostring(keys))
+        if opts.trigger_result ~= nil then return opts.trigger_result end
+        return true
+    end
     m.decrease_treasury = function(_, amount) data.treasury = data.treasury - amount end
     return strip('modify_faction', m)
 end
@@ -718,6 +745,18 @@ mock.fire_incident = function(incident)
     fire_event('IncidentOccuredEvent',
         {incident=function() return incident end})
 end
+-- DilemmaChoiceMadeEvent: choice() is a 0-based index in the WH convention
+-- (an assumption the production code cross-checks); crosscheck, if given, is
+-- what dilemma_choice_made reports for that key.
+mock.fire_dilemma_choice = function(key, index, faction_key, crosscheck)
+    choice_made[key] = crosscheck
+    fire_event('DilemmaChoiceMadeEvent', {
+        dilemma=function() return key end,
+        choice=function() return index end,
+        faction=function() return fq[faction_key or state.local_faction] or nullq end,
+    })
+end
+mock.trigger_calls = trigger_calls
 mock.listener_count = function()
     local n = 0
     for _ in pairs(listeners) do n = n + 1 end

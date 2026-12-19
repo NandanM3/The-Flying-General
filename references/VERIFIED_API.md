@@ -40,6 +40,13 @@ Installed SHA-256 `3c728abe…9d65`, built from bd04e5b; one new 190 Gao Gan cam
 - Before the move Lü Bu (Dong Zhuo) reports `has_force=true deployable=true is_deployed=false`; after `move_to_faction_and_make_recruited` + `assign_faction_leader` he is Gao Gan's leader with `has_force=false deployable=true is_deployed=false`.
 - Gao Gan start state: treasury 3000, regions 1, forces 2, vassal master Yuan Shao, already at war with Dong Zhuo, Yuan Shao not at war with Gao Gan.
 
+## User-reported results (V0.2.7, 2026-12-19, docs/NEXT_INCREMENT.md; manual observations, no log lines)
+
+Installed SHA-256 `6443c8a3…6bb6`.
+- `diplomacy_manager:apply_automatic_deal_between_factions(host, Yuan Shao, data_defined_situation_vassal_declares_independence, true)` ended the vassalage and left Gao Gan at war with Yuan Shao.
+- `MODIFY_FACTION:increase_treasury(5000)` worked (3000 → 8000).
+- `MODIFY_MILITARY_FORCE:add_existing_character_as_retinue(cm:modify_character(lu_bu_cqi), true)` did not place Lü Bu (leader, one-turn cooldown) in the retained army. Gao Shun is in that army (whether he joined through the call or was already there is not logged).
+
 ## 3K public interface reference (documentation, not runtime evidence)
 
 Source: https://chadvandy.github.io/tw_modding_resources/3k/scripting_doc.html ("Three Kingdoms Events & Interfaces"). Signatures as documented; the page has gaps and inconsistent quoting.
@@ -59,6 +66,12 @@ Source: https://chadvandy.github.io/tw_modding_resources/3k/scripting_doc.html (
   - MODIFY_MILITARY_FORCE (full list): `add_existing_character_as_retinue(modify_character, create_units_at_max_health)`, `change_stance`, `apply_effect_bundle`, `remove_effect_bundle`, `set_retreated`, mustering, `force_immediate_construct_siege_item`. There is **no add-unit method**.
   - QUERY_MILITARY_FORCE: `character_list()` ("characters embedded in the military force"), `military_force_retinues()`, `has_general()`, `general_character()`, `unit_list()`, `is_armed_citizenry()`, `contains_mercenaries()`, `upkeep()`.
   - QUERY_CHARACTER: `has_military_force()` ("does this character command a military force?"), `military_force()`, `is_character_in_faction_recruited_characters()`, `commanded_military_force_retinue()`.
+  - Added 2026-12-19 for V0.2.8 (same page; unverified at runtime, looked up before use, finder sections in docs/LOCAL_BUILD.md):
+    - MODIFY_FACTION: `trigger_dilemma(dilemma_keys, fire_immediately) -> bool` ("true if a dilemma was launched"; keys comma-separated), `trigger_incident(incident_keys, fire_immediately) -> bool`, `apply_effect_bundle(key, turns)`, `remove_effect_bundle(key)`, `create_character_from_template(...)` returns an optional MODIFY_CHARACTER.
+    - MODIFY_MODEL: `create_dilemma(key)` / `create_incident(key)` return a MODIFY_EVENT_BUILDER (not used).
+    - Events: `DilemmaChoiceMadeEvent` (`choice()` card32, `dilemma()`, `faction()`, `modify_model()`, `query_model()`), `DilemmaIssuedEvent`, `IncidentOccuredEvent` (`incident()`, `faction()`). QUERY_EVENT_GENERATOR (`query_model():event_generator_interface()`): `dilemma_choice_made(faction, dilemma_key) -> String` ("NONE" if not made); used only as a cross-check of the choice index.
+    - QUERY_FACTION: `projected_net_income()`, `losing_money()`, `character_posts()`, `upkeep_expenditure_percent()`, `has_effect_bundle(key)`. QUERY_CHARACTER: `character_post()`. QUERY_MILITARY_FORCE: `upkeep()`.
+    - MODIFY_EPISODIC_SCRIPTING: `toggle_dilemma_generation` (not used). MODIFY_CHARACTER: `kill_character(bool)` (deliberately not used).
   - Not documented on that page: `campaign_manager`/`diplomacy_manager` Lua helpers (those come from base scripts, static evidence above), any character cooldown method, any independence event. Events present: `MilitaryForceRetinueCreated`, `ClanBecomesVassal`, `DiplomacyDealNegotiated`, `CharacterBecomesFactionLeader`.
 
 ## 190 Expanded integration facts

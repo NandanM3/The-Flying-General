@@ -1,0 +1,13 @@
+{
+  "_purpose": "Rage of Lu Bu damage buff (docs/NEXT_INCREMENT.md). Read by tools/ability_override.py. Holds identifiers and one expected value only; the full row is read from the installed data on the gaming PC at build time and is never committed.",
+  "_how_to_fill": "Run 'python tools/inspect_local_db.py ability' on the gaming PC. From its output fill ability_key, table, match (the row's key fields), field and expected_before, set evidence to the date and command, then set enabled to true. Leave accept_shared empty unless the user accepts the listed sharing scope.",
+  "enabled": false,
+  "ability_key": null,
+  "table": null,
+  "match": {},
+  "field": null,
+  "expected_before": null,
+  "multiplier": 1.25,
+  "accept_shared": [],
+  "evidence": null
+}
